@@ -46,8 +46,16 @@ def is_modal(model: str) -> bool:
     return "/" in model
 
 
+def is_gateway(model: str) -> bool:
+    """gateway:<provider>/<model> ids (e.g. gateway:openai/gpt-6.1) go to Vercel AI Gateway (OpenAI format, AI_GATEWAY_API_KEY)."""
+    return model.startswith("gateway:")
+
+
+UNKNOWN_PRICE = (5.0, 25.0)  # conservative $/M for models not in PRICE, so --max-usd still stops the run
+
+
 def usd(model: str, usage: dict) -> float:
-    pi, po = PRICE.get(model, (0.0, 0.0))
+    pi, po = PRICE.get(model, UNKNOWN_PRICE if "/" in model else (0.0, 0.0))
     return (usage.get("in", 0) * pi + usage.get("out", 0) * po) / 1e6
 
 # --------------------------------------------------------------------------- prompts (versioned)
@@ -151,6 +159,8 @@ def composer_client(model: str):
     (OpenAI-format /v1/chat/completions with the Proxy Token). The Anthropic key is never sent to Modal."""
     if not is_modal(model):
         return _client()
+    if is_gateway(model):
+        return "gateway" if os.environ.get("AI_GATEWAY_API_KEY") else None
     ok = all(os.environ.get(k) for k in ("MODAL_ENDPOINT_URL", "MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET"))
     return "modal" if ok else None
 

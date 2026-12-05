@@ -28,12 +28,13 @@ secrets:
   MODAL_PROXY_TOKEN_ID: doubleread-keys
   MODAL_PROXY_TOKEN_SECRET: doubleread-keys
   MODAL_MODEL: doubleread-keys
+  AI_GATEWAY_API_KEY: doubleread-keys
 
 defaults:
   model:
     type: str
     required: true
-    description: "Composer: qwen (Qwen3.8-Max-VL on Modal), kimi, glm, sonnet, opus, or a full model id"
+    description: "Composer: sonnet | opus | haiku (Anthropic) | qwen | kimi | glm (Modal) | openai/<m>, google/<m>, xai/<m> or gateway:<provider>/<m> (Vercel AI Gateway)"
 
 kwargs:
   version:

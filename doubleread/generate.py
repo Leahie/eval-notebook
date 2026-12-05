@@ -23,7 +23,7 @@ ap.add_argument("--version", default="v2", choices=sorted(dr.PROMPTS) + sorted(d
 ap.add_argument("--rounds", type=int, default=3, help="v3_loop only: max look-and-revise rounds")
 ap.add_argument("--samples", type=int, default=3, help="compositions per brief")
 ap.add_argument("--briefs", default="all", help="'all' or comma-separated ids, e.g. B01,B04")
-ap.add_argument("--composer", default="sonnet", help="sonnet | opus | qwen (Qwen3.8-Max-VL on Modal) | full model id")
+ap.add_argument("--composer", default="sonnet", help="sonnet | opus | haiku | qwen | kimi | glm (Modal) | org/name (Modal) | gateway:<provider>/<model> (Vercel AI Gateway) | claude-* id")
 ap.add_argument("--brief-set", default="dataset", choices=["dataset", "b"], help="dataset = D-series from real replacement ads (default); b = hand-written B-series")
 ap.add_argument("--limit", type=int, default=None, help="use only the first N tasks")
 ap.add_argument("--tasks", default=None, help="JSON file with {\"ids\": [...]} (overrides --briefs)")
@@ -79,7 +79,9 @@ if _env.exists():
             os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 if not os.environ.get("ANTHROPIC_API_KEY"):
     raise SystemExit("ANTHROPIC_API_KEY is not set (put it in .env or the shell). Nothing was spent.")
-if dr.is_modal(dr.COMPOSER) and not all(os.environ.get(k) for k in ("MODAL_ENDPOINT_URL", "MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET")):
+if dr.is_gateway(dr.COMPOSER) and not os.environ.get("AI_GATEWAY_API_KEY"):
+    raise SystemExit("gateway: models need AI_GATEWAY_API_KEY in .env. Nothing was spent.")
+if dr.is_modal(dr.COMPOSER) and not dr.is_gateway(dr.COMPOSER) and not all(os.environ.get(k) for k in ("MODAL_ENDPOINT_URL", "MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET")):
     raise SystemExit("Qwen on Modal needs MODAL_ENDPOINT_URL, MODAL_PROXY_TOKEN_ID and MODAL_PROXY_TOKEN_SECRET in .env. Nothing was spent.")
 
 dr.SPEND["max_usd"] = a.max_usd

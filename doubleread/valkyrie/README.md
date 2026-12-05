@@ -38,6 +38,17 @@ valk run show <RUN_ID>          # Final score = share of tasks that passed
 Submission field: `<org id> / <run id>`. Each task keeps `doubleread/trace.json` (full agent trace, opens in
 `../trace_viewer.html`) and `doubleread/result.json` as run artifacts.
 
+## Models (`--model`)
+
+| --model | Served by | Key in doubleread-keys | Est. per task |
+| - | - | - | - |
+| `sonnet`, `opus`, `haiku` (or `anthropic/claude-...`) | Anthropic | ANTHROPIC_API_KEY | $0.70 / $1.40 / $0.04 |
+| `qwen`, `kimi`, `glm`, `modal/<org>/<name>` | Modal Model APIs | MODAL_* | $1.26 / $1.50 / $0.90 |
+| `openai/<m>`, `google/<m>`, `xai/<m>`, `gateway:<provider>/<m>` | Vercel AI Gateway | AI_GATEWAY_API_KEY | priced at $5/$25 per M (cap counts high): pass `-k max_usd 5` |
+
+Plus ~$0.05 per task for grading (Haiku decode + Sonnet judge). Compare several in one run group:
+`valk run start --agent doubleread --dataset doubleread/replacement@v1 --model qwen --model sonnet --model haiku --task-range 0:10`.
+
 ## Known limits
 - The grader runs inside the agent's sandbox (it needs the Node renderer and the Haiku decoder) and
   `tests/test.sh` reads its result; a hostile agent could forge it. Next step: move decode into the verifier

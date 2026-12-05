@@ -29,7 +29,16 @@ a = ap.parse_args()
 
 bid = a.task_id.split("/")[-1].strip()
 OUT.mkdir(parents=True, exist_ok=True)
-model = a.model.split("/", 1)[1] if a.model.startswith(("modal/", "anthropic/")) else a.model
+# --model: sonnet | opus | haiku | claude-* (Anthropic key); qwen | kimi | glm | modal/<org>/<name> (Modal Model APIs);
+# gateway:<provider>/<model> or openai/... google/... xai/... (Vercel AI Gateway, AI_GATEWAY_API_KEY)
+m = a.model.strip()
+if m.startswith(("anthropic/", "modal/")):
+    m = m.split("/", 1)[1]
+elif m.split("/", 1)[0] in ("openai", "google", "xai", "mistral", "deepseek", "meta", "amazon", "cohere", "perplexity"):
+    m = "gateway:" + m
+model = m
+if model != "qwen":  # MODAL_MODEL pins the Qwen dashboard name; it must not override kimi/glm/other Modal ids
+    os.environ.pop("MODAL_MODEL", None)
 run = f"valk-{a.version}-{bid}"
 cmd = [sys.executable, "generate.py", "--version", a.version, "--composer", model, "--brief-set", "dataset",
        "--briefs", bid, "--samples", "1", "--workers", "1", "--max-usd", str(a.max_usd), "--run", run]

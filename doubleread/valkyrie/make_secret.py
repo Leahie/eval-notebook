@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-KEYS = ["ANTHROPIC_API_KEY", "MODAL_ENDPOINT_URL", "MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET", "MODAL_MODEL"]
+KEYS = ["ANTHROPIC_API_KEY", "MODAL_ENDPOINT_URL", "MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET", "MODAL_MODEL", "AI_GATEWAY_API_KEY"]
 env = {}
 for line in (Path(__file__).resolve().parent.parent / ".env").read_text(encoding="utf-8-sig").splitlines():
     if "=" in line and not line.lstrip().startswith("#"):
