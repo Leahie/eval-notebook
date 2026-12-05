@@ -1,21 +1,21 @@
 {
  "name": "qwen3.8-max-vl_d01-test",
- "source": "evals/traces/v4k_kit-qwen-dataset-test.jsonl",
+ "source": "evals\\traces\\v4k_kit-qwen-dataset-test.jsonl",
  "models": [
   "Qwen/Qwen3.8-Max-VL-Thinking"
  ],
  "n": 1,
  "metric": "DoubleRead score = pass@1 over briefs; pass = produced AND blind decode AND judge (A legible, on brief)",
- "gates_used": "produced+decode (judge pending)",
- "score": 1.0,
+ "gates_used": "produced+decode+judge",
+ "score": 0.0,
  "ci95": [
-  1.0,
-  1.0
+  0.0,
+  0.0
  ],
  "first_failed_gate": {
   "produced": 0,
   "decode": 0,
-  "judge": 0
+  "judge": 1
  },
  "decoder_only_pass_rate": 1.0,
  "vs_human": {
@@ -23,9 +23,9 @@
   "n_pass": 0,
   "n_fail": 1,
   "tpr": null,
-  "tnr": 0.0,
-  "acc": 0.0,
-  "agree": 0.0
+  "tnr": 1.0,
+  "acc": 1.0,
+  "agree": 1.0
  },
  "runs": [
   {
@@ -37,11 +37,14 @@
    "produced_detail": "poster submitted and A is drawn",
    "decode": true,
    "decode_failed": [],
-   "judge": null,
-   "judge_detail": null,
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "A stranger would read the big dark rounded square as the ship's sail, since it sits in the sail position between the yard and the deck, with ropes at its corners. It is a plain dark block with no features such as a stitched edge, a tea-bag fold or a label. The single string from the yard looks like ",
+    "on_brief": "The poster shows a dark silhouette sailboat on grey water, sailing away from a small island with a palm tree. Birds fly in the sky, and a wake trails behind the boat. The boat's square sail is a big dark block. A small grey square hangs from the rigging, and it could be read as a tea bag on a string"
+   },
    "pass_12": true,
-   "pass": null,
-   "first_failed_gate": null,
+   "pass": false,
+   "first_failed_gate": "judge",
    "diagnostics": {
     "a_size": true,
     "a_contrast": true,
@@ -50,5 +53,5 @@
    }
   }
  ],
- "when": "2026-12-05T22:20:07"
+ "when": "2026-12-05T18:18:58"
 }

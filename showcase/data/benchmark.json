@@ -7,25 +7,25 @@
     "Qwen/Qwen3.8-Max-VL-Thinking"
    ],
    "n": 1,
-   "score": 1.0,
+   "score": 0.0,
    "ci95": [
-    1.0,
-    1.0
+    0.0,
+    0.0
    ],
-   "gates_used": "produced+decode (judge pending)",
+   "gates_used": "produced+decode+judge",
    "first_failed_gate": {
     "produced": 0,
     "decode": 0,
-    "judge": 0
+    "judge": 1
    },
    "vs_human": {
     "n": 1,
     "n_pass": 0,
     "n_fail": 1,
     "tpr": null,
-    "tnr": 0.0,
-    "acc": 0.0,
-    "agree": 0.0
+    "tnr": 1.0,
+    "acc": 1.0,
+    "agree": 1.0
    },
    "decoder_only_pass_rate": 1.0
   },
@@ -35,31 +35,52 @@
     "Qwen/Qwen3.8-Max-VL-Thinking"
    ],
    "n": 10,
-   "score": 0.3,
+   "score": 0.2,
    "ci95": [
     0.0,
-    0.6
+    0.5
    ],
-   "gates_used": "produced+decode (judge pending)",
+   "gates_used": "produced+decode+judge",
    "first_failed_gate": {
     "produced": 4,
     "decode": 3,
-    "judge": 0
+    "judge": 1
    },
    "vs_human": {
     "n": 10,
     "n_pass": 2,
     "n_fail": 8,
-    "tpr": 1.0,
+    "tpr": 0.5,
     "tnr": 0.875,
-    "acc": 0.9,
-    "agree": 0.9
+    "acc": 0.8,
+    "agree": 0.8
    },
+   "decoder_only_pass_rate": 0.2
+  },
+  {
+   "name": "sonnet-5-5_d10",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "n": 10,
+   "score": 0.2,
+   "ci95": [
+    0.0,
+    0.5
+   ],
+   "gates_used": "produced+decode+judge",
+   "first_failed_gate": {
+    "produced": 0,
+    "decode": 8,
+    "judge": 0
+   },
+   "vs_human": null,
    "decoder_only_pass_rate": 0.2
   }
  ],
  "cost": {
-  "qwen3.8-max-vl_d10": 6.42
+  "qwen3.8-max-vl_d10": 6.42,
+  "sonnet-5-5_d10": 1.25
  },
  "papers": [
   {
@@ -67,9 +88,9 @@
    "url": "https://github.com/Leahie/eval-notebook",
    "task": "Agent composes a replacement visual metaphor from shape primitives in 3 stages",
    "output": "Vector shapes, 3 values",
-   "grader": "Code gates + blind cross-family MCQ decode + ablation (+ LLM judge, pending)",
+   "grader": "Code gates + blind cross-family MCQ decode + ablation + LLM judge (A legible, on brief)",
    "human_check": "Grader matches human majority on 9/11 runs",
-   "result": "Qwen3.8-Max-VL-Thinking: 0.30 pass@1 (10 briefs)",
+   "result": "Qwen3.8-Max-VL-Thinking: 0.20 pass@1; Claude Sonnet 5.5: 0.20 pass@1 (10 briefs each)",
    "ours": true
   },
   {
@@ -117,12 +138,6 @@
   {
    "models": [
     "claude-opus-5-5"
-   ],
-   "note": "Valkyrie run in progress"
-  },
-  {
-   "models": [
-    "claude-sonnet-5-5"
    ],
    "note": "Valkyrie run in progress"
   }
