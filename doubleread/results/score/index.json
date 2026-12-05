@@ -1,0 +1,60 @@
+[
+ {
+  "name": "qwen3.8-max-vl_d01-test",
+  "models": [
+   "Qwen/Qwen3.8-Max-VL-Thinking"
+  ],
+  "n": 1,
+  "score": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "gates_used": "produced+decode (judge pending)",
+  "first_failed_gate": {
+   "produced": 0,
+   "decode": 0,
+   "judge": 0
+  },
+  "vs_human": {
+   "n": 1,
+   "n_pass": 0,
+   "n_fail": 1,
+   "tpr": null,
+   "tnr": 0.0,
+   "acc": 0.0,
+   "agree": 0.0
+  },
+  "decoder_only_pass_rate": 1.0,
+  "when": "2026-12-05T22:20:07"
+ },
+ {
+  "name": "qwen3.8-max-vl_d10",
+  "models": [
+   "Qwen/Qwen3.8-Max-VL-Thinking"
+  ],
+  "n": 10,
+  "score": 0.3,
+  "ci95": [
+   0.0,
+   0.6
+  ],
+  "gates_used": "produced+decode (judge pending)",
+  "first_failed_gate": {
+   "produced": 4,
+   "decode": 3,
+   "judge": 0
+  },
+  "vs_human": {
+   "n": 10,
+   "n_pass": 2,
+   "n_fail": 8,
+   "tpr": 1.0,
+   "tnr": 0.875,
+   "acc": 0.9,
+   "agree": 0.9
+  },
+  "decoder_only_pass_rate": 0.2,
+  "when": "2026-12-05T22:20:17"
+ }
+]

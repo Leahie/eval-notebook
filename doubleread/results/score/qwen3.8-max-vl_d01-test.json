@@ -1,0 +1,54 @@
+{
+ "name": "qwen3.8-max-vl_d01-test",
+ "source": "evals/traces/v4k_kit-qwen-dataset-test.jsonl",
+ "models": [
+  "Qwen/Qwen3.8-Max-VL-Thinking"
+ ],
+ "n": 1,
+ "metric": "DoubleRead score = pass@1 over briefs; pass = produced AND blind decode AND judge (A legible, on brief)",
+ "gates_used": "produced+decode (judge pending)",
+ "score": 1.0,
+ "ci95": [
+  1.0,
+  1.0
+ ],
+ "first_failed_gate": {
+  "produced": 0,
+  "decode": 0,
+  "judge": 0
+ },
+ "decoder_only_pass_rate": 1.0,
+ "vs_human": {
+  "n": 1,
+  "n_pass": 0,
+  "n_fail": 1,
+  "tpr": null,
+  "tnr": 0.0,
+  "acc": 0.0,
+  "agree": 0.0
+ },
+ "runs": [
+  {
+   "id": "D01-v4k_kit-0",
+   "brief_id": "D01",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": "fail",
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": true,
+   "decode_failed": [],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": true,
+   "pass": null,
+   "first_failed_gate": null,
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  }
+ ],
+ "when": "2026-12-05T22:20:07"
+}
