@@ -193,3 +193,24 @@ Give 6 concrete nouns that a person might mistake for an image of "{a}" or "{b}"
 3. **Leftover line.** "Reply only with JSON in this format" is left over from the one-shot prompt. In the agent version, JSON only goes inside tool calls.
 4. **The decode question doesn't fit a replacement.** It asks which option "the image depicts". In a replacement, concept B (the absent thing) is never drawn. Option: ask about B as "what does the image make you think of / what is missing or implied", or ask about B on the image without the pivot.
 5. **The ablation rule is loose for replacement.** Removing the pivot should drop A (the shown thing) and keep the slot, so B can still be read. The grade could require exactly that pattern (A lost, B kept), not just "a reading breaks".
+
+## 5. Headline metric: DoubleRead score (Dec 5)
+
+**DoubleRead score = pass@1 over briefs: the share of runs whose poster passes all three gates**, reported with a 95%
+bootstrap CI over briefs and the first-failing-gate breakdown (`evals/doubleread_score.py`, results in `results/score/`).
+
+1. **produced** (code): a poster was submitted and renders, A is drawn, and the replacement is declared (shown, absent, slot).
+2. **decode** (blind VLM decoder): A is read, B is not drawn, B is inferred from the slot; with A removed, A is gone and the slot still implies B.
+3. **judge** (LLM judge, `evals/judges.py`): A is legible to a stranger, and the poster makes the brief's point with the right stance.
+
+The code checks `a_size`, `a_contrast`, `a_silhouette` and `focus_on_a` are diagnostics only: on the eval set they miss
+the human-labeled illegible cases, so they never decide the score.
+
+Validation on the 11 human-labeled Qwen runs (gates 1+2 so far, judge pending): agrees with the human majority on 9/11
+(TPR 2/2, TNR 7/9). The two misses are D12 (boba kite) and the D01 teabag test run: the decoder passes them and the humans
+fail them for legibility and design, which is what gate 3 is for. On the qwen-10 batch the score is 0.30 (95% CI 0.0-0.6)
+with gates 1+2; 4 runs fail at produced (overthinking), 3 at decode. Full validation of every evaluator: `results/evaluator_validation.md`.
+
+```
+python evals/doubleread_score.py runs/<run>/agent_traces.jsonl --name <model>_<set> --judge --max-usd 3
+```
