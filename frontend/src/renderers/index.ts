@@ -4,6 +4,7 @@ import type { SpatialNote, Trace } from "../api";
 import { JsonRenderer, JsonPreview } from "./JsonRenderer";
 import { VoiceRenderer, VoicePreview } from "./VoiceRenderer";
 import { DoubleReadRenderer, DoubleReadPreview } from "./DoubleReadRenderer";
+import { DoubleReadAgentRenderer, DoubleReadAgentPreview } from "./DoubleReadAgentRenderer";
 
 export interface RendererProps {
   trace: Trace;
@@ -21,11 +22,13 @@ type Renderer = FC<RendererProps> & { keys: [string, string][] };
 const RENDERERS: Record<string, Renderer> = {
   voice: VoiceRenderer,
   doubleread: DoubleReadRenderer,
+  "doubleread-agent": DoubleReadAgentRenderer,
   default: JsonRenderer,
 };
 const PREVIEWS: Record<string, FC<PreviewProps>> = {
   voice: VoicePreview,
   doubleread: DoubleReadPreview,
+  "doubleread-agent": DoubleReadAgentPreview,
   default: JsonPreview,
 };
 

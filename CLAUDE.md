@@ -29,7 +29,8 @@ cd frontend; npm run build
   (`import backend; backend.DATA = <tmp dir>; backend.list_traces("voice")`) against a temp copy of `data/`.
 - The backend does not hot-reload. Restart `python backend.py` after editing it.
 - Load data with adapters: `python adapters/doubleread.py --samples <v2_samples.json>`,
-  `python adapters/voice.py --src ... --items ...`. Reorder for a varied first 30: `python adapters/sample.py data/<eval>/traces.jsonl`.
+  `python adapters/voice.py --src ... --items ...`, or with the index page's **Upload traces** button
+  (`POST /api/upload?filename=&name=`, raw zip or .jsonl body, no multipart dependency; merges by trace id). Reorder for a varied first 30: `python adapters/sample.py data/<eval>/traces.jsonl`.
 
 ## Architecture
 
@@ -59,7 +60,9 @@ toggle, filters, best/worst sort), `EvalDetails.tsx` (one trace), `GroupDetails.
 **Renderer plug-in.** `frontend/src/renderers/index.ts` maps `trace.eval` to a full `Renderer` (with extra hotkeys in a
 `.keys` static) and a compact `Preview` for the group page; unknown evals fall back to JSON. `DoubleReadRenderer`
 raymarches the spec in the browser with `lib/v2_render.js` (a copy from the DoubleRead sandbox; keep in sync by
-copying, not editing) and caches rendered pixels per spec JSON.
+copying, not editing) and caches rendered pixels per spec JSON. `DoubleReadAgentRenderer` (eval `doubleread-agent`,
+schema `agent-trace/1`: `steps[]` of message / tool_call / eval) reuses those helpers for the submitted poster and
+draws each step's `scene_after` / `scenes`; `input.reference` stays behind a reveal button.
 
 **Binary rubrics** live in `frontend/src/criteria.ts`: `CRITERIA` per output (stored as `visual_annotations`,
 a `{key: bool|null}` map) and `GROUP_CRITERIA` per group. The backend stores whatever keys it receives, so adding a
@@ -75,7 +78,7 @@ refs to avoid re-saving unchanged values. Mantine `useHotkeys` is disabled while
 - Hotkeys are documented in three places that must stay in sync: the `?` modal in each detail page, the README table,
   and `.keys` on renderers.
 - Reserved keys on the trace page: arrows, J, 1/2/D, G, U, N, Q W E R T Y (tags), Z X (criteria), Ctrl+Enter, ?, plus
-  renderer keys (M for DoubleRead, A/B/F/Space for voice). On the group page 1–9 pick the best output and Z X C are the
+  renderer keys (M for DoubleRead, M/S for DoubleRead agent, A/B/F/Space for voice). On the group page 1–9 pick the best output and Z X C are the
   group rubric.
 - Windows is the teammates' platform (PowerShell commands in README); keep paths and scripts cross-platform.
 - `fixtures/briefs.json` is the DoubleRead test set (id, brief, two concepts, six distractors, difficulty); keep
