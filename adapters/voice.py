@@ -14,6 +14,7 @@ ap.add_argument("--src", default="../voice-eval/el_full", help="folder with resu
 ap.add_argument("--items", default="../voice-eval/items.json")
 ap.add_argument("--out", default="data/voice")
 ap.add_argument("--threshold", type=float, default=0.5)
+ap.add_argument("--experiment", default=None, help="name for this run (default: the --src folder name)")
 a = ap.parse_args()
 
 src, out = Path(a.src), Path(a.out)
@@ -43,6 +44,7 @@ def clip_view(name, label, ctx=None):
             "words": c.get("words", []), "top_word": c.get("top_word"), "q": ctx and ctx["q"], "target": ctx and ctx["target"]}
 
 
+EXP = a.experiment or src.name
 traces, skipped = [], []
 for p in res["pairs"]:
     it = items.get(p["item"])
@@ -59,7 +61,8 @@ for p in res["pairs"]:
     noise = res.get("noise", {}).get(p["item"], {})
     model = A and clips[A["clip"]].get("model")
     traces.append({
-        "id": f"{p['item']}_{cond}",
+        "id": f"{EXP}:{p['item']}_{cond}",
+        "experiment": EXP,
         "eval": "voice",
         "model": model,
         "condition": cond,
@@ -73,7 +76,13 @@ for p in res["pairs"]:
         "meta": {"item": p["item"], "kind": it.get("kind"), "cue": cond.startswith("cue"), "context_as_previous_text": cond.startswith("ctx")},
     })
 
-(out / "traces.jsonl").write_text("\n".join(json.dumps(t) for t in traces) + "\n", encoding="utf-8")
-print(f"wrote {len(traces)} traces to {out / 'traces.jsonl'}")
+# Keep traces from other experiments; replace this experiment's traces.
+tf = out / "traces.jsonl"
+exp = traces[0]["experiment"] if traces else None
+old = [json.loads(l) for l in tf.read_text(encoding="utf-8").splitlines() if l.strip()] if tf.exists() else []
+traces = [t for t in old if t.get("experiment") not in (exp, None)] + traces
+tf.write_text("\n".join(json.dumps(t) for t in traces) + "\n", encoding="utf-8")
+(out / "traces.full.jsonl").unlink(missing_ok=True)  # an old sample is stale now; re-run adapters/sample.py
+print(f"{len(traces)} traces now in {out / 'traces.jsonl'}")
 if skipped:
     print("skipped:", ", ".join(skipped))

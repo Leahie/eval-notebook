@@ -554,6 +554,32 @@ def put_experiments(name: str, body: Experiments):
     return data
 
 
+@app.get("/api/experiment-runs/{name}")
+def experiment_runs(name: str, annotator: str = "me"):
+    """One row per generation run (trace `experiment`, else meta.experiment, condition): progress, human and grader
+    pass counts, golden marks and failure-mode counts, so runs can be compared side by side."""
+    labels = labels_by_id(name, annotator)
+    out: dict[str, dict] = {}
+    for t in load_traces(name):
+        run = t.get("experiment") or (t.get("meta") or {}).get("experiment") or t.get("condition") or "default"
+        e = out.setdefault(run, {"name": run, "total": 0, "labeled": 0, "pass": 0, "fail": 0, "defer": 0,
+                                 "grader_pass": 0, "grader_n": 0, "golden": 0, "tags": {}})
+        lab = labels.get(t["id"], {})
+        e["total"] += 1
+        if lab.get("label") in ("pass", "fail", "defer"):
+            e["labeled"] += 1
+            e[lab["label"]] += 1
+        if lab.get("golden"):
+            e["golden"] += 1
+        for tag in lab.get("tags", []):
+            e["tags"][tag] = e["tags"].get(tag, 0) + 1
+        g = grader_pass(t)
+        if g is not None:
+            e["grader_n"] += 1
+            e["grader_pass"] += bool(g)
+    return list(out.values())
+
+
 @app.get("/api/golden/{name}")
 def golden_set(name: str, annotator: str = "me"):
     """Golden set as JSONL: every trace marked must-pass / must-fail, with `expected` ("pass" | "fail").

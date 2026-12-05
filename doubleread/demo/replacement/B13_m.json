@@ -1,0 +1,11 @@
+[{"id":"M1","intention":"A prisoner's ankle shackle and chain end in a pawn where the iron ball should be: in this tournament the pawn is what the inmate drags, and the light from the high window picks it out.",
+"concepts":["chess pawn","ball and chain"],"pivot":["pawn"],"canvas":{"w":240,"h":160},"background":1,
+"layers":[
+{"id":"floor","kind":"flat","v":0,"d":"M0 128 H240 V160 H0 Z"},
+{"id":"light","kind":"flat","v":2,"d":"M128 56 H198 V128 L224 160 H104 L128 128 Z"},
+{"id":"leg","kind":"flat","v":0,"d":"M22 0 H56 V114 H76 C80 114 80 128 76 128 H18 V114 H22 Z"},
+{"id":"cuff","kind":"flat","v":2,"d":"M18 96 H60 V108 H18 Z M60 98 H70 V106 H60 Z"},
+{"id":"chain","kind":"flat","v":1,"d":"M68 100 L90 132 L140 142 L140 146 L88 136 L64 104 Z"},
+{"id":"pawn","kind":"flat","v":0,"d":"M161 92 A11 11 0 1 1 160.9 92 Z M150 112 H172 V117 H150 Z M154 117 H168 L176 140 H146 Z M138 140 H184 V150 H138 Z"},
+{"id":"window","kind":"flat","v":2,"d":"M200 10 H232 V40 H200 Z"},
+{"id":"bars","kind":"flat","v":0,"d":"M209 10 H212 V40 H209 Z M220 10 H223 V40 H220 Z"}]}]

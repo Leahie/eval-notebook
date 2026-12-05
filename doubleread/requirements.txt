@@ -1,0 +1,6 @@
+anthropic>=0.75
+numpy
+pillow
+jupyter
+nbformat
+shapely>=2.0

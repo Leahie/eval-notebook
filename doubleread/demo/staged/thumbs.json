@@ -1,0 +1,30 @@
+[
+ {"id":"T1","idea":"Cinema strip. A huge dark headland fills the right two-thirds; one thin light beam crosses the whole frame; the tower is a sliver.","concepts":["lighthouse","candle"],"pivot":["tower"],
+  "canvas":{"w":240,"h":102},"background":2,"layers":[
+  {"id":"land","kind":"flat","v":0,"d":"M80 102 L110 40 L240 30 V102 Z"},
+  {"id":"sea","kind":"flat","v":0,"d":"M0 86 H240 V102 H0 Z"},
+  {"id":"tower","kind":"flat","v":0,"d":"M58 86 L61 52 H65 L68 86 Z"},
+  {"id":"beam","kind":"flat","v":2,"d":"M63 52 L240 38 V50 Z"}]},
+ {"id":"T2","idea":"Frame in frame, keeper's POV. Dark room, one light window. A candle on the sill lines up exactly with the far lighthouse: its flame IS the far lamp.","concepts":["lighthouse","candle"],"pivot":["candle"],
+  "canvas":{"w":150,"h":150},"background":0,"layers":[
+  {"id":"window","kind":"flat","v":2,"d":"M40 20 H120 V112 H40 Z"},
+  {"id":"far","kind":"flat","v":0,"d":"M40 92 H120 V112 H40 Z M82 92 L84 64 H88 L90 92 Z"},
+  {"id":"candle","kind":"flat","v":2,"d":"M80 112 H92 V140 H80 Z M86 54 C90 60 90 66 86 68 C82 66 82 60 86 54 Z"}]},
+ {"id":"T3","idea":"Tall poster, extreme low angle: the tower base fills the bottom, light only at the very top.","concepts":["lighthouse","candle"],"pivot":["top"],
+  "canvas":{"w":90,"h":200},"background":0,"layers":[
+  {"id":"sky","kind":"flat","v":2,"d":"M0 0 H90 V40 H0 Z"},
+  {"id":"tower","kind":"flat","v":0,"d":"M20 200 L36 30 H54 L70 200 Z"},
+  {"id":"top","kind":"flat","v":2,"d":"M40 30 C44 18 46 18 50 30 Z"}]},
+ {"id":"T4","idea":"Wide 16:9, horizon low. The beam is the biggest light shape, a wedge across a dark sky.","concepts":["lighthouse","candle"],"pivot":["beam"],
+  "canvas":{"w":192,"h":108},"background":0,"layers":[
+  {"id":"beam","kind":"flat","v":2,"d":"M40 70 L192 10 V60 Z"},
+  {"id":"tower","kind":"flat","v":2,"d":"M36 96 L38 70 H42 L44 96 Z"}]},
+ {"id":"T5","idea":"Dutch angle: the tower tilts across a tall frame, the keeper's world off balance.","concepts":["lighthouse","candle"],"pivot":["tower"],
+  "canvas":{"w":100,"h":180},"background":2,"layers":[
+  {"id":"tower","kind":"flat","v":0,"d":"M10 180 L62 30 L76 36 L40 180 Z"},
+  {"id":"sea","kind":"flat","v":0,"d":"M0 160 L100 140 V180 H0 Z"}]},
+ {"id":"T6","idea":"Top-down at dawn: the lighthouse's long shadow lies across light water like a burnt-down wick.","concepts":["lighthouse","candle"],"pivot":["shadow"],
+  "canvas":{"w":200,"h":120},"background":2,"layers":[
+  {"id":"rock","kind":"flat","v":0,"d":"M20 50 C30 30 60 30 70 50 C60 70 30 70 20 50 Z"},
+  {"id":"shadow","kind":"flat","v":0,"d":"M45 46 L190 40 L190 52 L45 54 Z"}]}
+]

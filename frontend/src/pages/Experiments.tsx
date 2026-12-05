@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { Button, Card, Code, Collapse, Group, Loader, Stack, Text, Textarea, TextInput, Title } from "@mantine/core";
+import { Badge, Button, Card, Code, Collapse, Group, Loader, Stack, Table, Text, Textarea, TextInput, Title } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { api, Experiment } from "../api";
+import { api, Experiment, ExperimentRun } from "../api";
+
+const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}%` : "n/a");
 
 // Experiments log: one entry per "change one thing and repeat" loop, plus a Markdown summary
 // (stats + learnings) to paste into the team channel. Saved to data/<eval>/experiments.json.
@@ -15,12 +17,16 @@ export function ExperimentsPage() {
   const [copied, setCopied] = useState(false);
   const [debounced] = useDebouncedValue(JSON.stringify(exps), 700);
   const [saved, setSaved] = useState<string>("");
+  const [runs, setRuns] = useState<ExperimentRun[]>([]);
 
   useEffect(() => {
     api.experiments(evalName).then((e) => {
       setExps(e);
       setSaved(JSON.stringify(e));
     });
+  }, [evalName]);
+  useEffect(() => {
+    api.experimentRuns(evalName).then(setRuns).catch(() => setRuns([]));
   }, [evalName]);
   useEffect(() => {
     if (exps && debounced !== saved && debounced !== "null") {
@@ -77,6 +83,38 @@ export function ExperimentsPage() {
           <Code block style={{ whiteSpace: "pre-wrap" }}>{summary}</Code>
         </Card>
       </Collapse>
+
+      {runs.length > 1 && (
+        <Card withBorder mb="md">
+          <Text fw={600} size="sm" mb={4}>Runs (by trace experiment)</Text>
+          <Table striped withRowBorders={false} fz="sm">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>run</Table.Th><Table.Th>reviewed</Table.Th><Table.Th>human pass</Table.Th>
+                <Table.Th>grader pass</Table.Th><Table.Th>golden</Table.Th><Table.Th>top failure modes</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {runs.map((r) => (
+                <Table.Tr key={r.name}>
+                  <Table.Td><code>{r.name}</code></Table.Td>
+                  <Table.Td>{r.labeled} / {r.total}</Table.Td>
+                  <Table.Td>{pct(r.pass, r.pass + r.fail)}</Table.Td>
+                  <Table.Td>{pct(r.grader_pass, r.grader_n)}</Table.Td>
+                  <Table.Td>{r.golden}</Table.Td>
+                  <Table.Td>
+                    <Group gap={4}>
+                      {Object.entries(r.tags).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => (
+                        <Badge key={k} size="xs" variant="light" color="red">{k}: {v}</Badge>
+                      ))}
+                    </Group>
+                  </Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Card>
+      )}
 
       <Stack>
         {exps.length === 0 && (

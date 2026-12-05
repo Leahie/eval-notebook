@@ -1,0 +1,34 @@
+[
+ {"id":"R1","idea":"Shown: a pawn. Absent: the iron ball of a ball-and-chain. Slot/cues: ankle shackle and chain leading to where the ball should be. Operation: similarity (a pawn is the prisoner).","concepts":["chess pawn","ball and chain"],"pivot":["pawn"],
+  "canvas":{"w":240,"h":102},"background":2,"layers":[
+  {"id":"floor","kind":"flat","v":0,"d":"M0 86 H240 V102 H0 Z"},
+  {"id":"ankle","kind":"flat","v":0,"d":"M30 0 H52 V70 C52 80 44 86 30 86 Z M46 66 H58 V76 H46 Z"},
+  {"id":"chain","kind":"flat","v":0,"d":"M58 69 H150 V73 H58 Z"},
+  {"id":"pawn","kind":"flat","v":0,"d":"M162 44 A11 11 0 1 1 161.9 44 Z M156 62 H170 L176 80 H150 Z M144 80 H182 V86 H144 Z"}]},
+ {"id":"R2","idea":"Shown: a rook. Absent: the prison watchtower. Slot/cues: the tower's place on the perimeter wall, with barbed wire and a searchlight beam coming from the rook's top. Operation: similarity (rook = tower).","concepts":["chess rook","prison watchtower"],"pivot":["rook"],
+  "canvas":{"w":120,"h":180},"background":0,"layers":[
+  {"id":"wall","kind":"flat","v":2,"d":"M0 130 H120 V180 H0 Z"},
+  {"id":"rook","kind":"flat","v":2,"d":"M44 130 L48 70 H72 L76 130 Z M42 56 H78 V70 H42 Z M42 48 H50 V56 H42 Z M56 48 H64 V56 H56 Z M70 48 H78 V56 H70 Z"},
+  {"id":"beam","kind":"flat","v":2,"d":"M72 60 L120 20 V44 Z"},
+  {"id":"wire","kind":"flat","v":2,"d":"M0 124 L10 118 L20 124 L30 118 L40 124 V127 H0 Z M80 124 L90 118 L100 124 L110 118 L120 124 V127 H80 Z"}]},
+ {"id":"R3","idea":"Shown: a pawn. Absent: the inmate in a mugshot. Slot/cues: height-chart lines behind, a number board held where the chest would be. Operation: similarity.","concepts":["chess pawn","mugshot"],"pivot":["pawn"],
+  "canvas":{"w":150,"h":150},"background":2,"layers":[
+  {"id":"lines","kind":"flat","v":0,"d":"M0 30 H150 V32 H0 Z M0 55 H150 V57 H0 Z M0 80 H150 V82 H0 Z M0 105 H150 V107 H0 Z M0 130 H150 V132 H0 Z"},
+  {"id":"pawn","kind":"flat","v":0,"d":"M75 40 A16 16 0 1 1 74.9 40 Z M66 68 H84 L96 130 H54 Z M46 130 H104 V150 H46 Z"},
+  {"id":"board","kind":"flat","v":2,"d":"M52 98 H98 V118 H52 Z"}]},
+ {"id":"R4","idea":"Shown: a king. Absent: the prisoner in the cell. Slot/cues: cell bars in front, a bunk, a high small window. Operation: opposition (the most powerful piece is the one locked up).","concepts":["chess king","prisoner in a cell"],"pivot":["king"],
+  "canvas":{"w":192,"h":108},"background":0,"layers":[
+  {"id":"window","kind":"flat","v":2,"d":"M120 14 H150 V34 H120 Z"},
+  {"id":"king","kind":"flat","v":2,"d":"M94 26 H98 V32 H104 V36 H98 V42 H94 V36 H88 V32 H94 Z M86 46 H106 L112 96 H80 Z"},
+  {"id":"bars","kind":"flat","v":0,"d":"M60 0 H66 V108 H60 Z M84 0 H90 V108 H84 Z M108 0 H114 V108 H108 Z M132 0 H138 V108 H132 Z"}]},
+ {"id":"R5","idea":"Shown: a checkerboard. Absent: the barred window's light falling on the cell floor. Slot/cues: a high barred window and a light shaft ending in the floor patch. Operation: similarity.","concepts":["chessboard","light through prison bars"],"pivot":["board"],
+  "canvas":{"w":100,"h":200},"background":0,"layers":[
+  {"id":"window","kind":"flat","v":2,"d":"M30 10 H70 V40 H30 Z"},
+  {"id":"shaft","kind":"flat","v":2,"d":"M30 40 H70 L96 150 H20 Z"},
+  {"id":"board","kind":"flat","v":0,"d":"M20 150 H40 V170 H20 Z M60 150 H80 V170 H60 Z M40 170 H60 V190 H40 Z M80 170 H96 V190 H80 Z M0 170 H20 V190 H0 Z"}]},
+ {"id":"R6","idea":"Shown: an L-shaped knight's move path. Absent: the escape tunnel. Slot/cues: dug earth under the prison wall, the tunnel going two down and one across and coming up outside. Operation: opposition (the only piece that jumps walls).","concepts":["knight's move","escape tunnel"],"pivot":["tunnel"],
+  "canvas":{"w":200,"h":120},"background":0,"layers":[
+  {"id":"sky","kind":"flat","v":2,"d":"M0 0 H200 V50 H0 Z"},
+  {"id":"wall","kind":"flat","v":0,"d":"M80 10 H110 V50 H80 Z"},
+  {"id":"tunnel","kind":"flat","v":2,"d":"M50 50 H62 V100 H150 V50 H162 V112 H50 Z"}]}
+]

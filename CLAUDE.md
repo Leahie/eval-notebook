@@ -35,7 +35,7 @@ cd frontend; npm run build
 ## Architecture
 
 **Data flow.** `data/<eval>/traces.jsonl` (one JSON trace per line, written by an adapter or by the generator in the
-sibling `doubleread-dev` repo) is the read-only input. Human work goes to `data/<eval>/labels.sqlite` (tables `labels`
+`doubleread/` subfolder) is the read-only input. Human work goes to `data/<eval>/labels.sqlite` (tables `labels`
 and `group_labels`, keyed by trace/group id **and annotator**). `tags.json` and `experiments.json` in the same folder are
 shared, committed, last-write-wins files. Media is served from `data/<eval>/` at `/media/<eval>/...`. Re-running an
 adapter never touches labels.

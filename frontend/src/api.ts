@@ -38,6 +38,20 @@ export interface Experiment {
   next: string;
 }
 
+// Per generation run (trace `experiment`) counts, for comparing runs side by side.
+export interface ExperimentRun {
+  name: string;
+  total: number;
+  labeled: number;
+  pass: number;
+  fail: number;
+  defer: number;
+  grader_pass: number;
+  grader_n: number;
+  golden: number;
+  tags: Record<string, number>;
+}
+
 // Binary per-criterion checks, keyed by criterion id (see CRITERIA in pages/EvalDetails.tsx).
 // true = yes, false = no, null/missing = not judged yet.
 export type VisualAnnotations = Record<string, boolean | null>;
@@ -197,6 +211,7 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ experiments }),
     })),
+  experimentRuns: (ev: string) => j<ExperimentRun[]>(fetch(u(`/api/experiment-runs/${ev}`))),
   summary: async (ev: string) => {
     const r = await fetch(u(`/api/summary/${ev}`));
     if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);

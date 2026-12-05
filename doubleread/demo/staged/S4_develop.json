@@ -1,0 +1,67 @@
+{
+ "intention": "Keeper's POV on his last night, conceal-and-reveal: his dark profile in the foreground watches the distant dark lighthouse; the burnt-down candle on his sill lines up under it, so the tower becomes the candle's body and the flame becomes the lamp throwing its beam. The beam is kept short so the flame stays the hottest spot.",
+ "concepts": [
+  "lighthouse",
+  "candle"
+ ],
+ "pivot": [
+  "flame",
+  "stub"
+ ],
+ "from_thumbnail": "T2",
+ "canvas": {
+  "w": 240,
+  "h": 150
+ },
+ "background": 0,
+ "layers": [
+  {
+   "id": "window",
+   "kind": "flat",
+   "v": 1,
+   "d": "M70 10 H230 V112 H70 Z"
+  },
+  {
+   "id": "rays",
+   "kind": "flat",
+   "v": 2,
+   "d": "M176 50 L212 40 V47 Z M176 50 L130 40 V47 Z"
+  },
+  {
+   "id": "sea",
+   "kind": "flat",
+   "v": 0,
+   "d": "M70 92 H230 V112 H70 Z"
+  },
+  {
+   "id": "tower",
+   "kind": "flat",
+   "v": 0,
+   "d": "M169 92 L173 62 H179 L183 92 Z M170 59 H182 V62 H170 Z"
+  },
+  {
+   "id": "flame",
+   "kind": "flat",
+   "v": 2,
+   "d": "M176 39 C183 49 183 55 176 58 C169 55 169 49 176 39 Z"
+  },
+  {
+   "id": "sill",
+   "kind": "flat",
+   "v": 1,
+   "d": "M60 112 H240 V122 H60 Z"
+  },
+  {
+   "id": "stub",
+   "kind": "flat",
+   "v": 2,
+   "d": "M169 92 H183 V112 H169 Z M183 95 H186 V105 A1.5 1.5 0 0 1 183 105 Z M163 112 C167 108 185 108 189 112 Z"
+  },
+  {
+   "id": "keeper",
+   "kind": "flat",
+   "v": 0,
+   "d": "M10 150 C12 126 30 114 52 110 C56 96 52 80 62 70 C72 60 90 62 96 74 L99 82 L107 88 L101 92 L103 96 L100 98 L102 102 C100 106 96 108 92 110 C110 120 122 134 126 150 Z"
+  }
+ ]
+}

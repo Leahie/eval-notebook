@@ -1,0 +1,808 @@
+{
+ "_doc": "Replacement-metaphor briefs derived from a public dataset of real print ads labelled 'Object Replacement' (an object is shown in the context where another, absent object is expected = Phillips & McQuarrie 2004 replacement). Each item keeps the dataset's ground-truth pair: shown = the object placed in the slot, absent = the expected object the viewer infers. Briefs are one line in the B-series style, paraphrased from the ad's action-reason annotations, with brand names removed. Only images where >=2 annotators independently labelled Object Replacement are used; agreement = replacement labels / atypicality annotations for that image. IDs are D-series so they never collide with hand-written B briefs. Add, never edit in place.",
+ "source": {
+  "dataset": "Pitt Image Ads + Atypicality annotations (aty.csv)",
+  "url": "https://github.com/mseslami/creative-idea-generation/blob/main/aty.csv",
+  "upstream": [
+   "https://people.cs.pitt.edu/~kovashka/ads/",
+   "https://openaccess.thecvf.com/content/ICCV2021/html/Guo_Detecting_Persuasive_Atypicality_by_Modeling_Contextual_Compatibility_ICCV_2021_paper.html"
+  ],
+  "label_field": "method == 'Object Replacement' (obj1 = placed object, obj2 = expected object)",
+  "pool": "793 images with >=1 Object Replacement label; 197 with >=2; 44 picked here",
+  "license": "Annotations: Pitt Image Ads dataset (Hussain et al., CVPR 2017; no explicit license, released for research) + atypicality labels (Guo et al., ICCV 2021) as redistributed in github.com/mseslami/creative-idea-generation (MIT). Only text concepts are used here; no images. Briefs are paraphrased by Claude."
+ },
+ "briefs": [
+  {
+   "id": "D01",
+   "brief": "Ad for a tea that takes you somewhere far away.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "airplane window",
+    "absent": "tea bag",
+    "message": "this tea transports you somewhere else"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "38592",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D02",
+   "brief": "Ad for surgical instruments that are state-of-the-art technology.",
+   "domain": "health",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "surgical instruments",
+    "absent": "spaceship",
+    "message": "the instruments are cutting-edge technology"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "66650",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D03",
+   "brief": "Ad for a fried chicken restaurant that makes eating fun.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "fried chicken drumsticks (in a bucket)",
+    "absent": "drumsticks (and drum)",
+    "message": "you can play with your food"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "81610",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D04",
+   "brief": "Ad for a nature TV channel showing that animals care for each other like humans do.",
+   "domain": "media",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "bears",
+    "absent": "people",
+    "message": "animals care about each other like humans"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "102921",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D05",
+   "brief": "Poster warning drivers that cyclists on the road are like hunted game.",
+   "domain": "safety",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "bicycle handlebars",
+    "absent": "deer antlers",
+    "message": "watch out for cyclists"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "35770",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D06",
+   "brief": "Ad for a vodka as the centrepiece of the holidays.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "vodka bottle",
+    "absent": "Christmas tree",
+    "message": "this vodka is festive"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "158652",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D07",
+   "brief": "Ad for a salad dressing that makes vegetables taste light and fresh.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "salad cream jar",
+    "absent": "sun",
+    "message": "it makes vegetables taste good"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "67070",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D08",
+   "brief": "Poster against drink driving.",
+   "domain": "safety",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "chalk outline of a bottle",
+    "absent": "chalk outline of a human body",
+    "message": "drinking and driving kills people"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "127311",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D09",
+   "brief": "Ad for a brain and spine clinic that sees every patient as unique.",
+   "domain": "health",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "fingerprint",
+    "absent": "brain",
+    "message": "specialized, individual neurology care"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "66420",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D10",
+   "brief": "Poster about people who are always on their phones.",
+   "domain": "editorial",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cell phone",
+    "absent": "person's head",
+    "message": "we are always on our phones"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "90950",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D11",
+   "brief": "Campaign poster against wearing fur.",
+   "domain": "advocacy",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "human worn as a stole",
+    "absent": "fox fur stole",
+    "message": "wearing fur harms animals"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "45860",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D12",
+   "brief": "Ad for an iced coffee drink that lifts your spirits on a spring day.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "iced coffee drink",
+    "absent": "kite",
+    "message": "it will lift your spirits"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "140181",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D13",
+   "brief": "Poster urging people to plant trees.",
+   "domain": "advocacy",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "human arm and hand",
+    "absent": "tree trunk and branches",
+    "message": "we can help nature grow"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "103281",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D14",
+   "brief": "Ad for a beer that feels luxurious and elegant.",
+   "domain": "food & drink",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "beer bottle",
+    "absent": "peacock body",
+    "message": "this beer is elegant"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "10532",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D15",
+   "brief": "Poster for a survival TV show where the host eats whatever the wild provides.",
+   "domain": "media",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "leaf full of grubs",
+    "absent": "box of french fries",
+    "message": "survival on food not normally eaten"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "52490",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D16",
+   "brief": "Campaign poster about women being silenced by discrimination.",
+   "domain": "advocacy",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "search box",
+    "absent": "mouth",
+    "message": "women are still treated unequally"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "71780",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D17",
+   "brief": "Ad for a data backup service that frees up your time.",
+   "domain": "tech",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "computer server",
+    "absent": "surfer",
+    "message": "the product frees you to do other things"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "142070",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D18",
+   "brief": "Ad for a pomegranate juice that is a shot of health.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "pomegranate juice bottle",
+    "absent": "IV drip bag",
+    "message": "the juice keeps you healthy"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "104801",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D19",
+   "brief": "Ad for a ginger ale that is loaded with refreshment.",
+   "domain": "food & drink",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "ginger ale bottle",
+    "absent": "gun",
+    "message": "loaded with refreshment"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "21150",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D20",
+   "brief": "Ad for camera lenses that capture the world accurately.",
+   "domain": "tech",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "sun",
+    "absent": "soccer ball",
+    "message": "the lens captures the world around you"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "136350",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D21",
+   "brief": "Ad for chocolates that say what is hard to say.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "chocolate kiss",
+    "absent": "diamond ring",
+    "message": "say it with chocolate"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "67470",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D22",
+   "brief": "Ad for a milk chocolate bar full of real milk.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "chocolate bars",
+    "absent": "milk bottles",
+    "message": "there is milk in the chocolate"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "20552",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D23",
+   "brief": "Ad for a cookie that makes snack time an adventure.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "sandwich cookie",
+    "absent": "hot air balloon",
+    "message": "the cookie is adventurous"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "111040",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D24",
+   "brief": "Ad for football boots that let you destroy the ball.",
+   "domain": "sport",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "soccer ball (injured)",
+    "absent": "injured player",
+    "message": "the boots help you annihilate the ball"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "136200",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D25",
+   "brief": "Road safety poster about running red lights.",
+   "domain": "safety",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "body under a sheet",
+    "absent": "pedestrian crossing stripes",
+    "message": "running a red light can kill a pedestrian"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "127250",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D26",
+   "brief": "Ad for snack peanuts that are always ahead of the competition.",
+   "domain": "food & drink",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "peanut",
+    "absent": "car",
+    "message": "always ahead of the competition"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "117002",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D27",
+   "brief": "Ad for a swim school that can teach anyone to swim.",
+   "domain": "sport",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "chicken",
+    "absent": "duck",
+    "message": "even a non-swimmer can learn"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "143060",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D28",
+   "brief": "Ad for a consulting firm that is big but nimble.",
+   "domain": "business",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "elephant",
+    "absent": "surfer",
+    "message": "large but nimble"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "142170",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D29",
+   "brief": "Anti-smoking poster: smoking kills.",
+   "domain": "health",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cigarette",
+    "absent": "bullet",
+    "message": "smoking is as deadly as a bullet"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "135170",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D30",
+   "brief": "Ad for a chewing gum that keeps teeth white.",
+   "domain": "health",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "chewing gum",
+    "absent": "toothbrush bristles",
+    "message": "the gum is like brushing your teeth"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "151172",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D31",
+   "brief": "Ad for an all-natural bug repellent.",
+   "domain": "home",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "frog",
+    "absent": "insect repellent spray",
+    "message": "natural protection from bugs"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "79480",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D32",
+   "brief": "Ad for a doughnut and coffee shop that opens early.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "doughnut",
+    "absent": "rooster's face",
+    "message": "they rise early with you"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "43761",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D33",
+   "brief": "Anti-smoking poster: smoking tastes disgusting.",
+   "domain": "health",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cigarette butts and ash",
+    "absent": "food on a plate",
+    "message": "cigarettes taste bad"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "135240",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D34",
+   "brief": "Ad for ketchup that rescues bland food.",
+   "domain": "food & drink",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cardboard",
+    "absent": "fried egg",
+    "message": "without it, food tastes like cardboard"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "67090",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D35",
+   "brief": "Ad for a car that keeps you safe on the road.",
+   "domain": "automotive",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "train tracks",
+    "absent": "highway",
+    "message": "the car keeps you safe"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "69431",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D36",
+   "brief": "Anti-smoking poster for young women: smoking won't make you pretty.",
+   "domain": "health",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cigarette",
+    "absent": "lipstick",
+    "message": "smoking makes you ugly"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "107982",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D37",
+   "brief": "Ad for a ketchup made from real tomatoes.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "ketchup bottle",
+    "absent": "tomato",
+    "message": "it's natural"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "67272",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D38",
+   "brief": "Ad for sneakers that are a limousine for your feet.",
+   "domain": "fashion",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "sneaker",
+    "absent": "limousine",
+    "message": "luxury for your feet"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "32251",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D39",
+   "brief": "Ad for motorsport racing gear.",
+   "domain": "sport",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "man (racing driver)",
+    "absent": "race car",
+    "message": "the gear makes you a better racer"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "121352",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D40",
+   "brief": "Ad for a skate shop run by people who love the sport.",
+   "domain": "sport",
+   "difficulty": "medium",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "ocean wave",
+    "absent": "skateboard ramp",
+    "message": "they know and care about skating"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "141450",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D41",
+   "brief": "Ad for a cola that makes every ballgame better.",
+   "domain": "food & drink",
+   "difficulty": "easy",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "cup of cola",
+    "absent": "baseball",
+    "message": "things go better with cola, like baseball"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "29770",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D42",
+   "brief": "Poster against cutting down forests for paper.",
+   "domain": "advocacy",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "trees",
+    "absent": "X's and O's in tic-tac-toe",
+    "message": "trees are sacrificed to make paper"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "67370",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D43",
+   "brief": "Ad for business machines that launch you into the future.",
+   "domain": "tech",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "vacuum tubes / light bulb",
+    "absent": "rocket",
+    "message": "technology that is the way of the future"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "73370",
+    "agreement": "2/2"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  },
+  {
+   "id": "D44",
+   "brief": "Awareness poster: people with epilepsy can marry and live full lives.",
+   "domain": "health",
+   "difficulty": "hard",
+   "metaphor_type": "replacement",
+   "reference": {
+    "shown": "diamond ring",
+    "absent": "letter O",
+    "message": "epilepsy won't stop you from being happy"
+   },
+   "provenance": {
+    "dataset": "pitt-ads-atypicality",
+    "image_id": "66340",
+    "agreement": "3/3"
+   },
+   "license": "research-use (Pitt Ads, no explicit license); repo MIT; brief text paraphrased"
+  }
+ ]
+}

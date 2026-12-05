@@ -5,3 +5,12 @@ frontend/dist/
 data/*/media/
 data/*/labels.sqlite
 data/*/labels.sqlite-*
+
+# doubleread
+.env
+**/.env
+doubleread/.venv/
+doubleread/node_modules/
+doubleread/runs/cache/
+**/__pycache__/
+*.zip

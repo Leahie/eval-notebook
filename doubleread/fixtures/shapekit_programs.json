@@ -1,0 +1,1218 @@
+{
+ "_about": "Shape-kit programs: per-tool sandboxes, K1 rebuilt with the kit, and target shapes for the toolset test. Each program is a list of tool calls replayed by drshapes.build.",
+ "sandbox": {
+  "pen": {
+   "corners only": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "a",
+      "points": [
+       [
+        30,
+        100
+       ],
+       [
+        80,
+        20
+       ],
+       [
+        130,
+        100
+       ]
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "same points, all smooth": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "a",
+      "points": [
+       [
+        30,
+        100,
+        "s"
+       ],
+       [
+        80,
+        20,
+        "s"
+       ],
+       [
+        130,
+        100,
+        "s"
+       ]
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "leaf: 2 corners + 2 smooth": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "a",
+      "points": [
+       [
+        20,
+        60
+       ],
+       [
+        80,
+        25,
+        "s"
+       ],
+       [
+        140,
+        60
+       ],
+       [
+        80,
+        95,
+        "s"
+       ]
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "corners, round=8": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "a",
+      "points": [
+       [
+        30,
+        100
+       ],
+       [
+        80,
+        20
+       ],
+       [
+        130,
+        100
+       ]
+      ],
+      "v": 0,
+      "round": 8
+     }
+    ]
+   },
+   "half profile + mirror_x (vase)": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "a",
+      "points": [
+       [
+        80,
+        10
+       ],
+       [
+        56,
+        10
+       ],
+       [
+        60,
+        22,
+        "s"
+       ],
+       [
+        46,
+        50,
+        "s"
+       ],
+       [
+        62,
+        80,
+        "s"
+       ],
+       [
+        50,
+        110
+       ],
+       [
+        80,
+        110
+       ]
+      ],
+      "v": 0,
+      "mirror_x": 80
+     }
+    ]
+   }
+  },
+  "prim": {
+   "rect + round rect": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "rect",
+      "x": 15,
+      "y": 30,
+      "w": 55,
+      "h": 60,
+      "v": 0
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "rect",
+      "x": 90,
+      "y": 30,
+      "w": 55,
+      "h": 60,
+      "round": 12,
+      "v": 0
+     }
+    ]
+   },
+   "ellipse + hexagon": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "ellipse",
+      "x": 42,
+      "y": 60,
+      "w": 60,
+      "h": 40,
+      "v": 0
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "ngon",
+      "x": 118,
+      "y": 60,
+      "w": 60,
+      "n": 6,
+      "v": 0
+     }
+    ]
+   },
+   "star (ngon inner=0.45)": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "ngon",
+      "x": 80,
+      "y": 62,
+      "w": 100,
+      "n": 5,
+      "inner": 0.45,
+      "v": 0
+     }
+    ]
+   },
+   "thick line + rotated rect": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "line",
+      "points": [
+       [
+        15,
+        100
+       ],
+       [
+        45,
+        30
+       ],
+       [
+        75,
+        100
+       ],
+       [
+        105,
+        30
+       ]
+      ],
+      "width": 8,
+      "v": 0
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "rect",
+      "x": 115,
+      "y": 40,
+      "w": 30,
+      "h": 40,
+      "rotate": 30,
+      "v": 0
+     }
+    ]
+   }
+  },
+  "spine": {
+   "S-curve, even width": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "spine",
+      "id": "a",
+      "points": [
+       [
+        20,
+        90,
+        10
+       ],
+       [
+        60,
+        30,
+        10
+       ],
+       [
+        100,
+        90,
+        10
+       ],
+       [
+        140,
+        30,
+        10
+       ]
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "flame: taper to a tip": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "spine",
+      "id": "a",
+      "points": [
+       [
+        80,
+        110,
+        34
+       ],
+       [
+        74,
+        80,
+        30
+       ],
+       [
+        86,
+        50,
+        18
+       ],
+       [
+        76,
+        25,
+        8
+       ],
+       [
+        84,
+        8,
+        1
+       ]
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "arm (smooth=false)": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "spine",
+      "id": "a",
+      "points": [
+       [
+        20,
+        100,
+        16
+       ],
+       [
+        70,
+        60,
+        12
+       ],
+       [
+        120,
+        70,
+        9
+       ],
+       [
+        140,
+        40,
+        6
+       ]
+      ],
+      "v": 0,
+      "smooth": false
+     }
+    ]
+   }
+  },
+  "combine": {
+   "keyhole = circle ∪ trapezoid": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "c",
+      "kind": "ellipse",
+      "x": 80,
+      "y": 42,
+      "w": 40,
+      "h": 40
+     },
+     {
+      "tool": "pen",
+      "id": "t",
+      "points": [
+       [
+        72,
+        50
+       ],
+       [
+        88,
+        50
+       ],
+       [
+        100,
+        110
+       ],
+       [
+        60,
+        110
+       ]
+      ]
+     },
+     {
+      "tool": "combine",
+      "id": "keyhole",
+      "op": "union",
+      "pieces": [
+       "c",
+       "t"
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "crescent = circle − circle": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "ellipse",
+      "x": 80,
+      "y": 60,
+      "w": 90,
+      "h": 90
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "ellipse",
+      "x": 105,
+      "y": 48,
+      "w": 80,
+      "h": 80
+     },
+     {
+      "tool": "combine",
+      "id": "moon",
+      "op": "subtract",
+      "pieces": [
+       "a",
+       "b"
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "lens = intersect": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "ellipse",
+      "x": 60,
+      "y": 60,
+      "w": 90,
+      "h": 90
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "ellipse",
+      "x": 100,
+      "y": 60,
+      "w": 90,
+      "h": 90
+     },
+     {
+      "tool": "combine",
+      "id": "lens",
+      "op": "intersect",
+      "pieces": [
+       "a",
+       "b"
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "xor (rings)": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "a",
+      "kind": "ellipse",
+      "x": 60,
+      "y": 60,
+      "w": 90,
+      "h": 90
+     },
+     {
+      "tool": "prim",
+      "id": "b",
+      "kind": "ellipse",
+      "x": 100,
+      "y": 60,
+      "w": 90,
+      "h": 90
+     },
+     {
+      "tool": "combine",
+      "id": "x",
+      "op": "xor",
+      "pieces": [
+       "a",
+       "b"
+      ],
+      "v": 0
+     }
+    ]
+   },
+   "negative space: door − figure": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 0,
+    "calls": [
+     {
+      "tool": "prim",
+      "id": "door",
+      "kind": "rect",
+      "x": 50,
+      "y": 10,
+      "w": 60,
+      "h": 105
+     },
+     {
+      "tool": "prim",
+      "id": "head",
+      "kind": "ellipse",
+      "x": 80,
+      "y": 40,
+      "w": 22,
+      "h": 22
+     },
+     {
+      "tool": "pen",
+      "id": "body",
+      "points": [
+       [
+        75,
+        48
+       ],
+       [
+        85,
+        48
+       ],
+       [
+        98,
+        115
+       ],
+       [
+        62,
+        115
+       ]
+      ]
+     },
+     {
+      "tool": "combine",
+      "id": "fig",
+      "op": "union",
+      "pieces": [
+       "head",
+       "body"
+      ]
+     },
+     {
+      "tool": "combine",
+      "id": "cut",
+      "op": "subtract",
+      "pieces": [
+       "door",
+       "fig"
+      ],
+      "v": 2,
+      "keep": true
+     }
+    ]
+   }
+  },
+  "mirror": {
+   "face profile mirrored = Rubin vase": {
+    "canvas": {
+     "w": 160,
+     "h": 120
+    },
+    "background": 2,
+    "calls": [
+     {
+      "tool": "pen",
+      "id": "face",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        52,
+        0
+       ],
+       [
+        54,
+        18,
+        "s"
+       ],
+       [
+        48,
+        30
+       ],
+       [
+        60,
+        42
+       ],
+       [
+        50,
+        48
+       ],
+       [
+        58,
+        58
+       ],
+       [
+        52,
+        64
+       ],
+       [
+        50,
+        76,
+        "s"
+       ],
+       [
+        60,
+        96,
+        "s"
+       ],
+       [
+        52,
+        120
+       ],
+       [
+        0,
+        120
+       ]
+      ],
+      "v": 0
+     },
+     {
+      "tool": "mirror",
+      "id": "both",
+      "source": "face",
+      "x": 80
+     }
+    ]
+   }
+  }
+ },
+ "k1": {
+  "canvas": {
+   "w": 320,
+   "h": 136
+  },
+  "background": 0,
+  "concepts": [
+   "person in a doorway",
+   "keyhole"
+  ],
+  "pivot": [
+   "figure"
+  ],
+  "calls": [
+   {
+    "tool": "prim",
+    "id": "door",
+    "kind": "rect",
+    "x": 188,
+    "y": 18,
+    "w": 52,
+    "h": 94,
+    "v": 2
+   },
+   {
+    "tool": "pen",
+    "id": "spill",
+    "points": [
+     [
+      188,
+      112
+     ],
+     [
+      240,
+      112
+     ],
+     [
+      304,
+      136
+     ],
+     [
+      120,
+      136
+     ]
+    ],
+    "v": 2
+   },
+   {
+    "tool": "prim",
+    "id": "head",
+    "kind": "ellipse",
+    "x": 214,
+    "y": 46,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "tool": "pen",
+    "id": "body",
+    "points": [
+     [
+      209,
+      54
+     ],
+     [
+      219,
+      54
+     ],
+     [
+      230,
+      112
+     ],
+     [
+      198,
+      112
+     ]
+    ]
+   },
+   {
+    "tool": "combine",
+    "id": "figure",
+    "op": "union",
+    "pieces": [
+     "head",
+     "body"
+    ],
+    "v": 0
+   },
+   {
+    "tool": "pen",
+    "id": "cast",
+    "points": [
+     [
+      198,
+      112
+     ],
+     [
+      230,
+      112
+     ],
+     [
+      214,
+      136
+     ],
+     [
+      150,
+      136
+     ]
+    ],
+    "v": 0
+   }
+  ]
+ },
+ "targets": {
+  "keyhole": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "prim",
+     "id": "c",
+     "kind": "ellipse",
+     "x": 80,
+     "y": 55,
+     "w": 50,
+     "h": 50
+    },
+    {
+     "tool": "pen",
+     "id": "t",
+     "points": [
+      [
+       70,
+       65
+      ],
+      [
+       90,
+       65
+      ],
+      [
+       106,
+       140
+      ],
+      [
+       54,
+       140
+      ]
+     ]
+    },
+    {
+     "tool": "combine",
+     "id": "k",
+     "op": "union",
+     "pieces": [
+      "c",
+      "t"
+     ],
+     "v": 0
+    }
+   ],
+   "desc": "a keyhole",
+   "suits": "booleans"
+  },
+  "crescent": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "prim",
+     "id": "a",
+     "kind": "ellipse",
+     "x": 75,
+     "y": 82,
+     "w": 110,
+     "h": 110
+    },
+    {
+     "tool": "prim",
+     "id": "b",
+     "kind": "ellipse",
+     "x": 105,
+     "y": 66,
+     "w": 96,
+     "h": 96
+    },
+    {
+     "tool": "combine",
+     "id": "m",
+     "op": "subtract",
+     "pieces": [
+      "a",
+      "b"
+     ],
+     "v": 0
+    }
+   ],
+   "desc": "a crescent moon",
+   "suits": "booleans"
+  },
+  "house": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "prim",
+     "id": "wall",
+     "kind": "rect",
+     "x": 35,
+     "y": 75,
+     "w": 90,
+     "h": 65
+    },
+    {
+     "tool": "pen",
+     "id": "roof",
+     "points": [
+      [
+       25,
+       78
+      ],
+      [
+       80,
+       28
+      ],
+      [
+       135,
+       78
+      ]
+     ]
+    },
+    {
+     "tool": "prim",
+     "id": "door",
+     "kind": "rect",
+     "x": 70,
+     "y": 105,
+     "w": 22,
+     "h": 35
+    },
+    {
+     "tool": "combine",
+     "id": "h0",
+     "op": "union",
+     "pieces": [
+      "wall",
+      "roof"
+     ]
+    },
+    {
+     "tool": "combine",
+     "id": "house",
+     "op": "subtract",
+     "pieces": [
+      "h0",
+      "door"
+     ],
+     "v": 0
+    }
+   ],
+   "desc": "a simple house with a pitched roof and a door cut out",
+   "suits": "lines"
+  },
+  "crown": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "pen",
+     "id": "crown",
+     "points": [
+      [
+       30,
+       120
+      ],
+      [
+       30,
+       50
+      ],
+      [
+       55,
+       85
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       105,
+       85
+      ],
+      [
+       130,
+       50
+      ],
+      [
+       130,
+       120
+      ]
+     ],
+     "v": 0
+    }
+   ],
+   "desc": "a three-pointed crown",
+   "suits": "lines"
+  },
+  "pawn": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "pen",
+     "id": "pawn",
+     "points": [
+      [
+       80,
+       22
+      ],
+      [
+       70,
+       24,
+       "s"
+      ],
+      [
+       64,
+       36,
+       "s"
+      ],
+      [
+       70,
+       50,
+       "s"
+      ],
+      [
+       62,
+       56
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       72,
+       64
+      ],
+      [
+       68,
+       100,
+       "s"
+      ],
+      [
+       54,
+       124
+      ],
+      [
+       46,
+       128
+      ],
+      [
+       46,
+       140
+      ],
+      [
+       80,
+       140
+      ]
+     ],
+     "v": 0,
+     "mirror_x": 80
+    }
+   ],
+   "desc": "a chess pawn",
+   "suits": "curves"
+  },
+  "flame": {
+   "canvas": {
+    "w": 160,
+    "h": 160
+   },
+   "background": 2,
+   "calls": [
+    {
+     "tool": "spine",
+     "id": "f",
+     "points": [
+      [
+       80,
+       140,
+       60
+      ],
+      [
+       72,
+       105,
+       52
+      ],
+      [
+       88,
+       70,
+       32
+      ],
+      [
+       74,
+       40,
+       14
+      ],
+      [
+       86,
+       14,
+       1
+      ]
+     ],
+     "v": 0
+    }
+   ],
+   "desc": "a candle flame",
+   "suits": "curves"
+  }
+ },
+ "flawed": {
+  "canvas": {
+   "w": 200,
+   "h": 200
+  },
+  "background": 2,
+  "pivot": [
+   "eye"
+  ],
+  "calls": [
+   {
+    "tool": "prim",
+    "id": "moon",
+    "kind": "ellipse",
+    "x": 150,
+    "y": 45,
+    "w": 50,
+    "h": 50,
+    "v": 2
+   },
+   {
+    "tool": "prim",
+    "id": "body",
+    "kind": "rect",
+    "x": 60,
+    "y": 80,
+    "w": 70,
+    "h": 90,
+    "v": 0,
+    "round": 6
+   },
+   {
+    "tool": "prim",
+    "id": "antenna",
+    "kind": "line",
+    "points": [
+     [
+      95,
+      80
+     ],
+     [
+      95,
+      40
+     ]
+    ],
+    "width": 2,
+    "v": 0
+   },
+   {
+    "tool": "prim",
+    "id": "eye",
+    "kind": "ellipse",
+    "x": 80,
+    "y": 105,
+    "w": 5,
+    "h": 5,
+    "v": 1
+   }
+  ]
+ }
+}

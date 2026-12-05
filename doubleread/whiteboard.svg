@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1400" height="820" fill="#f1efe9"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c1b1a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1c1b1a">DoubleRead: coarse-to-fine pipeline (v4_staged, v4r_replacement)</text>
+<text x="40" y="80" font-size="15" fill="#6b6965">Orange = model call (cached) · red = the agent loop: the composer looks at its own render as often as it wants, within a budget · dashed = not built</text>
+<rect x="40" y="110" width="250" height="130" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="54" y="137" font-size="17" font-weight="700" fill="#1c1b1a">1 Brief + controls</text>
+<text x="54" y="160" font-size="13.5" fill="#1c1b1a">34 frozen briefs (10 domains x 3</text>
+<text x="54" y="179" font-size="13.5" fill="#1c1b1a">difficulty) · K1 must pass,</text>
+<text x="54" y="198" font-size="13.5" fill="#1c1b1a">NEG1 must fail</text>
+<rect x="330" y="110" width="330" height="130" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="344" y="137" font-size="17" font-weight="700" fill="#1c1b1a">2 System prompt</text>
+<text x="344" y="160" font-size="13.5" fill="#1c1b1a">Framed Ink process: big value shapes</text>
+<text x="344" y="179" font-size="13.5" fill="#1c1b1a">first, detail last · scene JSON format</text>
+<text x="344" y="198" font-size="13.5" fill="#1c1b1a">(flat SVG paths + toon 3D solids)</text>
+<text x="344" y="217" font-size="13.5" fill="#1c1b1a">v4r adds: replacement-metaphor definition</text>
+<rect x="700" y="110" width="300" height="130" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+<text x="714" y="137" font-size="17" font-weight="700" fill="#b7791f">3 Composer agent</text>
+<text x="714" y="160" font-size="13.5" fill="#1c1b1a">Claude Opus 5.5, tool use</text>
+<text x="714" y="179" font-size="13.5" fill="#1c1b1a">tools: render(stage, scenes), submit</text>
+<text x="714" y="198" font-size="13.5" fill="#1c1b1a">render budget 8 · prompt caching</text>
+<line x1="290" y1="175" x2="328" y2="175" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="175" x2="698" y2="175" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="270" width="1340" height="250" rx="14" fill="#fbf3f1" stroke="#c0392b" stroke-width="2"/>
+<text x="48" y="296" font-size="16" font-weight="700" fill="#c0392b">render tool = stage gate + renderer + analyze(), returned as picture + numbers</text>
+<rect x="50" y="312" width="300" height="190" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="64" y="339" font-size="17" font-weight="700" fill="#1c1b1a">a Thumbnails</text>
+<text x="64" y="362" font-size="13.5" fill="#1c1b1a">4-6 abstract notan studies</text>
+<text x="64" y="381" font-size="13.5" fill="#1c1b1a">2 values, at most 6 flat layers</text>
+<text x="64" y="400" font-size="13.5" fill="#1c1b1a">at least 3 aspect ratios</text>
+<text x="64" y="419" font-size="13.5" fill="#1c1b1a">different camera ideas</text>
+<text x="64" y="438" font-size="13.5" fill="#1c1b1a">→ contact sheet + per-thumb analysis</text>
+<rect x="380" y="312" width="280" height="190" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="394" y="339" font-size="17" font-weight="700" fill="#1c1b1a">b Masses</text>
+<text x="394" y="362" font-size="13.5" fill="#1c1b1a">pick 1 thumbnail</text>
+<text x="394" y="381" font-size="13.5" fill="#1c1b1a">block in with 3 values,</text>
+<text x="394" y="400" font-size="13.5" fill="#1c1b1a">at most 14 layers</text>
+<text x="394" y="419" font-size="13.5" fill="#1c1b1a">→ grid view, pivot removed,</text>
+<text x="394" y="438" font-size="13.5" fill="#1c1b1a">48 px stamp + analysis</text>
+<rect x="690" y="312" width="280" height="190" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="704" y="339" font-size="17" font-weight="700" fill="#1c1b1a">c Develop (repeat)</text>
+<text x="704" y="362" font-size="13.5" fill="#1c1b1a">refine silhouettes, change</text>
+<text x="704" y="381" font-size="13.5" fill="#1c1b1a">canvas if needed, detail only</text>
+<text x="704" y="400" font-size="13.5" fill="#1c1b1a">where it helps a reading</text>
+<text x="704" y="419" font-size="13.5" fill="#1c1b1a">goal: hot spot on the pivot,</text>
+<text x="704" y="438" font-size="13.5" fill="#1c1b1a">each reading clear alone</text>
+<rect x="1000" y="312" width="350" height="190" rx="10" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="1014" y="339" font-size="17" font-weight="700" fill="#c0392b">analyze() each render</text>
+<text x="1014" y="362" font-size="13.5" fill="#1c1b1a">masses (at 64 px) · edge density</text>
+<text x="1014" y="381" font-size="13.5" fill="#1c1b1a">hot spot + on pivot? · dark-mass balance</text>
+<text x="1014" y="400" font-size="13.5" fill="#1c1b1a">per-layer visibility (bbox, % of frame)</text>
+<text x="1014" y="419" font-size="13.5" fill="#1c1b1a">flags: invisible pivot, blank frame</text>
+<text x="1014" y="438" font-size="13.5" fill="#1c1b1a">tool refuses skipped stages</text>
+<line x1="350" y1="407" x2="378" y2="407" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/>
+<line x1="660" y1="407" x2="688" y2="407" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/>
+<path d="M900 502 V512 H760 V505" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/>
+<line x1="850" y1="240" x2="850" y2="268" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/>
+<rect x="40" y="560" width="220" height="150" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="54" y="587" font-size="17" font-weight="700" fill="#1c1b1a">4 submit</text>
+<text x="54" y="610" font-size="13.5" fill="#1c1b1a">final scene + why</text>
+<text x="54" y="629" font-size="13.5" fill="#1c1b1a">whole run cached:</text>
+<text x="54" y="648" font-size="13.5" fill="#1c1b1a">stages, analyses,</text>
+<text x="54" y="667" font-size="13.5" fill="#1c1b1a">transcript, usage</text>
+<rect x="290" y="560" width="230" height="150" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="304" y="587" font-size="17" font-weight="700" fill="#1c1b1a">5 Variants</text>
+<text x="304" y="610" font-size="13.5" fill="#1c1b1a">full render</text>
+<text x="304" y="629" font-size="13.5" fill="#1c1b1a">pivot removed</text>
+<text x="304" y="648" font-size="13.5" fill="#1c1b1a">48 px stamp</text>
+<rect x="550" y="560" width="250" height="150" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+<text x="564" y="587" font-size="17" font-weight="700" fill="#b7791f">6 Blind decode</text>
+<text x="564" y="610" font-size="13.5" fill="#1c1b1a">Haiku 5.5, image + options</text>
+<text x="564" y="629" font-size="13.5" fill="#1c1b1a">only · one call per concept</text>
+<text x="564" y="648" font-size="13.5" fill="#1c1b1a">+ 'none of these'</text>
+<rect x="830" y="560" width="230" height="150" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="844" y="587" font-size="17" font-weight="700" fill="#1c1b1a">7 Grade (code)</text>
+<text x="844" y="610" font-size="13.5" fill="#1c1b1a">clarity: both read</text>
+<text x="844" y="629" font-size="13.5" fill="#1c1b1a">fusion: no pivot,</text>
+<text x="844" y="648" font-size="13.5" fill="#1c1b1a">a reading breaks</text>
+<text x="844" y="667" font-size="13.5" fill="#1c1b1a">controls must agree</text>
+<rect x="1090" y="560" width="280" height="150" rx="10" fill="#ffffff" stroke="#1c1b1a" stroke-width="2"/>
+<text x="1104" y="587" font-size="17" font-weight="700" fill="#1c1b1a">8 traces.jsonl</text>
+<text x="1104" y="610" font-size="13.5" fill="#1c1b1a">→ review tool (you label)</text>
+<text x="1104" y="629" font-size="13.5" fill="#1c1b1a">output.loop keeps every stage</text>
+<text x="1104" y="648" font-size="13.5" fill="#1c1b1a">kappa: grader vs you</text>
+<line x1="155" y1="520" x2="155" y2="558" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="260" y1="635" x2="288" y2="635" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="520" y1="635" x2="548" y2="635" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="800" y1="635" x2="828" y2="635" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1060" y1="635" x2="1088" y2="635" stroke="#1c1b1a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="735" width="1330" height="60" rx="10" fill="#f7f5f0" stroke="#1c1b1a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="54" y="762" font-size="17" font-weight="700" fill="#1c1b1a">Not built yet</text>
+<text x="200" y="770" font-size="14" fill="#1c1b1a">rarity vs cliché pool · cross-family decoder · 5-person human test · pro posters re-drawn as positive controls · one-shot vs staged comparison run</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5NzkyMDk0MC1lYmFmLTQ1OGQtOGM5OC05ZjIyNWIwZGFiMzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEyhR6DGpY0EwOF+xRghLJYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5MjNmYzQyYi1mZWNmLTQzZDktODMzNi0zZTNlZDRmYmVjMmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoG6PGOd2Rk1z30HkZTSq4wgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg00NLtuNKE7I14YnOnVrODORIABuLOX2S0h6jLuuuQt2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI+5pfKXnaYmmWuNHaUSxN8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIXeiODDZIUtcOMAo4HW+nWHhBzHDD46BtxV6idgK2khZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSPRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk3OTIwOTQwLWViYWYtNDU4ZC04Yzk4LTlmMjI1YjBkYWIzMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQzZTlmOTM4LTk4ODEtNDdjMy1hNTQ3LTRiOGY5MGY0ZGU2M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDTQ0u240oTsjXhic6dWs4M5EgAG4s5fZLSHqMu665C3aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggM16pxWRCtpW1PH4txkXa2DU9q2DTZlC/p69zCevpIP+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg98+paa2GYckiDe6SUwuTTFZGhbtmEYWfcLHjo29h4m50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOqsdLYzVxz3aykJffIlBHtNakaFZmc31jzPJ7jNVxqhodsFY+STH34iTQYPsbpOzYY8j3f86SQQqmCNv+cdNbI=</c2pa:manifest></metadata></svg>

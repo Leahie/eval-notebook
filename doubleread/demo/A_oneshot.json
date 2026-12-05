@@ -1,0 +1,14 @@
+{"intention":"A lighthouse at night whose tower is a candle burning down: the lamp room is the flame and wax runs down the stripes, so his last night is the last of the candle.",
+ "concepts":["lighthouse","candle"],"pivot":["flame","drips"],
+ "canvas":{"w":160,"h":300},"background":0,
+ "layers":[
+  {"id":"sea","kind":"flat","v":1,"d":"M0 250 H160 V300 H0 Z"},
+  {"id":"rock","kind":"flat","v":0,"d":"M40 250 L120 250 L135 270 L25 270 Z"},
+  {"id":"tower","kind":"flat","v":2,"d":"M62 120 H98 L104 250 H56 Z"},
+  {"id":"stripe1","kind":"flat","v":1,"d":"M60 160 H100 V175 H60 Z"},
+  {"id":"stripe2","kind":"flat","v":1,"d":"M58 205 H102 V220 H58 Z"},
+  {"id":"drips","kind":"flat","v":2,"d":"M64 120 V140 A3 3 0 0 0 70 140 V120 Z M88 120 V150 A3 3 0 0 0 94 150 V120 Z"},
+  {"id":"flame","kind":"flat","v":2,"d":"M80 70 C92 90 92 105 80 115 C68 105 68 90 80 70 Z"},
+  {"id":"wick","kind":"flat","v":0,"d":"M79 110 H81 V120 H79 Z"},
+  {"id":"beam","kind":"flat","v":1,"d":"M88 92 L160 60 L160 130 Z"}
+ ]}
