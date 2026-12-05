@@ -1,6 +1,6 @@
 #!/bin/bash
-# Reward = 1 when the DoubleRead grader passed end to end (code checks + blind decode of shown AND absent object
-# by a different model family + pivot ablation), else 0. The grader ran at the end of the agent command and
+# Reward = 1 when the run passes the DoubleRead score: produced (code) AND blind decode of shown + absent object
+# with ablation (Haiku) AND judge (Sonnet: A legible, on brief), else 0. The grader ran at the end of the agent command and
 # wrote its result next to the trace; see doubleread/TASK_AND_EVAL.md for every check.
 mkdir -p /logs/verifier
 python3 - <<'PY'

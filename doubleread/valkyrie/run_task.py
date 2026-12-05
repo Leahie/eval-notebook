@@ -3,7 +3,8 @@
 The task id is the brief id (D01, D22, ...). The composer only ever sees the brief text (generate.py passes
 b["brief"]; the reference answer is added to the trace afterwards). Outputs:
   /logs/doubleread/trace.json    full agent trace (messages, tool calls, states, checks, blind decode, grade)
-  /logs/doubleread/result.json   {"task_id", "pass", "score", "first_failure", "spent_usd"}
+  /logs/doubleread/result.json   {"task_id", "pass", "grader", "gates", "first_failed_gate", ...}
+  pass = DoubleRead score (produced + blind decode + Sonnet judge) when evals/doubleread_score.py is present
   <cwd>/doubleread_result.json   same result, read by the task's tests/test.sh to write the reward
 """
 import argparse
@@ -23,6 +24,7 @@ ap.add_argument("task_id")
 ap.add_argument("--model", required=True)
 ap.add_argument("--version", default="v4k_kit")
 ap.add_argument("--max-usd", default="3.0")
+ap.add_argument("--judge", default="true", help="true = DoubleRead score gate 3 (Sonnet judge: A legible, on brief)")
 a = ap.parse_args()
 
 bid = a.task_id.split("/")[-1].strip()
@@ -41,6 +43,25 @@ if traces.exists() and traces.read_text(encoding="utf-8").strip():
     (OUT / "trace.json").write_text(json.dumps(t, indent=1), encoding="utf-8")
     g = t.get("grader", {})
     result.update({"pass": g.get("pass") is True, "score": g.get("score"), "first_failure": g.get("first_failure")})
+# Headline DoubleRead score (evals/doubleread_score.py, PR 6): produced + blind decode + judge gates.
+# Falls back to the decoder-only grader above when that script is absent or fails.
+score_py = HERE / "evals" / "doubleread_score.py"
+if traces.exists() and score_py.exists():
+    cmd = [sys.executable, str(score_py), str(traces), "--name", f"valk_{bid}", "--max-usd", str(a.max_usd)]
+    if a.judge.lower() in ("1", "true", "yes"):
+        cmd.insert(4, "--judge")
+    with open(OUT / "score.log", "w", encoding="utf-8") as log:
+        src = subprocess.run(cmd, cwd=HERE, stdout=log, stderr=subprocess.STDOUT).returncode
+    sf = HERE / "results" / "score" / f"valk_{bid}.json"
+    if src == 0 and sf.exists():
+        sc = json.loads(sf.read_text(encoding="utf-8"))
+        r0 = sc["runs"][0]
+        p = r0["pass"] if r0.get("pass") is not None else r0["pass_12"]
+        result.update({"grader": "doubleread_score", "gates_used": sc["gates_used"], "decoder_only_pass": result["pass"],
+                       "pass": bool(p), "first_failed_gate": r0.get("first_failed_gate"),
+                       "gates": {k: r0.get(k) for k in ("produced", "decode", "judge", "decode_failed", "judge_detail")}})
+        shutil.copy(sf, OUT / "score.json")
+result.setdefault("grader", "decoder_only")
 for f in (HERE / "runs" / run).glob("*.png"):
     shutil.copy(f, OUT / f.name)
 (OUT / "result.json").write_text(json.dumps(result, indent=1), encoding="utf-8")

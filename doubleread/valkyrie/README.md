@@ -1,9 +1,11 @@
 # Run DoubleRead on Vals AI Valkyrie
 
 Valkyrie runs an **agent** (`../contract.yaml`) on a **dataset** of Harbor-format task folders (`tasks/`).
-Each task = one D-series brief. The agent composes with the shape kit, then the DoubleRead grader runs
-(code checks + Claude Haiku blind decode of the shown and the absent object + pivot ablation); `tests/test.sh`
-turns that result into reward 1/0. Sandboxes run on Modal; Qwen is called on the Modal Model API endpoint.
+Each task = one D-series brief. The agent composes with the shape kit, then the **DoubleRead score**
+(`evals/doubleread_score.py`, PR 6) grades it: gate 1 produced + declared (code), gate 2 blind decode of the shown
+and absent object with ablation (Haiku), gate 3 judge for A legible + on brief (Sonnet; `-k judge false` skips it).
+`tests/test.sh` turns pass/fail into reward 1/0, so the run's Final score = DoubleRead score (pass@1). Without
+`evals/` (PR 6 not merged) it falls back to the decoder-only grader and says so in `result.json` (`grader`). Sandboxes run on Modal; Qwen is called on the Modal Model API endpoint.
 
 ## One-time setup (from the repo root, signed in with the hackathon email)
 
