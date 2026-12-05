@@ -162,8 +162,12 @@ class Kit:
             g = affinity.rotate(g, rotate, origin="centroid")
         return self._put(id, g, v)
 
-    def spine(self, id: str, points: list, v=None, smooth: bool = True) -> str:
-        P = np.asarray(points, float)
+    def spine(self, id: str, points: list, v=None, smooth: bool = True, width: float = 6) -> str:
+        # points are [x, y, w]; a point given as [x, y] takes `width` (models often drop w, which used to crash)
+        rows = [list(p)[:3] + [width] * (3 - len(list(p)[:3])) for p in points]
+        if len(rows) < 2 or any(len(r) != 3 for r in rows):
+            raise ValueError("spine needs at least 2 points, each [x, y] or [x, y, w]")
+        P = np.asarray(rows, float)
         if smooth and len(P) > 2:
             xy = curve_through(P[:, :2], [True] * len(P), closed=False)
             wd = np.interp(np.linspace(0, len(P) - 1, len(xy)), np.arange(len(P)), P[:, 2])
@@ -465,8 +469,8 @@ TOOLS = {
                                    "x": {"type": "number"}, "y": {"type": "number"}, "w": {"type": "number"}, "h": {"type": "number"}, "n": {"type": "integer"},
                                    "inner": {"type": "number"}, "rotate": {"type": "number"}, "round": {"type": "number"},
                                    "points": {"type": "array", "items": _XY}, "width": {"type": "number"}}, ["id", "kind"])},
-    "spine": {"name": "spine", "description": "BUILD. Tapered stroke: centre line through points [x,y,width], smoothed and inflated. For flames, limbs, stems, smoke.",
-              "input_schema": _obj({"id": {"type": "string"}, "points": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}, "v": _V, "smooth": {"type": "boolean"}}, ["id", "points"])},
+    "spine": {"name": "spine", "description": "BUILD. Tapered stroke: centre line through points [x,y,width] (a point given as [x,y] uses `width`, default 6), smoothed and inflated. For flames, limbs, stems, smoke.",
+              "input_schema": _obj({"id": {"type": "string"}, "points": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}, "v": _V, "smooth": {"type": "boolean"}, "width": {"type": "number"}}, ["id", "points"])},
     "combine": {"name": "combine", "description": "BUILD. Cut-paper boolean: union, subtract (first minus the rest), intersect, xor. Inputs lose their paint unless keep=true; the result is painted with v (default: first input's value).",
                 "input_schema": _obj({"id": {"type": "string"}, "op": {"type": "string", "enum": ["union", "subtract", "intersect", "xor"]},
                                       "pieces": {"type": "array", "items": {"type": "string"}}, "v": _V, "keep": {"type": "boolean"}}, ["id", "op", "pieces"])},

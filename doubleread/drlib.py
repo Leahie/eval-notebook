@@ -919,7 +919,8 @@ def compose_staged(brief_id: str, brief: str, sample: int = 0, max_renders: int 
     system = STAGED_SYSTEM + STAGED_VERSIONS[version]
     iid = f"{brief_id}-{version}-{sample}"
     meta = {"brief_id": brief_id, "sample": sample, "effort": effort, **(meta or {})}
-    key = _key("staged", COMPOSER, system, STAGED_USER, brief, sample, effort, max_renders)
+    user_t = REPLACE_USER if version == "v4r_replacement" else STAGED_USER  # v4_staged keeps the original blend wording
+    key = _key("staged", COMPOSER, system, user_t, brief, sample, effort, max_renders)
     path = CACHE / f"run_{key}.json"
     if path.exists():
         rec = json.loads(path.read_text(encoding="utf-8"))
@@ -928,7 +929,7 @@ def compose_staged(brief_id: str, brief: str, sample: int = 0, max_renders: int 
         if client is None:
             return Item(iid, brief, version, None, parse_error="offline: not in cache", composer=COMPOSER, meta=meta)
         state = {"renders": 0, "max_renders": max_renders, "thumbnails": [], "masses": [], "develop": [], "log": []}
-        messages = [{"role": "user", "content": STAGED_USER.format(brief=brief)}]
+        messages = [{"role": "user", "content": user_t.format(brief=brief)}]
         transcript, final, why, usage = [], None, "", {"in": 0, "out": 0}
         nudged = False
         for _ in range(max_turns):
