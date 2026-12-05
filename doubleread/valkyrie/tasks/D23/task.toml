@@ -1,0 +1,20 @@
+version = "1.0"
+
+[metadata]
+benchmark = "doubleread"
+task_id = "D23"
+domain = "food & drink"
+difficulty = "easy"
+source = "Pitt Ads Object Replacement, image 111040 (brief paraphrased)"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+docker_image = "nikolaik/python-nodejs:python3.12-nodejs22"
+workdir = "/app"
+cpus = 2
+memory_mb = 4096

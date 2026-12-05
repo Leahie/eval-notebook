@@ -98,12 +98,18 @@ def openai_tools(tools: list) -> list:
 
 
 def chat_turn(model: str, *, system: str, tools: list, messages: list, max_tokens: int = 16000, retries: int = 6) -> Message:
-    base = os.environ["MODAL_ENDPOINT_URL"].rstrip("/")
-    base = base if base.endswith("/v1") else base + "/v1"
-    token = f"{os.environ['MODAL_PROXY_TOKEN_ID']}.{os.environ['MODAL_PROXY_TOKEN_SECRET']}"
-    body = {"model": os.environ.get("MODAL_MODEL") or model, "messages": to_openai(system, messages),
+    gateway = model.startswith("gateway:")
+    if gateway:  # Vercel AI Gateway: one OpenAI-format API for OpenAI, Google, xAI, ... models
+        base = os.environ.get("AI_GATEWAY_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
+        token = os.environ["AI_GATEWAY_API_KEY"]
+    else:
+        base = os.environ["MODAL_ENDPOINT_URL"].rstrip("/")
+        base = base if base.endswith("/v1") else base + "/v1"
+        token = f"{os.environ['MODAL_PROXY_TOKEN_ID']}.{os.environ['MODAL_PROXY_TOKEN_SECRET']}"
+    name = model.split(":", 1)[1] if gateway else (os.environ.get("MODAL_MODEL") or model)
+    body = {"model": name, "messages": to_openai(system, messages),
             "tools": openai_tools(tools), "max_tokens": max_tokens, "stream": False}
-    if os.environ.get("MODAL_REASONING_EFFORT", "high"):
+    if not gateway and os.environ.get("MODAL_REASONING_EFFORT", "high"):
         body["reasoning_effort"] = os.environ.get("MODAL_REASONING_EFFORT", "high")
     data = json.dumps(body).encode()
     for attempt in range(retries + 1):
@@ -118,7 +124,7 @@ def chat_turn(model: str, *, system: str, tools: list, messages: list, max_token
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(float(e.headers.get("Retry-After") or min(60, 2 ** attempt)))
                 continue
-            raise RuntimeError(f"Modal endpoint HTTP {e.code}: {detail}") from None
+            raise RuntimeError(f"{'AI Gateway' if gateway else 'Modal endpoint'} HTTP {e.code}: {detail}") from None
     ch = resp["choices"][0]
     msg = ch.get("message") or {}
     blocks = []
