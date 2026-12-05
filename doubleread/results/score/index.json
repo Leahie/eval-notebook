@@ -56,5 +56,47 @@
   },
   "decoder_only_pass_rate": 0.2,
   "when": "2026-12-05T22:20:17"
+ },
+ {
+  "name": "valk_qwen_5task",
+  "models": [
+   "Qwen/Qwen3.8-Max-VL-Thinking"
+  ],
+  "n": 5,
+  "score": 0.4,
+  "ci95": [
+   0.0,
+   0.8
+  ],
+  "gates_used": "produced+decode (judge pending)",
+  "first_failed_gate": {
+   "produced": 1,
+   "decode": 2,
+   "judge": 0
+  },
+  "vs_human": null,
+  "decoder_only_pass_rate": 0.4,
+  "when": "2026-12-05T17:57:16"
+ },
+ {
+  "name": "valk_sonnet_5task",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "n": 5,
+  "score": 0.4,
+  "ci95": [
+   0.0,
+   0.8
+  ],
+  "gates_used": "produced+decode (judge pending)",
+  "first_failed_gate": {
+   "produced": 0,
+   "decode": 3,
+   "judge": 0
+  },
+  "vs_human": null,
+  "decoder_only_pass_rate": 0.4,
+  "when": "2026-12-05T17:57:18"
  }
 ]

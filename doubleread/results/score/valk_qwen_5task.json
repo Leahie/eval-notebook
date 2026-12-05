@@ -1,0 +1,129 @@
+{
+ "name": "valk_qwen_5task",
+ "source": "doubleread\\valkyrie\\results\\90e4be96-5f7e-4ebc-9426-33e9e49b4847\\agent_traces.jsonl",
+ "models": [
+  "Qwen/Qwen3.8-Max-VL-Thinking"
+ ],
+ "n": 5,
+ "metric": "DoubleRead score = pass@1 over briefs; pass = produced AND blind decode AND judge (A legible, on brief)",
+ "gates_used": "produced+decode (judge pending)",
+ "score": 0.4,
+ "ci95": [
+  0.0,
+  0.8
+ ],
+ "first_failed_gate": {
+  "produced": 1,
+  "decode": 2,
+  "judge": 0
+ },
+ "decoder_only_pass_rate": 0.4,
+ "vs_human": null,
+ "runs": [
+  {
+   "id": "D01-v4k_kit-0",
+   "brief_id": "D01",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": true,
+   "decode_failed": [],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": true,
+   "pass": null,
+   "first_failed_gate": null,
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D02-v4k_kit-0",
+   "brief_id": "D02",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "ablated:slot_kept"
+   ],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": false,
+   "pass": null,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D08-v4k_kit-0",
+   "brief_id": "D08",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": true,
+   "decode_failed": [],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": true,
+   "pass": null,
+   "first_failed_gate": null,
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D09-v4k_kit-0",
+   "brief_id": "D09",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": null,
+   "produced": false,
+   "produced_detail": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call); replacement not declared",
+   "decode": false,
+   "decode_failed": [],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": false,
+   "pass": null,
+   "first_failed_gate": "produced",
+   "diagnostics": {}
+  },
+  {
+   "id": "D11-v4k_kit-0",
+   "brief_id": "D11",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "ablated:slot_kept"
+   ],
+   "judge": null,
+   "judge_detail": null,
+   "pass_12": false,
+   "pass": null,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  }
+ ],
+ "when": "2026-12-05T17:57:16"
+}
