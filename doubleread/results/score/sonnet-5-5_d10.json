@@ -1,0 +1,287 @@
+{
+ "name": "sonnet-5-5_d10",
+ "source": "runs\\v4k_kit-sonnet-dataset-10\\agent_traces.jsonl",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "n": 10,
+ "metric": "DoubleRead score = pass@1 over briefs; pass = produced AND blind decode AND judge (A legible, on brief)",
+ "gates_used": "produced+decode+judge",
+ "score": 0.2,
+ "ci95": [
+  0.0,
+  0.5
+ ],
+ "first_failed_gate": {
+  "produced": 0,
+  "decode": 8,
+  "judge": 0
+ },
+ "decoder_only_pass_rate": 0.2,
+ "vs_human": null,
+ "runs": [
+  {
+   "id": "D32-v4k_kit-0",
+   "brief_id": "D32",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "shown_read",
+    "absent_not_drawn"
+   ],
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The scene reads as a rising sun with rays over a skyline. The concentric rings at the center are a ring-shaped element, but there is no visible icing, no sprinkles beyond a few tiny dark specks, and no doughnut silhouette. The doughnut is cut off by the horizon, so it looks like a target or a sun's ",
+    "on_brief": "The poster shows a half-disc in mid-grey rising from the bottom edge, like a sun at dawn, with light rays radiating around it (one vertical, two diagonal). Within the disc are concentric light rings with a grey center, which looks like a doughnut or a coffee cup seen from above. Three small dark spe"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": false
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0",
+   "brief_id": "D15",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "shown_read"
+   ],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The curved, crescent-like body has three dark segment lines and a small grey dot that reads as an eye, so it suggests a larva or grub. The stick and flames make it read as roasting something over a fire. However, the body is a smooth, elongated bean or sausage shape with only a few lines. It is not ",
+    "on_brief": "The poster shows a pale, segmented, grub-like or larva-like creature with a small round eye, impaled on a long stick and held over a flame, as if roasting it. It is drawn in flat shapes on a dark background. There is no text. As an ad, it says someone is cooking a grub over a campfire, which suggest"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0",
+   "brief_id": "D11",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": true,
+   "decode_failed": [],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "Without a hint, the dark silhouette reads clearly as a fox: pointed snout, upright ear, bushy tail, and legs. It hangs from a triangular coat-hanger shape with a hook on a rail. The grey shapes on both sides read as coats or panels. The animal on the hanger is recognisable as a fox on a hanger, whic",
+    "on_brief": "The poster shows a black silhouette of a fox hanging by its middle from a triangular hanger, which in turn hangs from a hook on a bar at the top. Two grey shapes on either side look like curtains or garment-rack panels, so the setting reads as a closet or a shop display. The fox is treated as a garm"
+   },
+   "pass_12": true,
+   "pass": true,
+   "first_failed_gate": null,
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D16-v4k_kit-0",
+   "brief_id": "D16",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "shown_read",
+    "absent_not_drawn"
+   ],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The light shape has a clear U-shaped shackle above a rectangular body with rounded corners. That is the standard padlock silhouette and it reads immediately without any hint. It sits on a stand with a cable, so it also fits the microphone-stand context. The padlock is unambiguous and not a generic b",
+    "on_brief": "The poster shows a light padlock in the middle of a dark coffin-like or elongated hexagonal shape. The padlock sits on a thin stem like a microphone stand, with a tripod base and a cable trailing out. So the padlock stands in for a microphone: a locked mic. That suggests silencing of speech. The cof"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0",
+   "brief_id": "D25",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "shown_read",
+    "absent_not_drawn"
+   ],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The white rounded-top slab with a cross on it, sitting on a base inside a dark arch, reads as a tombstone or gravestone. The arched top and cross are the typical features, and it sits in the top (red) lamp position. It could be mistaken for a church window or a pedestrian-signal-style icon, but the ",
+    "on_brief": "The poster shows a traffic light with three lamps. The top lamp, where red would be, is replaced by a light arched shape with a dark cross, like a tombstone or gravestone, with a dark surround. The two lower lamps are dark and unlit. There is no text. As an ad, it says that running the red light lea"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0",
+   "brief_id": "D01",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "absent_inferred"
+   ],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The cup has a clear silhouette: a bowl, a handle on the right, a saucer underneath and a curly steam line above. A stranger would name it a steaming teacup or coffee cup right away. The oval airplane-window frame and the grey cloud or mountain shape below it place it in the sky view. The cup is clea",
+    "on_brief": "The poster shows a rounded, window-like frame (it looks like an airplane window) with a black teacup and saucer, with a wisp of steam rising. Below the saucer, gray mountains fill the lower part of the view, as if seen from above or from a plane. There is no text. As an ad, it reads as a tea that ca"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D43-v4k_kit-0",
+   "brief_id": "D43",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "absent_inferred",
+    "ablated:slot_kept"
+   ],
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The object has a blank display window above a 3x4 grid of buttons in a rectangular body. That reads clearly as a calculator, or possibly a remote or old mobile phone. It is not a generic block, because the keypad grid is distinctive. The shape is tall and narrow, more like a handheld device than a w",
+    "on_brief": "The poster shows a dark phone or calculator-like device with a blank screen and a keypad of grey buttons. Beside it is a grey pole with a small arm touching the device, and a grey shape at the base that looks like a plant or a bulb with two leaves. The grey shape overlaps the bottom of the device. T"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0",
+   "brief_id": "D22",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "shown_read",
+    "absent_inferred"
+   ],
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The dark shape is a plain pentagon-like blob. It has no segment grid, no wrapper, and no bite or foil. Nothing marks it as chocolate, so it reads as a generic dark block or patch. It sits on the upper body, not as a hanging udder, so it is also ambiguous in position. A stranger would not name it a c",
+    "on_brief": "The poster shows a gray, rounded, bar-like shape on two posts, like a shelter or kiosk with a roof. A dark pentagon sits on the top, which could be a chocolate square or a drop. A small dark oval and a round shape are on the left, and underneath there is a bucket and a dark window with a cross. It r"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0",
+   "brief_id": "D12",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": false,
+   "decode_failed": [
+    "absent_inferred",
+    "ablated:slot_kept"
+   ],
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The tapered cup with a light rim, dark liquid, two white ice cubes and a diagonal straw reads immediately as an iced drink, most likely iced coffee or cola. The object is clearly recognisable without being told. The string and fist-like shape at the bottom support the balloon placement. The straw an",
+    "on_brief": "The poster shows a plastic cup of dark iced coffee with ice cubes and a straw, against a grey background with a few light cloud shapes. A thin wavy line hangs from the bottom of the cup like a string or cord, and it ends in a dark weighted pouch or bag that also has an ice-cube-like shape. The cup i"
+   },
+   "pass_12": false,
+   "pass": false,
+   "first_failed_gate": "decode",
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  },
+  {
+   "id": "D17-v4k_kit-0",
+   "brief_id": "D17",
+   "model": "claude-sonnet-5-5",
+   "human": null,
+   "produced": true,
+   "produced_detail": "poster submitted and A is drawn",
+   "decode": true,
+   "decode_failed": [],
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "A stranger would see the hourglass first, then notice the sailboat in the lower bulb. It has two triangular sails, a mast, and a trapezoid hull, so it reads as a sailboat without any hint. It sits where the sand pile would be, inside the light triangular area. The shapes are simple but specific, and",
+    "on_brief": "The poster shows a large hourglass with a light-colored top bulb. The bottom bulb is a light triangle with a small sailboat sitting inside it, and the dark background is plain. The sailboat suggests leisure, freedom and relaxation, so the sand running down becomes time that has been freed up for sai"
+   },
+   "pass_12": true,
+   "pass": true,
+   "first_failed_gate": null,
+   "diagnostics": {
+    "a_size": true,
+    "a_contrast": true,
+    "a_silhouette": true,
+    "focus_on_a": true
+   }
+  }
+ ],
+ "when": "2026-12-05T18:20:33"
+}
