@@ -1,29 +1,59 @@
-# eval-notebook
+# DoubleRead: can an AI agent invent and draw a replacement visual metaphor?
 
-Minimal annotation and review tool for our hackathon eval, following the AI Evals FAQ (pp. 41-46):
-see each output in its native form, label Pass / Fail / Defer with hotkeys, write notes, tag failure
+DoubleRead gives an agent an ad brief ("Ad for a tea that takes you somewhere far away") and a shape-kit drawing API, and
+asks for a *replacement* metaphor: one object A drawn in the exact place where another object B belongs, so a stranger
+infers B from the empty slot. 44 briefs come from Pitt Image Ads "Object Replacement" labels. The full task and grader are in
+[`doubleread/TASK_AND_EVAL.md`](doubleread/TASK_AND_EVAL.md) (headline metric: section 5).
+
+## Rerun the results (one command)
+
+```bash
+cp doubleread/.env.example doubleread/.env      # fill in your own keys; never commit .env
+cd doubleread && ./script.sh ten v4k_kit qwen && python evals/doubleread_score.py runs/v4k_kit-qwen-dataset-10/agent_traces.jsonl --name qwen3.8-max-vl_d10 --judge --max-usd 3
+```
+
+Windows PowerShell: `cd doubleread; .\run.ps1 ten v4k_kit qwen; python evals/doubleread_score.py runs/v4k_kit-qwen-dataset-10/agent_traces.jsonl --name qwen3.8-max-vl_d10 --judge --max-usd 3`
+
+`script.sh` installs dependencies, prints a cost estimate, and runs compose -> render -> code checks -> blind decode under a
+spend cap (Qwen 10 tasks: about $13). It writes `runs/<run>/agent_traces.jsonl`, a zip bundle and `trace_viewer.html`.
+`doubleread_score.py` then computes the **DoubleRead score**: pass@1 over briefs through 3 gates (produced, decode, judge)
+with a 95% bootstrap CI. It writes `doubleread/results/score/<name>.json` and `index.json`.
+Other modes: `test` (D01 only), `full` (30 tasks), `dry` (estimate only, spends nothing). Composer: `sonnet` (default), `opus`, or
+`qwen` / `kimi` / `glm` via a Modal endpoint (`MODAL_*` in `.env`). Every model call is cached in `runs/cache/`, so re-runs are free.
+
+**On Vals AI Valkyrie instead** (full setup in [`doubleread/valkyrie/README.md`](doubleread/valkyrie/README.md)):
+
+```bash
+valk run start --agent doubleread --dataset doubleread/replacement@v1 --model qwen --provider modal --task-range 0:10 --concurrency 5 --follow
+```
+
+## Current results
+
+| Model | Tasks | DoubleRead score (95% CI) | Fails at produced / decode | Agreement with human majority |
+|---|---|---|---|---|
+| Qwen3.8-Max-VL-Thinking | 10 | 0.30 (0.0-0.6) | 4 / 3 | 9/10 |
+
+Gates 1+2 only so far; the judge gate's validation against human labels is pending. Only one model has been run.
+Files: [`doubleread/results/score/`](doubleread/results/score/), evaluator validation in
+[`doubleread/results/evaluator_validation.md`](doubleread/results/evaluator_validation.md).
+
+## Eval set, validation and showcase
+
+- Eval set v1: [`doubleread/evals/evalset/`](doubleread/evals/evalset/): 183 items (`doubleread_evalset_v1.jsonl`) with 49 golden
+  must-pass / must-fail controls (`golden_v1.jsonl`). How it was built and how to rerun it: [`doubleread/evals/README.md`](doubleread/evals/README.md).
+- Human annotations from 4 annotators and the agreement analysis: [`doubleread/evals/`](doubleread/evals/).
+- Showcase site (one run, task to evaluated poster, plus the benchmark page): [`showcase/`](showcase/).
+
+## Review tool (eval-notebook)
+
+The rest of this README covers the annotation app we used for human review. It follows the AI Evals FAQ (pp. 41-46):
+you see each output in its native form, label Pass / Fail / Defer with hotkeys, write notes, tag failure
 modes, pin notes to locations in DoubleRead images, and measure how often the auto-grader agrees with you.
-
-Started from Isaac Flath's FastAPI + React template:
+It started from Isaac Flath's FastAPI + React template:
 https://github.com/ai-evals-course/isaac-fasthtml-workshop/tree/main/fastapi_react_app
 (commit 3256f6a; its original README is kept as `TEMPLATE_README.md`). See `PLAN.md` for the design.
 
-## Reproduce the DoubleRead results (one command)
-
-From `doubleread/`, after `cp .env.example .env` and filling in your own keys (never commit `.env`):
-
-```bash
-cd doubleread && ./script.sh ten v4k_kit qwen      # the 10-task Qwen3.8-Max-VL-Thinking run reported in the write-up
-```
-
-On Windows PowerShell: `cd doubleread; .\run.ps1 ten v4k_kit qwen`. The script installs dependencies, prints a cost estimate,
-runs compose -> render -> code checks -> blind decode -> grade with a spend cap, then writes
-`runs/<run>/agent_traces.jsonl`, a zip bundle and `trace_viewer.html`. Other modes: `test` (D01 only), `full` (30 tasks),
-`dry` (estimate only, spends nothing). Composer: `sonnet` (default), `opus`, or `qwen` / `kimi` / `glm` via a Modal endpoint
-(`MODAL_*` in `.env`). Every model call is cached in `runs/cache/`, so a re-run with the same cache is free.
-Task spec and grader: `doubleread/TASK_AND_EVAL.md`.
-
-## Datasets (import a zip, annotate, export)
+### Datasets (import a zip, annotate, export)
 
 The home page lists **datasets**; each one is a folder `data/<name>/` holding an array of traces.
 **Import zip** creates a dataset named after the zip (or the name you type). It reads `agent_traces.jsonl`,
