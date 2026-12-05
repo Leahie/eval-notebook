@@ -112,5 +112,19 @@
    "human_check": "Human eval",
    "result": "Recognition-focused; no agentic composition"
   }
+ ],
+ "pending_models": [
+  {
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "note": "Valkyrie run in progress"
+  },
+  {
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "note": "Valkyrie run in progress"
+  }
  ]
 }
