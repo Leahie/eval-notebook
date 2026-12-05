@@ -43,7 +43,7 @@ function pipeline(D){
   return h;
 }
 function briefBox(D){
-  return `<div class="brief"><div class="small" style="color:#a6a39d">Brief ${esc(D.brief_id)} · from the Pitt Image Ads dataset · ${esc(D.meta.difficulty)} · ${esc(D.meta.domain)}</div><q>“${esc(D.brief)}”</q><div class="small" style="color:#a6a39d">Model: ${esc(D.model)} · ${D.meta.n_tool_calls} tool calls (${D.meta.build_calls} build, ${D.meta.evaluate_calls} checks) · ${D.meta.usage.in.toLocaleString()} input and ${D.meta.usage.out.toLocaleString()} output tokens</div></div>`;
+  return `<div class="brief"><div class="small" style="color:#E8EDE6">Brief ${esc(D.brief_id)} · from the Pitt Image Ads dataset · ${esc(D.meta.difficulty)} · ${esc(D.meta.domain)}</div><q>“${esc(D.brief)}”</q><div class="small" style="color:#E8EDE6">Model: ${esc(D.model)} · ${D.meta.n_tool_calls} tool calls (${D.meta.build_calls} build, ${D.meta.evaluate_calls} checks) · ${D.meta.usage.in.toLocaleString()} input and ${D.meta.usage.out.toLocaleString()} output tokens</div></div>`;
 }
 function posterBlock(D,id){
   let abl=false;const o=D.output;
