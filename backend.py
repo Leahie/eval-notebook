@@ -13,12 +13,13 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).parent
 DATA = Path(os.environ.get("EVAL_DATA", ROOT / "data"))
@@ -35,9 +36,61 @@ app.add_middleware(
 )
 
 
+class SpatialNote(BaseModel):
+    id: str
+    target: Literal["composition", "ablation"]
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    note: str = ""
+
+
+# Binary per-criterion checks (FAQ: prefer binary over Likert scales), e.g.
+# {"metaphor_clarity": true, "aesthetic": false}. None/missing = not judged yet.
+# The criteria list itself lives in the frontend (CRITERIA in EvalDetails.tsx).
+VisualAnnotations = dict[str, bool | None]
+
+
+def clean_visual(v: dict | None) -> VisualAnnotations:
+    out: VisualAnnotations = {}
+    for k, x in (v or {}).items():
+        if isinstance(x, bool) or x is None:
+            out[k] = x
+        elif isinstance(x, (int, float)):   # legacy 1-5 scale: 4+ counts as yes
+            out[k] = x >= 4
+    return out
+
+
+GOLDEN = ("", "must_pass", "must_fail")
+
+
 class Label(BaseModel):
     label: str = ""          # "pass" | "fail" | "defer" | "" (cleared)
-    tags: list[str] = []
+    tags: list[str] = Field(default_factory=list)
+    notes: str = ""
+    spatial_notes: list[SpatialNote] = Field(default_factory=list)
+    visual_annotations: VisualAnnotations = Field(default_factory=dict)
+    golden: str = ""         # "must_pass" | "must_fail" | "": golden-set mark for evaluator regression checks
+    annotator: str = "me"
+
+
+class Experiment(BaseModel):
+    """One entry in the experiments log (FAQ: write down and share the learnings from each experiment)."""
+    id: str
+    name: str = ""
+    date: str = ""
+    hypothesis: str = ""     # what we changed and why
+    learnings: str = ""      # what we saw
+    next: str = ""           # what to change next
+
+
+class Experiments(BaseModel):
+    experiments: list[Experiment]
+
+
+class GroupLabel(BaseModel):
+    """Grade for a group of traces (e.g. the 3 graphics generated for one prompt)."""
+    criteria: VisualAnnotations = Field(default_factory=dict)   # e.g. {"variety": true}
+    best: str | None = None        # trace id of the best output in the group, if any
     notes: str = ""
     annotator: str = "me"
 
@@ -65,14 +118,36 @@ def load_traces(name: str) -> list[dict]:
     return _cache[name][1]
 
 
+def group_of(t: dict) -> str | None:
+    """Traces that answer the same prompt share a group: explicit `group`, else meta.group,
+    meta.item (voice), or input.brief / input.prompt (doubleread)."""
+    meta, inp = t.get("meta") or {}, t.get("input") or {}
+    g = t.get("group") or meta.get("group") or meta.get("item") or inp.get("brief") or inp.get("prompt")
+    return str(g) if g else None
+
+
 def get_db(name: str):
-    conn = sqlite3.connect(eval_dir(name) / "labels.sqlite")
+    conn = sqlite3.connect(eval_dir(name) / "labels.sqlite", timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL")   # several annotators writing at once never block each other's reads
     conn.execute(
         """CREATE TABLE IF NOT EXISTS labels (
-            trace_id TEXT, annotator TEXT, label TEXT, tags TEXT, notes TEXT, updated_at TEXT,
+            trace_id TEXT, annotator TEXT, label TEXT, tags TEXT, notes TEXT,
+            spatial_notes TEXT, visual_annotations TEXT, updated_at TEXT,
             PRIMARY KEY (trace_id, annotator))"""
     )
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS group_labels (
+            group_id TEXT, annotator TEXT, criteria TEXT, best TEXT, notes TEXT, updated_at TEXT,
+            PRIMARY KEY (group_id, annotator))"""
+    )
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(labels)")}
+    if "spatial_notes" not in columns:
+        conn.execute("ALTER TABLE labels ADD COLUMN spatial_notes TEXT NOT NULL DEFAULT '[]'")
+    if "visual_annotations" not in columns:
+        conn.execute("ALTER TABLE labels ADD COLUMN visual_annotations TEXT NOT NULL DEFAULT '{}'")
+    if "golden" not in columns:
+        conn.execute("ALTER TABLE labels ADD COLUMN golden TEXT NOT NULL DEFAULT ''")
     return conn
 
 
@@ -81,7 +156,34 @@ def labels_by_id(name: str, annotator: str) -> dict[str, dict]:
     rows = conn.execute("SELECT * FROM labels WHERE annotator = ?", (annotator,)).fetchall()
     conn.close()
     return {r["trace_id"]: {"label": r["label"] or "", "tags": json.loads(r["tags"] or "[]"),
+                            "notes": r["notes"] or "", "spatial_notes": json.loads(r["spatial_notes"] or "[]"),
+                            "visual_annotations": clean_visual(json.loads(r["visual_annotations"] or "{}")),
+                            "golden": r["golden"] or "",
+                            "updated_at": r["updated_at"]} for r in rows}
+
+
+EMPTY_LABEL = {"label": "", "tags": [], "notes": "", "spatial_notes": [], "visual_annotations": {}, "golden": ""}
+
+
+def group_labels_by_id(name: str, annotator: str) -> dict[str, dict]:
+    conn = get_db(name)
+    rows = conn.execute("SELECT * FROM group_labels WHERE annotator = ?", (annotator,)).fetchall()
+    conn.close()
+    return {r["group_id"]: {"criteria": clean_visual(json.loads(r["criteria"] or "{}")), "best": r["best"],
                             "notes": r["notes"] or "", "updated_at": r["updated_at"]} for r in rows}
+
+
+EMPTY_GROUP = {"criteria": {}, "best": None, "notes": ""}
+
+
+def groups_of(traces: list[dict]) -> dict[str, list[dict]]:
+    """Ordered group id -> traces, in first-appearance order. Ungrouped traces are left out."""
+    out: dict[str, list[dict]] = {}
+    for t in traces:
+        g = group_of(t)
+        if g:
+            out.setdefault(g, []).append(t)
+    return out
 
 
 def grader_pass(t: dict):
@@ -90,16 +192,80 @@ def grader_pass(t: dict):
 
 
 @app.get("/api/evals")
-def list_evals():
+def list_evals(annotator: str = "me"):
     if not DATA.exists():
         return []
     out = []
     for d in sorted(DATA.iterdir()):
         if (d / "traces.jsonl").exists():
             n = len(load_traces(d.name))
-            done = sum(1 for v in labels_by_id(d.name, "me").values() if v["label"])
+            done = sum(1 for v in labels_by_id(d.name, annotator).values() if v["label"])
             out.append({"name": d.name, "count": n, "labeled": done})
     return out
+
+
+@app.get("/api/annotators/{name}")
+def list_annotators(name: str):
+    """Everyone who has saved a label or group grade on this eval, with how many traces each has labeled."""
+    conn = get_db(name)
+    rows = conn.execute(
+        """SELECT annotator, SUM(CASE WHEN label != '' THEN 1 ELSE 0 END) AS labeled FROM labels GROUP BY annotator
+           UNION ALL SELECT annotator, 0 FROM group_labels WHERE annotator NOT IN (SELECT annotator FROM labels)"""
+    ).fetchall()
+    conn.close()
+    out: dict[str, int] = {}
+    for r in rows:
+        out[r["annotator"]] = out.get(r["annotator"], 0) + (r["labeled"] or 0)
+    return [{"name": k, "labeled": v} for k, v in sorted(out.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def _agreement(pairs: list[tuple[str, str]]):
+    """Percent agreement and Cohen's kappa for a list of (label_a, label_b) over {pass, fail}."""
+    n = len(pairs)
+    if not n:
+        return {"n": 0, "agreement": None, "kappa": None, "confusion": None}
+    conf = {"pass": {"pass": 0, "fail": 0}, "fail": {"pass": 0, "fail": 0}}
+    for a, b in pairs:
+        conf[a][b] += 1
+    agree = conf["pass"]["pass"] + conf["fail"]["fail"]
+    po = agree / n
+    ap = (conf["pass"]["pass"] + conf["pass"]["fail"]) / n
+    bp = (conf["pass"]["pass"] + conf["fail"]["pass"]) / n
+    pe = ap * bp + (1 - ap) * (1 - bp)
+    kappa = (po - pe) / (1 - pe) if pe < 1 else None
+    return {"n": n, "agreement": po, "kappa": kappa, "confusion": conf}
+
+
+@app.get("/api/agreement/{name}")
+def agreement(name: str, a: str, b: str):
+    """Inter-annotator agreement between annotators a and b on the traces both labeled pass or fail,
+    plus per-criterion agreement and the list of disagreements."""
+    la, lb = labels_by_id(name, a), labels_by_id(name, b)
+    traces = load_traces(name)
+    pairs, disagreements = [], []
+    crit: dict[str, list[tuple[str, str]]] = {}
+    both = 0
+    for t in traces:
+        x, y = la.get(t["id"]), lb.get(t["id"])
+        if not x or not y:
+            continue
+        if x["label"] and y["label"]:
+            both += 1
+        if x["label"] in ("pass", "fail") and y["label"] in ("pass", "fail"):
+            pairs.append((x["label"], y["label"]))
+            if x["label"] != y["label"]:
+                disagreements.append({"id": t["id"], a: x["label"], b: y["label"],
+                                      "notes_a": x.get("notes", ""), "notes_b": y.get("notes", "")})
+        for k, v in x.get("visual_annotations", {}).items():
+            w = y.get("visual_annotations", {}).get(k)
+            if v is not None and w is not None:
+                crit.setdefault(k, []).append(("pass" if v else "fail", "pass" if w else "fail"))
+    only_a = sum(1 for t in traces if la.get(t["id"], {}).get("label") and not lb.get(t["id"], {}).get("label"))
+    only_b = sum(1 for t in traces if lb.get(t["id"], {}).get("label") and not la.get(t["id"], {}).get("label"))
+    return {"a": a, "b": b, "both_labeled": both, "only_a": only_a, "only_b": only_b,
+            "label": _agreement(pairs),
+            "criteria": {k: _agreement(v) for k, v in crit.items()},
+            "disagreements": disagreements}
 
 
 @app.get("/api/traces/{name}")
@@ -111,9 +277,13 @@ def list_traces(name: str, annotator: str = "me"):
         lab = labels.get(t["id"], {})
         out.append({
             "index": i, "id": t["id"], "model": t.get("model"), "condition": t.get("condition"),
-            "meta": t.get("meta", {}), "summary": t.get("summary", ""),
+            "experiment": t.get("experiment"), "group": group_of(t), "meta": t.get("meta", {}),
+            "summary": t.get("summary", ""), "golden": lab.get("golden", ""),
             "grader_pass": grader_pass(t), "label": lab.get("label", ""), "tags": lab.get("tags", []),
-            "has_notes": bool(lab.get("notes")),
+            "visual_annotations": lab.get("visual_annotations", {}),
+            "has_notes": bool(lab.get("notes") or lab.get("spatial_notes") or any(
+                value not in (None, "") for value in lab.get("visual_annotations", {}).values()
+            )),
         })
     return out
 
@@ -122,9 +292,65 @@ def list_traces(name: str, annotator: str = "me"):
 def get_trace(name: str, trace_id: str, annotator: str = "me"):
     for t in load_traces(name):
         if t["id"] == trace_id:
-            lab = labels_by_id(name, annotator).get(trace_id, {"label": "", "tags": [], "notes": ""})
-            return {"trace": t, "annotation": lab}
+            lab = labels_by_id(name, annotator).get(trace_id, dict(EMPTY_LABEL))
+            g = group_of(t)
+            siblings = [s["id"] for s in groups_of(load_traces(name)).get(g, [])] if g else []
+            return {"trace": t, "annotation": lab, "group": g, "siblings": siblings}
     raise HTTPException(status_code=404, detail="trace not found")
+
+
+@app.get("/api/groups/{name}")
+def list_groups(name: str, annotator: str = "me"):
+    """One row per group (prompt): its traces with their labels, plus the group grade."""
+    labels = labels_by_id(name, annotator)
+    glabels = group_labels_by_id(name, annotator)
+    out = []
+    for i, (g, ts) in enumerate(groups_of(load_traces(name)).items()):
+        gl = glabels.get(g, EMPTY_GROUP)
+        out.append({
+            "index": i, "id": g, "summary": ts[0].get("summary", ""),
+            "traces": [{"id": t["id"], "model": t.get("model"), "condition": t.get("condition"),
+                        "grader_pass": grader_pass(t), "label": labels.get(t["id"], {}).get("label", ""),
+                        "tags": labels.get(t["id"], {}).get("tags", []),
+                        "visual_annotations": labels.get(t["id"], {}).get("visual_annotations", {})} for t in ts],
+            "criteria": gl["criteria"], "best": gl["best"], "has_notes": bool(gl["notes"]),
+            "graded": any(v is not None for v in gl["criteria"].values()) or bool(gl["best"]),
+        })
+    return out
+
+
+@app.get("/api/groups/{name}/{group_id}")
+def get_group(name: str, group_id: str, annotator: str = "me"):
+    ts = groups_of(load_traces(name)).get(group_id)
+    if not ts:
+        raise HTTPException(status_code=404, detail="group not found")
+    labels = labels_by_id(name, annotator)
+    return {
+        "id": group_id,
+        "traces": [{"trace": t, "annotation": labels.get(t["id"], dict(EMPTY_LABEL))} for t in ts],
+        "annotation": group_labels_by_id(name, annotator).get(group_id, EMPTY_GROUP),
+    }
+
+
+@app.put("/api/group-labels/{name}/{group_id}")
+def save_group_label(name: str, group_id: str, body: GroupLabel):
+    ts = groups_of(load_traces(name)).get(group_id)
+    if not ts:
+        raise HTTPException(status_code=404, detail="group not found")
+    if body.best is not None and body.best not in {t["id"] for t in ts}:
+        raise HTTPException(status_code=400, detail="best must be a trace id in this group")
+    conn = get_db(name)
+    conn.execute(
+        """INSERT INTO group_labels (group_id, annotator, criteria, best, notes, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?)
+           ON CONFLICT(group_id, annotator) DO UPDATE SET
+             criteria = excluded.criteria, best = excluded.best, notes = excluded.notes, updated_at = excluded.updated_at""",
+        (group_id, body.annotator, json.dumps(clean_visual(body.criteria)), body.best, body.notes,
+         datetime.now(timezone.utc).isoformat(timespec="seconds")),
+    )
+    conn.commit()
+    conn.close()
+    return {"success": True}
 
 
 @app.put("/api/labels/{name}/{trace_id}")
@@ -134,12 +360,20 @@ def save_label(name: str, trace_id: str, body: Label):
         raise HTTPException(status_code=404, detail="trace not found")
     if body.label not in ("", "pass", "fail", "defer"):
         raise HTTPException(status_code=400, detail="label must be pass, fail, defer or empty")
+    if body.golden not in GOLDEN:
+        raise HTTPException(status_code=400, detail="golden must be must_pass, must_fail or empty")
     conn = get_db(name)
     conn.execute(
-        """INSERT INTO labels (trace_id, annotator, label, tags, notes, updated_at) VALUES (?, ?, ?, ?, ?, ?)
+        """INSERT INTO labels
+           (trace_id, annotator, label, tags, notes, spatial_notes, visual_annotations, golden, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(trace_id, annotator) DO UPDATE SET
-             label = excluded.label, tags = excluded.tags, notes = excluded.notes, updated_at = excluded.updated_at""",
+             label = excluded.label, tags = excluded.tags, notes = excluded.notes,
+             spatial_notes = excluded.spatial_notes, visual_annotations = excluded.visual_annotations,
+             golden = excluded.golden, updated_at = excluded.updated_at""",
         (trace_id, body.annotator, body.label, json.dumps(body.tags), body.notes,
+         json.dumps([note.model_dump() for note in body.spatial_notes]),
+         json.dumps(clean_visual(body.visual_annotations)), body.golden,
          datetime.now(timezone.utc).isoformat(timespec="seconds")),
     )
     conn.commit()
@@ -160,6 +394,94 @@ def put_tags(name: str, body: Tags):
     return tags
 
 
+# Experiments log: data/<eval>/experiments.json (committed, unlike labels: it is the shared record)
+@app.get("/api/experiments/{name}")
+def get_experiments(name: str):
+    p = eval_dir(name) / "experiments.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+@app.put("/api/experiments/{name}")
+def put_experiments(name: str, body: Experiments):
+    data = [e.model_dump() for e in body.experiments]
+    (eval_dir(name) / "experiments.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    return data
+
+
+@app.get("/api/golden/{name}")
+def golden_set(name: str, annotator: str = "me"):
+    """Golden set as JSONL: every trace marked must-pass / must-fail, with `expected` ("pass" | "fail").
+    Feed it to an evaluator regression script: fail loudly if any verdict flips."""
+    labels = labels_by_id(name, annotator)
+    lines = []
+    for t in load_traces(name):
+        g = labels.get(t["id"], {}).get("golden")
+        if g:
+            lines.append(json.dumps({**t, "expected": "pass" if g == "must_pass" else "fail",
+                                     "notes": labels[t["id"]].get("notes", "")}, ensure_ascii=False))
+    return StreamingResponse(iter(["\n".join(lines) + ("\n" if lines else "")]), media_type="application/x-ndjson",
+                             headers={"Content-Disposition": f'attachment; filename="{name}_golden.jsonl"'})
+
+
+def _pct(x):
+    return "n/a" if x is None else f"{100 * x:.0f}%"
+
+
+@app.get("/api/summary/{name}")
+def summary_markdown(name: str, annotator: str = "me"):
+    """Markdown summary of the eval so far, to paste into the team channel after each session."""
+    s = stats(name, annotator)
+    traces = load_traces(name)
+    labels = labels_by_id(name, annotator)
+    today = datetime.now(timezone.utc).date().isoformat()
+    L = [f"# {name}: eval summary ({today})", ""]
+    c = s["counts"]
+    L += [f"**Labeled:** {c['pass'] + c['fail'] + c['defer']} / {s['total']} "
+          f"(pass {c['pass']}, fail {c['fail']}, defer {c['defer']}, unlabeled {c['unlabeled']})"]
+    exps = sorted({t.get("experiment") for t in traces if t.get("experiment")})
+    if exps:
+        L.append("")
+        L.append("**Per experiment run:**")
+        for e in exps:
+            ts = [t for t in traces if t.get("experiment") == e]
+            ls = [labels.get(t["id"], {}).get("label") for t in ts]
+            L.append(f"- `{e}`: {len(ts)} traces, {ls.count('pass')} pass / {ls.count('fail')} fail / "
+                     f"{sum(1 for x in ls if not x)} unlabeled")
+    kappa_txt = "n/a" if s["kappa"] is None else f"{s['kappa']:.2f}"
+    L += ["", "## Grader vs human", "",
+          f"- compared: {s['compared']} traces (pass/fail labels only; {s['no_grader']} had no grader verdict)",
+          f"- agreement: **{_pct(s['agreement'])}**, Cohen's kappa: **{kappa_txt}**",
+          f"- grader catches failures (recall): {_pct(s['grader_fail_recall'])}",
+          f"- grader's fails are real (precision): {_pct(s['grader_fail_precision'])}",
+          f"- disagreements: {len(s['disagreements'])}" + (
+              " (" + ", ".join(d["id"] for d in s["disagreements"][:10]) + (", ..." if len(s["disagreements"]) > 10 else "") + ")"
+              if s["disagreements"] else "")]
+    if s["tags"]:
+        L += ["", "## Failure modes", ""]
+        L += [f"- {k}: {v}" for k, v in sorted(s["tags"].items(), key=lambda kv: -kv[1])]
+    if s["criteria"]:
+        L += ["", "## Criteria (binary)", ""]
+        L += [f"- {k}: {v['yes']} yes / {v['no']} no" for k, v in s["criteria"].items()]
+        pa = s["pass_all"]
+        L.append(f"- pass all: {pa['all_yes']} / {pa['judged']}")
+    g = s["groups"]
+    if g["total"] and g["criteria"]:
+        L += ["", "## Groups (outputs per prompt)", "", f"- graded: {g['graded']} / {g['total']}"]
+        L += [f"- {k}: {v['yes']} yes / {v['no']} no" for k, v in g["criteria"].items()]
+    gold = s["golden"]
+    L += ["", f"**Golden set:** {gold['must_pass']} must-pass, {gold['must_fail']} must-fail "
+          f"(`/api/golden/{name}`)"]
+    exps_log = get_experiments(name)
+    if exps_log:
+        L += ["", "## Experiments and learnings", ""]
+        for e in exps_log:
+            L.append(f"### {e.get('name') or e.get('id')}" + (f" ({e['date']})" if e.get("date") else ""))
+            for key, title in (("hypothesis", "Change / hypothesis"), ("learnings", "Learnings"), ("next", "Next")):
+                if e.get(key):
+                    L += [f"**{title}:** {e[key]}", ""]
+    return StreamingResponse(iter(["\n".join(L) + "\n"]), media_type="text/markdown; charset=utf-8")
+
+
 @app.get("/api/stats/{name}")
 def stats(name: str, annotator: str = "me"):
     traces = load_traces(name)
@@ -169,12 +491,24 @@ def stats(name: str, annotator: str = "me"):
     # confusion[human][grader]
     conf = {"pass": {"pass": 0, "fail": 0}, "fail": {"pass": 0, "fail": 0}}
     disagreements, no_grader = [], 0
+    # per-criterion yes/no counts, and the FAQ's "pass all" rate over traces where every criterion was judged
+    criteria: dict[str, dict[str, int]] = {}
+    pass_all = {"judged": 0, "all_yes": 0}
+    golden = {"must_pass": 0, "must_fail": 0}
     for t in traces:
         lab = labels.get(t["id"], {})
         h = lab.get("label") or "unlabeled"
         counts[h] += 1
+        if lab.get("golden") in golden:
+            golden[lab["golden"]] += 1
         for tag in lab.get("tags", []):
             tag_counts[tag] = tag_counts.get(tag, 0) + 1
+        va = {k: v for k, v in lab.get("visual_annotations", {}).items() if v is not None}
+        for k, v in va.items():
+            criteria.setdefault(k, {"yes": 0, "no": 0})["yes" if v else "no"] += 1
+        if va:
+            pass_all["judged"] += 1
+            pass_all["all_yes"] += int(all(va.values()))
         g = grader_pass(t)
         if h in ("pass", "fail"):
             if g is None:
@@ -197,8 +531,24 @@ def stats(name: str, annotator: str = "me"):
     tp = conf["fail"]["fail"]
     fail_precision = tp / (tp + conf["pass"]["fail"]) if (tp + conf["pass"]["fail"]) else None
     fail_recall = tp / (tp + conf["fail"]["pass"]) if (tp + conf["fail"]["pass"]) else None
+    # group-level rubric (e.g. variety across the 3 outputs for one prompt)
+    groups = groups_of(traces)
+    glabels = group_labels_by_id(name, annotator)
+    group_criteria: dict[str, dict[str, int]] = {}
+    group_pass_all = {"judged": 0, "all_yes": 0}
+    for g in groups:
+        gc = {k: v for k, v in glabels.get(g, EMPTY_GROUP)["criteria"].items() if v is not None}
+        for k, v in gc.items():
+            group_criteria.setdefault(k, {"yes": 0, "no": 0})["yes" if v else "no"] += 1
+        if gc:
+            group_pass_all["judged"] += 1
+            group_pass_all["all_yes"] += int(all(gc.values()))
     return {
-        "total": len(traces), "counts": counts, "tags": tag_counts, "compared": n, "no_grader": no_grader,
+        "total": len(traces), "counts": counts, "tags": tag_counts, "criteria": criteria, "pass_all": pass_all,
+        "golden": golden,
+        "groups": {"total": len(groups), "graded": sum(1 for g in groups if g in glabels),
+                   "criteria": group_criteria, "pass_all": group_pass_all},
+        "compared": n, "no_grader": no_grader,
         "agreement": po, "kappa": kappa, "confusion": conf,
         "grader_fail_precision": fail_precision, "grader_fail_recall": fail_recall,
         "disagreements": disagreements,
@@ -210,14 +560,35 @@ def export_csv(name: str, annotator: str = "me"):
     labels = labels_by_id(name, annotator)
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["id", "model", "condition", "grader_pass", "human_label", "tags", "notes", "updated_at"])
+    w.writerow([
+        "id", "experiment", "group", "model", "condition", "grader_pass", "human_label", "golden", "tags", "notes",
+        "spatial_notes", "visual_annotations", "updated_at",
+    ])
     for t in load_traces(name):
         lab = labels.get(t["id"], {})
-        w.writerow([t["id"], t.get("model", ""), t.get("condition", ""), grader_pass(t), lab.get("label", ""),
-                    ";".join(lab.get("tags", [])), lab.get("notes", ""), lab.get("updated_at", "")])
+        w.writerow([t["id"], t.get("experiment", ""), group_of(t) or "", t.get("model", ""), t.get("condition", ""),
+                    grader_pass(t), lab.get("label", ""), lab.get("golden", ""),
+                    ";".join(lab.get("tags", [])), lab.get("notes", ""),
+                    json.dumps(lab.get("spatial_notes", [])), json.dumps(lab.get("visual_annotations", {})),
+                    lab.get("updated_at", "")])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{name}_labels.csv"'})
+
+
+@app.get("/api/export-groups/{name}")
+def export_groups_csv(name: str, annotator: str = "me"):
+    glabels = group_labels_by_id(name, annotator)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["group", "trace_ids", "criteria", "best", "notes", "updated_at"])
+    for g, ts in groups_of(load_traces(name)).items():
+        gl = glabels.get(g, EMPTY_GROUP)
+        w.writerow([g, ";".join(t["id"] for t in ts), json.dumps(gl["criteria"]), gl["best"] or "", gl["notes"],
+                    gl.get("updated_at", "")])
+    buf.seek(0)
+    return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
+                             headers={"Content-Disposition": f'attachment; filename="{name}_groups.csv"'})
 
 
 # Media files referenced by traces: /media/<eval>/<path inside data/<eval>/>
@@ -236,4 +607,16 @@ if DIST.exists():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    import socket
+    host = os.environ.get("EVAL_HOST", "0.0.0.0")   # all interfaces, so teammates on the same network can connect
+    port = int(os.environ.get("EVAL_PORT", "8000"))
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        lan_ip = s.getsockname()[0]
+        s.close()
+    except OSError:
+        lan_ip = "<your-ip>"
+    print(f"eval-notebook: open http://localhost:{port}  ·  teammates on this network: http://{lan_ip}:{port}")
+    print("(single-port mode needs frontend/dist: cd frontend && npm run build)" if not DIST.exists() else "")
+    uvicorn.run(app, host=host, port=port)

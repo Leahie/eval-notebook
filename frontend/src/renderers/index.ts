@@ -1,11 +1,18 @@
 // Renderer plug-ins: one component per eval type. Add a new eval by adding an entry here.
 import type { FC } from "react";
-import type { Trace } from "../api";
-import { JsonRenderer } from "./JsonRenderer";
-import { VoiceRenderer } from "./VoiceRenderer";
-import { DoubleReadRenderer } from "./DoubleReadRenderer";
+import type { SpatialNote, Trace } from "../api";
+import { JsonRenderer, JsonPreview } from "./JsonRenderer";
+import { VoiceRenderer, VoicePreview } from "./VoiceRenderer";
+import { DoubleReadRenderer, DoubleReadPreview } from "./DoubleReadRenderer";
 
 export interface RendererProps {
+  trace: Trace;
+  evalName: string;
+  spatialNotes: SpatialNote[];
+  onSpatialNotesChange: (notes: SpatialNote[]) => void;
+}
+// Compact view of one output, for showing a whole group side by side.
+export interface PreviewProps {
   trace: Trace;
   evalName: string;
 }
@@ -16,5 +23,11 @@ const RENDERERS: Record<string, Renderer> = {
   doubleread: DoubleReadRenderer,
   default: JsonRenderer,
 };
+const PREVIEWS: Record<string, FC<PreviewProps>> = {
+  voice: VoicePreview,
+  doubleread: DoubleReadPreview,
+  default: JsonPreview,
+};
 
 export const rendererFor = (evalType: string): Renderer => RENDERERS[evalType] ?? RENDERERS.default;
+export const previewFor = (evalType: string): FC<PreviewProps> => PREVIEWS[evalType] ?? PREVIEWS.default;
