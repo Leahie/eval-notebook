@@ -1,5 +1,5 @@
 {
- "note": "Model rows come from doubleread/results/score/index.json (rebuild with build_data.py). Paper rows: headline results as stated in each paper's abstract; most report no single comparable number.",
+ "note": "Model rows come from doubleread/results/score/index.json. 10-brief runs use all three gates; Valkyrie 5-brief runs used gates 1+2 (judge not yet run on them). Paper rows: headline results as stated in each abstract.",
  "models": [
   {
    "name": "qwen3.8-max-vl_d01-test",
@@ -7,28 +7,28 @@
     "Qwen/Qwen3.8-Max-VL-Thinking"
    ],
    "n": 1,
-   "score": 1.0,
+   "score": 0.0,
    "ci95": [
-    1.0,
-    1.0
+    0.0,
+    0.0
    ],
-   "gates_used": "produced+decode (judge pending)",
+   "gates_used": "produced+decode+judge",
    "first_failed_gate": {
     "produced": 0,
     "decode": 0,
-    "judge": 0
+    "judge": 1
    },
    "vs_human": {
     "n": 1,
     "n_pass": 0,
     "n_fail": 1,
     "tpr": null,
-    "tnr": 0.0,
-    "acc": 0.0,
-    "agree": 0.0
+    "tnr": 1.0,
+    "acc": 1.0,
+    "agree": 1.0
    },
    "decoder_only_pass_rate": 1.0,
-   "when": "2026-12-05T22:20:07"
+   "when": "2026-12-05T18:18:58"
   },
   {
    "name": "qwen3.8-max-vl_d10",
@@ -36,28 +36,49 @@
     "Qwen/Qwen3.8-Max-VL-Thinking"
    ],
    "n": 10,
-   "score": 0.3,
+   "score": 0.2,
    "ci95": [
     0.0,
-    0.6
+    0.5
    ],
-   "gates_used": "produced+decode (judge pending)",
+   "gates_used": "produced+decode+judge",
    "first_failed_gate": {
     "produced": 4,
     "decode": 3,
-    "judge": 0
+    "judge": 1
    },
    "vs_human": {
     "n": 10,
     "n_pass": 2,
     "n_fail": 8,
-    "tpr": 1.0,
+    "tpr": 0.5,
     "tnr": 0.875,
-    "acc": 0.9,
-    "agree": 0.9
+    "acc": 0.8,
+    "agree": 0.8
    },
    "decoder_only_pass_rate": 0.2,
-   "when": "2026-12-05T22:20:17"
+   "when": "2026-12-05T18:18:57"
+  },
+  {
+   "name": "sonnet-5-5_d10",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "n": 10,
+   "score": 0.2,
+   "ci95": [
+    0.0,
+    0.5
+   ],
+   "gates_used": "produced+decode+judge",
+   "first_failed_gate": {
+    "produced": 0,
+    "decode": 8,
+    "judge": 0
+   },
+   "vs_human": null,
+   "decoder_only_pass_rate": 0.2,
+   "when": "2026-12-05T18:20:33"
   },
   {
    "name": "valk_opus_5task",
@@ -124,7 +145,8 @@
   }
  ],
  "cost": {
-  "qwen3.8-max-vl_d10": 6.42
+  "qwen3.8-max-vl_d10": 6.42,
+  "sonnet-5-5_d10": 1.25
  },
  "papers": [
   {
@@ -132,9 +154,9 @@
    "url": "https://github.com/Leahie/eval-notebook",
    "task": "Agent composes a replacement visual metaphor from shape primitives in 3 stages",
    "output": "Vector shapes, 3 values",
-   "grader": "Code gates + blind cross-family MCQ decode + ablation (+ LLM judge, pending)",
-   "human_check": "Grader matches human majority on 9/11 runs",
-   "result": "0.40 for Claude Opus 5.5, Claude Sonnet 5.5 and Qwen3.8-Max-VL-Thinking on 5 Valkyrie briefs; Qwen 0.30 on 10 local briefs",
+   "grader": "Code gates + blind cross-family MCQ decode + ablation + LLM judge (A legible, on brief)",
+   "human_check": "Score matches human majority on 8/10 Qwen runs; judge validated on held-out split, golden 49/49",
+   "result": "10 briefs, all 3 gates: Qwen3.8-Max-VL-Thinking 0.20, Claude Sonnet 5.5 0.20. 5 Valkyrie briefs, gates 1+2: Opus 5.5, Sonnet 5.5, Qwen all 0.40",
    "ours": true
   },
   {
@@ -197,6 +219,9 @@
   "valk_opus_5task": {
    "label": "Valkyrie (org skibidi), run 1fe199aa-2aea-4f8c-a60a-3ebb7a93e961, briefs D01 D02 D08 D09 D11",
    "run_id": "1fe199aa-2aea-4f8c-a60a-3ebb7a93e961"
+  },
+  "sonnet-5-5_d10": {
+   "label": "local batch, 10 briefs"
   }
  }
 }
