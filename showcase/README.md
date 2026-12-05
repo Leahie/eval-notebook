@@ -8,5 +8,5 @@ Rebuild the data for another run:
     python showcase/build_data.py <agent_traces.jsonl> D25 \
       --score doubleread/results/score/<name>.json --agreement doubleread/evals/results/agreement.json
 
-Preview locally: `python -m http.server -d showcase 8000`.
+Preview locally: `python -m http.server -d showcase 8000`. Pages: `/`, `/example/task/`, `/example/evaluated/`, `/benchmark/`. Shared code in `assets/`, data in `data/` (`example.json`, `benchmark.json`).
 Deploy on Vercel: import the repo, Root Directory = `showcase`, Framework preset = Other, no build command, output directory = `.` (default).

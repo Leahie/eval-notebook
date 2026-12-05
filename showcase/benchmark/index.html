@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleRead model benchmark</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="benchmark" data-root="../">
+<div class="wrap" style="padding-top:28px">
+<h1>Model benchmark</h1>
+<p class="sub">DoubleRead score = pass@1 over briefs, with a 95% bootstrap interval. A run passes only if it clears every gate: <b>1</b> a poster with a declared replacement, <b>2</b> blind decode reads A, infers B, and breaks when A is removed, <b>3</b> an LLM judge finds A legible and on brief (<span class="pill w">pending</span>, so scores use gates 1 and 2).</p>
+<div class="scroll"><table class="stack" id="m"><thead><tr><th>Model</th><th>Briefs</th><th>DoubleRead score</th><th>95% CI</th><th>Failed gate 1</th><th>Failed gate 2</th><th>Failed gate 3</th><th>Matches humans</th><th>Cost</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin:40px 0 6px">Compared with related evals</h2>
+<p class="sub">What each benchmark asks of a model and the headline result its paper reports. Most report no single number comparable to ours, so the result column quotes what they state.</p>
+<div class="scroll"><table class="stack" id="p"><thead><tr><th>Eval</th><th>Task</th><th>Model output</th><th>Grader</th><th>Checked against humans</th><th>Reported result</th></tr></thead><tbody></tbody></table></div>
+<p class="small" id="note" style="margin-top:14px"></p></div>
+<script src="../assets/common.js"></script>
+<script>{const {load,$,esc}=DR;load('benchmark.json').then(B=>{
+$('m').tBodies[0].innerHTML=B.models.slice().sort((a,b)=>b.n-a.n||b.score-a.score).map(r=>{const f=r.first_failed_gate||{},v=r.vs_human||{},c=(B.cost||{})[r.name];return `<tr><td><b>${esc(r.models.join(', '))}</b><div class="small">${esc(r.name)}${r.n<3?' · single test run':''}</div></td><td class="n">${r.n}</td><td class="n"><b style="font-size:22px">${r.score.toFixed(2)}</b></td><td class="n">${r.ci95.map(x=>x.toFixed(2)).join(' to ')}</td><td class="n">${f.produced||0}</td><td class="n">${f.decode||0}</td><td class="n">${f.judge||0} <span class="small">pending</span></td><td class="n">${v.n?Math.round(v.agree*v.n)+'/'+v.n:'n/a'}</td><td class="n">${c!=null?'$'+c.toFixed(2):''}</td></tr>`}).join('');
+$('p').tBodies[0].innerHTML=B.papers.map(p=>`<tr class="${p.ours?'ours':''}"><td><b><a href="${esc(p.url)}">${esc(p.name)}</a></b>${p.year?`<div class="small">${p.year}</div>`:''}</td><td>${esc(p.task)}</td><td>${esc(p.output)}</td><td>${esc(p.grader)}</td><td>${esc(p.human_check)}</td><td>${esc(p.result)}</td></tr>`).join('');
+$('note').textContent=B.note;});}</script>
+</body></html>

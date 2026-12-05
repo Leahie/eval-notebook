@@ -1,0 +1,116 @@
+{
+ "note": "Model rows come from doubleread/results/score/index.json (rebuild with build_data.py). Paper rows: headline results as stated in each paper's abstract; most report no single comparable number.",
+ "models": [
+  {
+   "name": "qwen3.8-max-vl_d01-test",
+   "models": [
+    "Qwen/Qwen3.8-Max-VL-Thinking"
+   ],
+   "n": 1,
+   "score": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "gates_used": "produced+decode (judge pending)",
+   "first_failed_gate": {
+    "produced": 0,
+    "decode": 0,
+    "judge": 0
+   },
+   "vs_human": {
+    "n": 1,
+    "n_pass": 0,
+    "n_fail": 1,
+    "tpr": null,
+    "tnr": 0.0,
+    "acc": 0.0,
+    "agree": 0.0
+   },
+   "decoder_only_pass_rate": 1.0
+  },
+  {
+   "name": "qwen3.8-max-vl_d10",
+   "models": [
+    "Qwen/Qwen3.8-Max-VL-Thinking"
+   ],
+   "n": 10,
+   "score": 0.3,
+   "ci95": [
+    0.0,
+    0.6
+   ],
+   "gates_used": "produced+decode (judge pending)",
+   "first_failed_gate": {
+    "produced": 4,
+    "decode": 3,
+    "judge": 0
+   },
+   "vs_human": {
+    "n": 10,
+    "n_pass": 2,
+    "n_fail": 8,
+    "tpr": 1.0,
+    "tnr": 0.875,
+    "acc": 0.9,
+    "agree": 0.9
+   },
+   "decoder_only_pass_rate": 0.2
+  }
+ ],
+ "cost": {
+  "qwen3.8-max-vl_d10": 6.42
+ },
+ "papers": [
+  {
+   "name": "DoubleRead (ours)",
+   "url": "https://github.com/Leahie/eval-notebook",
+   "task": "Agent composes a replacement visual metaphor from shape primitives in 3 stages",
+   "output": "Vector shapes, 3 values",
+   "grader": "Code gates + blind cross-family MCQ decode + ablation (+ LLM judge, pending)",
+   "human_check": "Grader matches human majority on 9/11 runs",
+   "result": "Qwen3.8-Max-VL-Thinking: 0.30 pass@1 (10 briefs)",
+   "ours": true
+  },
+  {
+   "name": "Blending Concepts (VMetaphor-Bench)",
+   "url": "https://tldr.takara.ai/p/2609.02502",
+   "year": 2026,
+   "task": "Text-to-image models render 1,500 visual metaphors",
+   "output": "Pixels",
+   "grader": "MLLM judge, 9,594 MCQs",
+   "human_check": "Not stated in abstract",
+   "result": "No single score in abstract: even the strongest proprietary models struggle with cross-domain mapping"
+  },
+  {
+   "name": "Visual Puns from Idioms",
+   "url": "https://arxiv.org/abs/2511.22943",
+   "year": 2025,
+   "task": "LLM + T2I make visual puns for 1,000 idioms; MLLM recovers the idiom",
+   "output": "Pixels",
+   "grader": "Top-1 idiom recovery by MLLM",
+   "human_check": "Not stated in abstract",
+   "result": "Qualitative ranking: GPT best decoder, Claude best prompt writer; MLLM choice drives results"
+  },
+  {
+   "name": "PainterBench",
+   "url": "https://arxiv.org/abs/2609.34195",
+   "year": 2026,
+   "task": "Tool-using models complete a fixed starting shape (figural creativity)",
+   "output": "Tool-drawn strokes",
+   "grader": "Crowd ratings + trained auto-scorer",
+   "human_check": "Auto-scorer r = 0.85 with human ratings",
+   "result": "GPT-6 Astra most creative of 14 models"
+  },
+  {
+   "name": "MetaCLUE",
+   "url": "https://arxiv.org/abs/2212.09898",
+   "year": 2023,
+   "task": "Visual metaphor classification, localization, understanding, generation (ads)",
+   "output": "Pixels / labels",
+   "grader": "Accuracy + human eval",
+   "human_check": "Human eval",
+   "result": "Recognition-focused; no agentic composition"
+  }
+ ]
+}

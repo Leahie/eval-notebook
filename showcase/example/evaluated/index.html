@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleRead example: the eval</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body data-page="evaluated" data-root="../../">
+<div class="wrap" style="padding-top:28px"><div id="tabs"></div>
+<div id="brief"></div>
+<div class="evalgrid" style="margin-top:20px"><div><div id="pst"></div><p class="small">The decoder sees this image twice: as submitted, and with A's pieces removed. A good replacement reads as A in B's place, and the empty slot still says B.</p><div id="batch"></div></div>
+<div class="side" style="position:static;max-height:none" id="ev"><p class="sub">Loading…</p></div></div></div>
+<script src="../../assets/common.js"></script>
+<script>{const {load,$,tabs,briefBox,posterBlock,evalPanel,batchBox}=DR;$('tabs').innerHTML=tabs();
+load('example.json').then(D=>{$('brief').innerHTML=briefBox(D);$('pst').innerHTML=posterBlock(D,'pe');$('ev').innerHTML=evalPanel(D);$('batch').innerHTML=batchBox(D);}).catch(e=>$('ev').textContent='Could not load: '+e.message);}</script>
+</body></html>
