@@ -1,0 +1,34 @@
+[
+ {
+  "name": "qwen3.8-max-vl_d10",
+  "n": 10,
+  "models": [
+   "Qwen/Qwen3.8-Max-VL-Thinking"
+  ],
+  "overall_pass_rate": 0.5,
+  "decoder_grader_pass_rate": 0.2,
+  "per_mode": {
+   "code:a_contrast": {
+    "pass_rate": 1.0,
+    "n": 6
+   },
+   "code:a_silhouette": {
+    "pass_rate": 0.833,
+    "n": 6
+   },
+   "code:a_size": {
+    "pass_rate": 0.833,
+    "n": 6
+   },
+   "code:focus_on_a": {
+    "pass_rate": 1.0,
+    "n": 6
+   },
+   "code:produced_output": {
+    "pass_rate": 0.6,
+    "n": 10
+   }
+  },
+  "when": "2026-12-05T22:13:59"
+ }
+]

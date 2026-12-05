@@ -1,0 +1,460 @@
+{
+ "annotators": [
+  "annotator1",
+  "annotator2",
+  "annotator3",
+  "annotator4"
+ ],
+ "overall": {
+  "pairwise": [
+   {
+    "a": "annotator1",
+    "b": "annotator2",
+    "n": 10,
+    "agree": 0.8,
+    "kappa": 0.412
+   },
+   {
+    "a": "annotator1",
+    "b": "annotator3",
+    "n": 1,
+    "agree": 0.0,
+    "kappa": 0.0
+   },
+   {
+    "a": "annotator1",
+    "b": "annotator4",
+    "n": 9,
+    "agree": 0.889,
+    "kappa": 0.727
+   },
+   {
+    "a": "annotator2",
+    "b": "annotator3",
+    "n": 1,
+    "agree": 1.0,
+    "kappa": null
+   },
+   {
+    "a": "annotator2",
+    "b": "annotator4",
+    "n": 9,
+    "agree": 0.778,
+    "kappa": 0.4
+   }
+  ],
+  "fleiss_kappa": 0.441,
+  "disagreements": {
+   "D01-v4k_kit-0@qwen10": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "pass"
+   },
+   "D12-v4k_kit-0": {
+    "annotator1": "pass",
+    "annotator2": "fail",
+    "annotator3": "fail",
+    "annotator4": "defer"
+   },
+   "D15-v4k_kit-0": {
+    "annotator1": "pass",
+    "annotator2": "fail",
+    "annotator4": "pass"
+   }
+  }
+ },
+ "consensus": {
+  "D01-v4k_kit-0@qwen10": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "pass"
+   },
+   "label": "fail",
+   "unanimous": false
+  },
+  "D01-v4k_kit-0@qwentest": {
+   "votes": {
+    "annotator1": "fail"
+   },
+   "label": "fail",
+   "unanimous": false
+  },
+  "D11-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  },
+  "D12-v4k_kit-0": {
+   "votes": {
+    "annotator1": "pass",
+    "annotator2": "fail",
+    "annotator3": "fail",
+    "annotator4": "defer"
+   },
+   "label": "fail",
+   "unanimous": false
+  },
+  "D15-v4k_kit-0": {
+   "votes": {
+    "annotator1": "pass",
+    "annotator2": "fail",
+    "annotator4": "pass"
+   },
+   "label": "pass",
+   "unanimous": false
+  },
+  "D16-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  },
+  "D17-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  },
+  "D22-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  },
+  "D25-v4k_kit-0": {
+   "votes": {
+    "annotator1": "pass",
+    "annotator2": "pass",
+    "annotator4": "pass"
+   },
+   "label": "pass",
+   "unanimous": true
+  },
+  "D32-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  },
+  "D43-v4k_kit-0": {
+   "votes": {
+    "annotator1": "fail",
+    "annotator2": "fail",
+    "annotator4": "fail"
+   },
+   "label": "fail",
+   "unanimous": true
+  }
+ },
+ "per_mode": {
+  "D32-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D43-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D17-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D16-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D15-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail"
+    },
+    "label": "fail"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "kept_best_idea": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D11-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator4": "pass"
+    },
+    "label": "disputed"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   },
+   "kept_best_idea": {
+    "votes": {
+     "annotator1": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D25-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "focus_on_a": {
+    "votes": {
+     "annotator1": "pass"
+    },
+    "label": "pass"
+   }
+  },
+  "D01-v4k_kit-0@qwen10": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail",
+     "annotator4": "pass"
+    },
+    "label": "fail"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "fail",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "focus_on_a": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail",
+     "annotator4": "pass"
+    },
+    "label": "fail"
+   }
+  },
+  "D22-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator4": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail"
+    },
+    "label": "fail"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator3": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   },
+   "focus_on_a": {
+    "votes": {
+     "annotator3": "fail"
+    },
+    "label": "fail"
+   },
+   "kept_best_idea": {
+    "votes": {
+     "annotator1": "fail",
+     "annotator2": "fail",
+     "annotator4": "fail"
+    },
+    "label": "fail"
+   }
+  },
+  "D12-v4k_kit-0": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "pass",
+     "annotator3": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "pass"
+    },
+    "label": "pass"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator2": "fail",
+     "annotator3": "pass"
+    },
+    "label": "pass"
+   },
+   "focus_on_a": {
+    "votes": {
+     "annotator1": "pass",
+     "annotator3": "fail"
+    },
+    "label": "disputed"
+   }
+  },
+  "D01-v4k_kit-0@qwentest": {
+   "produced_output": {
+    "votes": {
+     "annotator1": "pass"
+    },
+    "label": "pass"
+   },
+   "a_legible": {
+    "votes": {
+     "annotator1": "fail"
+    },
+    "label": "fail"
+   },
+   "on_brief": {
+    "votes": {
+     "annotator1": "pass"
+    },
+    "label": "pass"
+   },
+   "focus_on_a": {
+    "votes": {
+     "annotator1": "fail"
+    },
+    "label": "fail"
+   }
+  }
+ },
+ "per_mode_agreement": {
+  "produced_output": {
+   "traces_with_votes": 11,
+   "multi_rated": 10,
+   "unanimous": 10,
+   "fleiss_kappa": 1.0
+  },
+  "a_legible": {
+   "traces_with_votes": 7,
+   "multi_rated": 5,
+   "unanimous": 3,
+   "fleiss_kappa": 0.28
+  },
+  "on_brief": {
+   "traces_with_votes": 7,
+   "multi_rated": 6,
+   "unanimous": 4,
+   "fleiss_kappa": 0.554
+  },
+  "focus_on_a": {
+   "traces_with_votes": 5,
+   "multi_rated": 2,
+   "unanimous": 0,
+   "fleiss_kappa": -0.736
+  },
+  "kept_best_idea": {
+   "traces_with_votes": 3,
+   "multi_rated": 2,
+   "unanimous": 2,
+   "fleiss_kappa": null
+  }
+ }
+}

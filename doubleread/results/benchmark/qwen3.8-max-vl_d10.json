@@ -1,0 +1,245 @@
+{
+ "name": "qwen3.8-max-vl_d10",
+ "source": "evals/traces/v4k_kit-qwen-dataset-10.jsonl",
+ "n": 10,
+ "models": [
+  "Qwen/Qwen3.8-Max-VL-Thinking"
+ ],
+ "overall_pass_rate": 0.5,
+ "decoder_grader_pass_rate": 0.2,
+ "per_mode": {
+  "code:a_contrast": {
+   "pass_rate": 1.0,
+   "n": 6
+  },
+  "code:a_silhouette": {
+   "pass_rate": 0.833,
+   "n": 6
+  },
+  "code:a_size": {
+   "pass_rate": 0.833,
+   "n": 6
+  },
+  "code:focus_on_a": {
+   "pass_rate": 1.0,
+   "n": 6
+  },
+  "code:produced_output": {
+   "pass_rate": 0.6,
+   "n": 10
+  }
+ },
+ "traces": [
+  {
+   "id": "v4k_kit-qwen-dataset-10:D32-v4k_kit-0",
+   "brief_id": "D32",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": false,
+    "code:a_size": null,
+    "code:a_contrast": null,
+    "code:a_silhouette": null,
+    "code:focus_on_a": null
+   },
+   "details": {
+    "code:produced_output": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)",
+    "code:a_size": "no poster",
+    "code:a_contrast": "no A to measure",
+    "code:a_silhouette": "no A",
+    "code:focus_on_a": "no A"
+   },
+   "overall_pass": false
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D15-v4k_kit-0",
+   "brief_id": "D15",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": false,
+    "code:a_contrast": true,
+    "code:a_silhouette": false,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 1.0% of the frame (min 1.2%)",
+    "code:a_contrast": "94% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 86% of the frame's strongest"
+   },
+   "overall_pass": false
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D11-v4k_kit-0",
+   "brief_id": "D11",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": true,
+    "code:a_contrast": true,
+    "code:a_silhouette": true,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 7.0% of the frame (min 1.2%)",
+    "code:a_contrast": "80% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 100% of the frame's strongest"
+   },
+   "overall_pass": true
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D16-v4k_kit-0",
+   "brief_id": "D16",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": false,
+    "code:a_size": null,
+    "code:a_contrast": null,
+    "code:a_silhouette": null,
+    "code:focus_on_a": null
+   },
+   "details": {
+    "code:produced_output": "no poster submitted",
+    "code:a_size": "no poster",
+    "code:a_contrast": "no A to measure",
+    "code:a_silhouette": "no A",
+    "code:focus_on_a": "no A"
+   },
+   "overall_pass": false
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D25-v4k_kit-0",
+   "brief_id": "D25",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": true,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": true,
+    "code:a_contrast": true,
+    "code:a_silhouette": true,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 2.8% of the frame (min 1.2%)",
+    "code:a_contrast": "100% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 100% of the frame's strongest"
+   },
+   "overall_pass": true
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D01-v4k_kit-0",
+   "brief_id": "D01",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": true,
+    "code:a_contrast": true,
+    "code:a_silhouette": true,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 4.7% of the frame (min 1.2%)",
+    "code:a_contrast": "100% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 100% of the frame's strongest"
+   },
+   "overall_pass": true
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D43-v4k_kit-0",
+   "brief_id": "D43",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": false,
+    "code:a_size": null,
+    "code:a_contrast": null,
+    "code:a_silhouette": null,
+    "code:focus_on_a": null
+   },
+   "details": {
+    "code:produced_output": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)",
+    "code:a_size": "no poster",
+    "code:a_contrast": "no A to measure",
+    "code:a_silhouette": "no A",
+    "code:focus_on_a": "no A"
+   },
+   "overall_pass": false
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D22-v4k_kit-0",
+   "brief_id": "D22",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": true,
+    "code:a_contrast": true,
+    "code:a_silhouette": true,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 1.4% of the frame (min 1.2%)",
+    "code:a_contrast": "100% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 100% of the frame's strongest"
+   },
+   "overall_pass": true
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D12-v4k_kit-0",
+   "brief_id": "D12",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": true,
+   "verdicts": {
+    "code:produced_output": true,
+    "code:a_size": true,
+    "code:a_contrast": true,
+    "code:a_silhouette": true,
+    "code:focus_on_a": true
+   },
+   "details": {
+    "code:produced_output": "poster submitted and A is drawn",
+    "code:a_size": "A changes 3.2% of the frame (min 1.2%)",
+    "code:a_contrast": "99% of A's outline differs in value from what touches it",
+    "code:a_silhouette": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+    "code:focus_on_a": "strongest contrast touching A is 100% of the frame's strongest"
+   },
+   "overall_pass": true
+  },
+  {
+   "id": "v4k_kit-qwen-dataset-10:D17-v4k_kit-0",
+   "brief_id": "D17",
+   "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+   "decoder_grader_pass": false,
+   "verdicts": {
+    "code:produced_output": false,
+    "code:a_size": null,
+    "code:a_contrast": null,
+    "code:a_silhouette": null,
+    "code:focus_on_a": null
+   },
+   "details": {
+    "code:produced_output": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)",
+    "code:a_size": "no poster",
+    "code:a_contrast": "no A to measure",
+    "code:a_silhouette": "no A",
+    "code:focus_on_a": "no A"
+   },
+   "overall_pass": false
+  }
+ ],
+ "when": "2026-12-05T22:13:59"
+}

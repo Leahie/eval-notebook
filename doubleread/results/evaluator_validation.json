@@ -1,0 +1,6436 @@
+{
+ "meta": {
+  "when": "2026-12-05 22:12",
+  "evalset": "doubleread_evalset_v1.jsonl",
+  "n": 183,
+  "judges": false,
+  "usd": 0.0
+ },
+ "rows": [
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "train",
+   "labels": "human",
+   "n": 4,
+   "n_pass": 2,
+   "n_fail": 2,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "train",
+   "labels": "all",
+   "n": 48,
+   "n_pass": 40,
+   "n_fail": 8,
+   "tpr": 0.975,
+   "tnr": 1.0,
+   "acc": 0.979
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "dev",
+   "labels": "human",
+   "n": 3,
+   "n_pass": 2,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "dev",
+   "labels": "all",
+   "n": 47,
+   "n_pass": 40,
+   "n_fail": 7,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "test",
+   "labels": "human",
+   "n": 4,
+   "n_pass": 3,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "test",
+   "labels": "all",
+   "n": 70,
+   "n_pass": 60,
+   "n_fail": 10,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "all",
+   "labels": "human",
+   "n": 11,
+   "n_pass": 7,
+   "n_fail": 4,
+   "tpr": 1.0,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:produced_output",
+   "target": "produced_output",
+   "split": "all",
+   "labels": "all",
+   "n": 165,
+   "n_pass": 140,
+   "n_fail": 25,
+   "tpr": 0.993,
+   "tnr": 1.0,
+   "acc": 0.994
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "human",
+   "n": 2,
+   "n_pass": 1,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "all",
+   "n": 20,
+   "n_pass": 4,
+   "n_fail": 16,
+   "tpr": 1.0,
+   "tnr": 0.688,
+   "acc": 0.75
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "human",
+   "n": 1,
+   "n_pass": 0,
+   "n_fail": 1,
+   "tpr": null,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "all",
+   "n": 16,
+   "n_pass": 0,
+   "n_fail": 16,
+   "tpr": null,
+   "tnr": 0.812,
+   "acc": 0.812
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "human",
+   "n": 3,
+   "n_pass": 1,
+   "n_fail": 2,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.333
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "all",
+   "n": 30,
+   "n_pass": 4,
+   "n_fail": 26,
+   "tpr": 1.0,
+   "tnr": 0.538,
+   "acc": 0.6
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "human",
+   "n": 6,
+   "n_pass": 2,
+   "n_fail": 4,
+   "tpr": 1.0,
+   "tnr": 0.25,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_size",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "all",
+   "n": 66,
+   "n_pass": 8,
+   "n_fail": 58,
+   "tpr": 1.0,
+   "tnr": 0.655,
+   "acc": 0.697
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "human",
+   "n": 2,
+   "n_pass": 1,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "all",
+   "n": 20,
+   "n_pass": 4,
+   "n_fail": 16,
+   "tpr": 1.0,
+   "tnr": 0.375,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "human",
+   "n": 1,
+   "n_pass": 0,
+   "n_fail": 1,
+   "tpr": null,
+   "tnr": 0.0,
+   "acc": 0.0
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "all",
+   "n": 16,
+   "n_pass": 0,
+   "n_fail": 16,
+   "tpr": null,
+   "tnr": 0.438,
+   "acc": 0.438
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "human",
+   "n": 3,
+   "n_pass": 1,
+   "n_fail": 2,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.333
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "all",
+   "n": 30,
+   "n_pass": 4,
+   "n_fail": 26,
+   "tpr": 1.0,
+   "tnr": 0.346,
+   "acc": 0.433
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "human",
+   "n": 6,
+   "n_pass": 2,
+   "n_fail": 4,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.333
+  },
+  {
+   "evaluator": "code:a_contrast",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "all",
+   "n": 66,
+   "n_pass": 8,
+   "n_fail": 58,
+   "tpr": 1.0,
+   "tnr": 0.379,
+   "acc": 0.455
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "human",
+   "n": 2,
+   "n_pass": 1,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "train",
+   "labels": "all",
+   "n": 20,
+   "n_pass": 4,
+   "n_fail": 16,
+   "tpr": 1.0,
+   "tnr": 0.625,
+   "acc": 0.7
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "human",
+   "n": 1,
+   "n_pass": 0,
+   "n_fail": 1,
+   "tpr": null,
+   "tnr": 1.0,
+   "acc": 1.0
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "dev",
+   "labels": "all",
+   "n": 16,
+   "n_pass": 0,
+   "n_fail": 16,
+   "tpr": null,
+   "tnr": 0.812,
+   "acc": 0.812
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "human",
+   "n": 3,
+   "n_pass": 1,
+   "n_fail": 2,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.333
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "test",
+   "labels": "all",
+   "n": 30,
+   "n_pass": 4,
+   "n_fail": 26,
+   "tpr": 1.0,
+   "tnr": 0.346,
+   "acc": 0.433
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "human",
+   "n": 6,
+   "n_pass": 2,
+   "n_fail": 4,
+   "tpr": 1.0,
+   "tnr": 0.25,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:a_silhouette",
+   "target": "a_legible",
+   "split": "all",
+   "labels": "all",
+   "n": 66,
+   "n_pass": 8,
+   "n_fail": 58,
+   "tpr": 1.0,
+   "tnr": 0.552,
+   "acc": 0.606
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "train",
+   "labels": "human",
+   "n": 2,
+   "n_pass": 1,
+   "n_fail": 1,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.5
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "train",
+   "labels": "all",
+   "n": 10,
+   "n_pass": 3,
+   "n_fail": 7,
+   "tpr": 1.0,
+   "tnr": 0.143,
+   "acc": 0.4
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "dev",
+   "labels": "all",
+   "n": 4,
+   "n_pass": 0,
+   "n_fail": 4,
+   "tpr": null,
+   "tnr": 0.25,
+   "acc": 0.25
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "test",
+   "labels": "human",
+   "n": 2,
+   "n_pass": 0,
+   "n_fail": 2,
+   "tpr": null,
+   "tnr": 0.0,
+   "acc": 0.0
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "test",
+   "labels": "all",
+   "n": 12,
+   "n_pass": 0,
+   "n_fail": 12,
+   "tpr": null,
+   "tnr": 0.083,
+   "acc": 0.083
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "all",
+   "labels": "human",
+   "n": 4,
+   "n_pass": 1,
+   "n_fail": 3,
+   "tpr": 1.0,
+   "tnr": 0.0,
+   "acc": 0.25
+  },
+  {
+   "evaluator": "code:focus_on_a",
+   "target": "focus_on_a",
+   "split": "all",
+   "labels": "all",
+   "n": 26,
+   "n_pass": 3,
+   "n_fail": 23,
+   "tpr": 1.0,
+   "tnr": 0.13,
+   "acc": 0.231
+  }
+ ],
+ "golden": [
+  {
+   "id": "D32-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D23",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D06",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D41",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D11-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D11-v4k_kit-0~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D11-v4k_kit-0~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D06",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D18",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D16-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D25-v4k_kit-0~original",
+   "expected": "pass",
+   "got": "pass",
+   "ok": true
+  },
+  {
+   "id": "D25-v4k_kit-0~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D25-v4k_kit-0~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D25-v4k_kit-0~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D03",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D30",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D14",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D08",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D28",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D43-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D22-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D22-v4k_kit-0~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D22-v4k_kit-0~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D16",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D42",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D29",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D12-v4k_kit-0~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D12-v4k_kit-0~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D29",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D09",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D43",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D17-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~blank",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_removed",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~no_submit",
+   "expected": "fail",
+   "got": "fail",
+   "ok": true
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D42",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D38",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  }
+ ],
+ "golden_flips": [
+  {
+   "id": "D11-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D06",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D18",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D03",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D30",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D14",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D08",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D28",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~original",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D16",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D42",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D29",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D29",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D09",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D43",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D42",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D38",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D31",
+   "expected": "fail",
+   "got": "pass",
+   "ok": false
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "D32-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 87% of the frame's strongest",
+     "focus_ratio": 0.868
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.1% of the frame (min 1.2%)",
+     "a_area": 0.0111
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "64% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.638
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 81% of the frame's strongest",
+     "focus_ratio": 0.808
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.1% of the frame (min 1.2%)",
+     "a_area": 0.0007
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "55% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.545
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.78, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.778,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0002
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "56% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.559
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.97, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.974,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.2% of the frame (min 1.2%)",
+     "a_area": 0.0124
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "90% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.897
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.27, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.271,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 96% of the frame's strongest",
+     "focus_ratio": 0.961
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.4% of the frame (min 1.2%)",
+     "a_area": 0.0038
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "6% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.059
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 19% of the frame's strongest",
+     "focus_ratio": 0.188
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D23",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D11",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D28",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D06",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D37",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D08",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D26",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D41",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D16",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_D02",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D15-v4k_kit-0~brief_swap_near_D04",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 1.0% of the frame (min 1.2%)",
+     "a_area": 0.0097
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.941
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.65, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.65,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 86% of the frame's strongest",
+     "focus_ratio": 0.859
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 6.1% of the frame (min 1.2%)",
+     "a_area": 0.0606
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "62% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.623
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.181,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 87% of the frame's strongest",
+     "focus_ratio": 0.867
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.8% of the frame (min 1.2%)",
+     "a_area": 0.0079
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.802
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.20, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.199,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 40% of the frame's strongest",
+     "focus_ratio": 0.402
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.3% of the frame (min 1.2%)",
+     "a_area": 0.0025
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "79% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.786
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.27, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.271,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 11.7% of the frame (min 1.2%)",
+     "a_area": 0.1172
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.08, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.077,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 95% of the frame's strongest",
+     "focus_ratio": 0.954
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.0377
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "52% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.521
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 3 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 3,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 93% of the frame's strongest",
+     "focus_ratio": 0.931
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D31",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D30",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D19",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D06",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D44",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D04",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D08",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D18",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D24",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D34",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_D22",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_near_D13",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_near_D16",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D11-v4k_kit-0~brief_swap_near_D42",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 7.0% of the frame (min 1.2%)",
+     "a_area": 0.0696
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "80% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.797
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.18, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.178,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D16-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.028
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.96, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.959,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.3% of the frame (min 1.2%)",
+     "a_area": 0.0033
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "98% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.978
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.00, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.003,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 77% of the frame's strongest",
+     "focus_ratio": 0.767
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.1% of the frame (min 1.2%)",
+     "a_area": 0.0012
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.99, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.99,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.3% of the frame (min 1.2%)",
+     "a_area": 0.0232
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.25, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.25,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "0% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.95, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 0.999
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D17",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D03",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D39",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D11",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D21",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D30",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D12",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D10",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D22",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D14",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D04",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_D40",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_near_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D25-v4k_kit-0~brief_swap_near_D08",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 2.8% of the frame (min 1.2%)",
+     "a_area": 0.0278
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.95, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.953,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.254,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.6% of the frame (min 1.2%)",
+     "a_area": 0.0056
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "94% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.944
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.40, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.396,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.2% of the frame (min 1.2%)",
+     "a_area": 0.002
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.41, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.411,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.1% of the frame (min 1.2%)",
+     "a_area": 0.0312
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.27, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.27,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.8% of the frame (min 1.2%)",
+     "a_area": 0.018
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "0% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D08",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D30",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D38",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D31",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D04",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D33",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D11",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D28",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D43",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D25",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_D17",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_near_D21",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_near_D23",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwen10~brief_swap_near_D41",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.7% of the frame (min 1.2%)",
+     "a_area": 0.0466
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 1.29, 2 value(s) inside, 0 hole(s)",
+     "compactness": 1.287,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D43-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.014
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "95% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.945
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.982,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 99% of the frame's strongest",
+     "focus_ratio": 0.985
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.2% of the frame (min 1.2%)",
+     "a_area": 0.0022
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.18, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.178,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 57% of the frame's strongest",
+     "focus_ratio": 0.573
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.1% of the frame (min 1.2%)",
+     "a_area": 0.0007
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.57, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.571,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.8% of the frame (min 1.2%)",
+     "a_area": 0.0085
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.28, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.285,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 97% of the frame's strongest",
+     "focus_ratio": 0.975
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.2% of the frame (min 1.2%)",
+     "a_area": 0.0015
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "29% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.287
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 0.98, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 31% of the frame's strongest",
+     "focus_ratio": 0.311
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D16",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D13",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D10",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D38",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D42",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D31",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D43",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D29",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D28",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_D17",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_near_D32",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_near_D19",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D22-v4k_kit-0~brief_swap_near_D12",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 1.4% of the frame (min 1.2%)",
+     "a_area": 0.0135
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.98, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.976,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.1% of the frame (min 1.2%)",
+     "a_area": 0.0313
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.4% of the frame (min 1.2%)",
+     "a_area": 0.004
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.992
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.61, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.606,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 50% of the frame's strongest",
+     "focus_ratio": 0.501
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.1% of the frame (min 1.2%)",
+     "a_area": 0.0013
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.985
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.71, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.707,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 0% of the frame's strongest",
+     "focus_ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 4.0% of the frame (min 1.2%)",
+     "a_area": 0.0396
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.18, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.176,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "1% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.006
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 1 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": false,
+     "detail": "strongest contrast touching A is 13% of the frame's strongest",
+     "focus_ratio": 0.126
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D33",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D08",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D29",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D25",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D10",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D17",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D09",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D28",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D39",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D04",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_D43",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_near_D34",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_near_D22",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D12-v4k_kit-0~brief_swap_near_D23",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.2% of the frame (min 1.2%)",
+     "a_area": 0.0317
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "99% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.994
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.52, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.521,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D17-v4k_kit-0~original",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted; first turn hit the output-token cap (overthinking before any tool call)"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~original",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~mirror",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~nudge",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.9% of the frame (min 1.2%)",
+     "a_area": 0.0393
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "98% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.984
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.26, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.26,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~blank",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "frame is blank (100% one value)"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_removed",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "A (pivot) is not visible in the poster"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.0% of the frame (min 1.2%)",
+     "a_area": 0.0
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "A not drawn"
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~no_submit",
+   "code": {
+    "produced_output": {
+     "pass": false,
+     "detail": "no poster submitted"
+    },
+    "a_size": {
+     "pass": null,
+     "detail": "no poster"
+    },
+    "a_contrast": {
+     "pass": null,
+     "detail": "no A to measure"
+    },
+    "a_silhouette": {
+     "pass": null,
+     "detail": "no A"
+    },
+    "focus_on_a": {
+     "pass": null,
+     "detail": "no A"
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_shrink35",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.5% of the frame (min 1.2%)",
+     "a_area": 0.005
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.46, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.462,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_shrink20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.2% of the frame (min 1.2%)",
+     "a_area": 0.0016
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "100% of A's outline differs in value from what touches it",
+     "edge_contrast": 1.0
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.59, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.594,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 60% of the frame's strongest",
+     "focus_ratio": 0.601
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_blob",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.4% of the frame (min 1.2%)",
+     "a_area": 0.0341
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "97% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.966
+    },
+    "a_silhouette": {
+     "pass": false,
+     "detail": "compactness 1.26, 1 value(s) inside, 0 hole(s)",
+     "compactness": 1.264,
+     "n_values": 1,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~a_dark_on_dark",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": false,
+     "detail": "A changes 0.5% of the frame (min 1.2%)",
+     "a_area": 0.005
+    },
+    "a_contrast": {
+     "pass": false,
+     "detail": "33% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.335
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 98% of the frame's strongest",
+     "focus_ratio": 0.983
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~decoy",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D42",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D43",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D17",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D44",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D38",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D20",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D33",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D28",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D31",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D27",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D05",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_D30",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_near_D14",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_near_D21",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  },
+  {
+   "id": "D01-v4k_kit-0@qwentest~brief_swap_near_D32",
+   "code": {
+    "produced_output": {
+     "pass": true,
+     "detail": "poster submitted and A is drawn"
+    },
+    "a_size": {
+     "pass": true,
+     "detail": "A changes 3.8% of the frame (min 1.2%)",
+     "a_area": 0.038
+    },
+    "a_contrast": {
+     "pass": true,
+     "detail": "81% of A's outline differs in value from what touches it",
+     "edge_contrast": 0.812
+    },
+    "a_silhouette": {
+     "pass": true,
+     "detail": "compactness 0.25, 2 value(s) inside, 0 hole(s)",
+     "compactness": 0.253,
+     "n_values": 2,
+     "holes": 0
+    },
+    "focus_on_a": {
+     "pass": true,
+     "detail": "strongest contrast touching A is 100% of the frame's strongest",
+     "focus_ratio": 1.0
+    }
+   }
+  }
+ ]
+}
