@@ -911,7 +911,10 @@ if DIST.exists():
     @app.get("/{path:path}")
     def spa(path: str):
         f = DIST / path
-        return FileResponse(f if path and f.is_file() else DIST / "index.html")
+        if path and f.is_file():
+            return FileResponse(f)
+        # index.html names the hashed bundle, so never let the browser cache it: a rebuild then shows on reload.
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 if __name__ == "__main__":
