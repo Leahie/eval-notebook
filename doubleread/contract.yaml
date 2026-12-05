@@ -1,0 +1,46 @@
+# Valkyrie agent contract: runs the DoubleRead replacement-metaphor composer on ONE task (brief id = task id),
+# then the grader (code checks + Claude Haiku blind decode), and keeps the full agent trace.
+#   valk agent push ./doubleread            (from the repo root; .env, .venv, node_modules caches are not uploaded)
+#   valk run start --agent doubleread --dataset doubleread/replacement --model qwen --task-range 0:1 --follow
+name: doubleread
+install_cmd: bash /bundle/doubleread/valkyrie/setup.sh
+run_cmd: >-
+  python3 /bundle/doubleread/valkyrie/run_task.py "{problem_statement_path}" "{task_id}"
+  --model "{model}" --version "{version}" --max-usd "{max_usd}"
+  || { echo "AgentError: DoubleRead run failed, see /logs/doubleread/run.log" > "$VALKYRIE_ERROR_PATH"; exit 1; }
+final_output: /logs/doubleread
+output_artifacts:
+  - path: doubleread/trace.json
+    source: /logs/doubleread/trace.json
+    required: false
+  - path: doubleread/result.json
+    source: /logs/doubleread/result.json
+    required: false
+
+# One JSON secret holds every key (valkyrie/make_secret.py builds it from your .env and pipes it to `valk secret set`).
+# Each variable below reads the field with its own name from that JSON.
+secrets:
+  ANTHROPIC_API_KEY: doubleread-keys
+  MODAL_ENDPOINT_URL: doubleread-keys
+  MODAL_PROXY_TOKEN_ID: doubleread-keys
+  MODAL_PROXY_TOKEN_SECRET: doubleread-keys
+  MODAL_MODEL: doubleread-keys
+
+defaults:
+  model:
+    type: str
+    required: true
+    description: "Composer: qwen (Qwen3.8-Max-VL on Modal), kimi, glm, sonnet, opus, or a full model id"
+
+kwargs:
+  version:
+    type: str
+    required: false
+    default: v4k_kit
+    choices: ["v4k_kit", "v4r_replacement"]
+    description: v4k_kit = shape-kit build + evaluate tools (default); v4r_replacement = scene JSON + render tool
+  max_usd:
+    type: float
+    required: false
+    default: 3.0
+    description: Hard spend cap for this one task (compose + decode); the run stops cleanly when reached
