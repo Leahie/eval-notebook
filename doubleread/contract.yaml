@@ -3,7 +3,7 @@
 #   valk agent push ./doubleread            (from the repo root; .env, .venv, node_modules caches are not uploaded)
 #   valk run start --agent doubleread --dataset doubleread/replacement --model qwen --task-range 0:1 --follow
 name: doubleread
-install_cmd: bash /bundle/doubleread/valkyrie/setup.sh
+install_cmd: tr -d '\r' < /bundle/doubleread/valkyrie/setup.sh | bash  # strips CRLF from Windows checkouts
 run_cmd: >-
   python3 /bundle/doubleread/valkyrie/run_task.py "{problem_statement_path}" "{task_id}"
   --model "{model}" --version "{version}" --max-usd "{max_usd}" --judge "{judge}"

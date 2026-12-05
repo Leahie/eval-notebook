@@ -73,9 +73,9 @@ for i in ids:
     d = out / i
     (d / "tests").mkdir(parents=True)
     (d / "task.toml").write_text(TOML.format(id=i, domain=b.get("domain", ""), difficulty=b.get("difficulty", ""),
-                                             image_id=b.get("provenance", {}).get("image_id", "")), encoding="utf-8")
-    (d / "instruction.md").write_text(INSTR.format(brief=b["brief"]), encoding="utf-8")
-    (d / "tests" / "test.sh").write_text(TEST.replace("{id}", i), encoding="utf-8")
+                                             image_id=b.get("provenance", {}).get("image_id", "")), encoding="utf-8", newline="\n")
+    (d / "instruction.md").write_text(INSTR.format(brief=b["brief"]), encoding="utf-8", newline="\n")
+    (d / "tests" / "test.sh").write_text(TEST.replace("{id}", i), encoding="utf-8", newline="\n")
     (d / "tests" / "test.sh").chmod(0o755)
 (out / "metric.py").write_text('''"""Dataset score = share of tasks whose DoubleRead grader passed end to end."""
 
