@@ -8,6 +8,21 @@ Started from Isaac Flath's FastAPI + React template:
 https://github.com/ai-evals-course/isaac-fasthtml-workshop/tree/main/fastapi_react_app
 (commit 3256f6a; its original README is kept as `TEMPLATE_README.md`). See `PLAN.md` for the design.
 
+## Reproduce the DoubleRead results (one command)
+
+From `doubleread/`, after `cp .env.example .env` and filling in your own keys (never commit `.env`):
+
+```bash
+cd doubleread && ./script.sh ten v4k_kit qwen      # the 10-task Qwen3.8-Max-VL-Thinking run reported in the write-up
+```
+
+On Windows PowerShell: `cd doubleread; .\run.ps1 ten v4k_kit qwen`. The script installs dependencies, prints a cost estimate,
+runs compose -> render -> code checks -> blind decode -> grade with a spend cap, then writes
+`runs/<run>/agent_traces.jsonl`, a zip bundle and `trace_viewer.html`. Other modes: `test` (D01 only), `full` (30 tasks),
+`dry` (estimate only, spends nothing). Composer: `sonnet` (default), `opus`, or `qwen` / `kimi` / `glm` via a Modal endpoint
+(`MODAL_*` in `.env`). Every model call is cached in `runs/cache/`, so a re-run with the same cache is free.
+Task spec and grader: `doubleread/TASK_AND_EVAL.md`.
+
 ## Datasets (import a zip, annotate, export)
 
 The home page lists **datasets**; each one is a folder `data/<name>/` holding an array of traces.
