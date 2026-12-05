@@ -21,6 +21,7 @@ export interface Annotation {
   tags: string[];
   notes: string;
   spatial_notes: SpatialNote[];
+  line_notes: LineNote[];   // comments on lines of the raw trace JSON
   visual_annotations: VisualAnnotations;
   golden: Golden;   // golden-set mark for evaluator regression checks
   updated_at?: string;
@@ -47,7 +48,23 @@ export interface SpatialNote {
   note: string;
 }
 
+export interface LineNote {
+  line: number;   // 0-based line in JSON.stringify(trace, null, 2)
+  text: string;   // that line's text when the comment was written
+  note: string;
+}
+
+// A teammate's label on the same trace (everyone's rows are kept separately, keyed by annotator).
+export interface OtherLabel {
+  label: "pass" | "fail" | "defer";
+  tags: string[];
+  notes: string;
+  visual_annotations: VisualAnnotations;
+  golden: Golden;
+}
+
 export interface TraceRow {
+  others: Record<string, OtherLabel["label"]>;   // annotator -> label, for everyone else who labeled it
   index: number;
   id: string;
   model?: string;
@@ -130,7 +147,7 @@ export const api = {
   evals: () => j<EvalInfo[]>(fetch(u("/api/evals"))),
   traces: (ev: string) => j<TraceRow[]>(fetch(u(`/api/traces/${ev}`))),
   trace: (ev: string, id: string) =>
-    j<{ trace: Trace; annotation: Annotation; group: string | null; siblings: string[] }>(
+    j<{ trace: Trace; annotation: Annotation; group: string | null; siblings: string[]; others: Record<string, OtherLabel> }>(
       fetch(u(`/api/traces/${ev}/${encodeURIComponent(id)}`))
     ),
   groups: (ev: string) => j<GroupRow[]>(fetch(u(`/api/groups/${ev}`))),
@@ -143,6 +160,7 @@ export const api = {
       tags: a.tags,
       notes: a.notes,
       spatial_notes: a.spatial_notes,
+      line_notes: a.line_notes ?? [],
       visual_annotations: a.visual_annotations,
       golden: a.golden ?? "",
     })),

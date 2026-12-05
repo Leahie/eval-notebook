@@ -44,6 +44,13 @@ class SpatialNote(BaseModel):
     note: str = ""
 
 
+class LineNote(BaseModel):
+    """A comment on one line of the raw trace JSON as the tool prints it (0-based line, its text kept for context)."""
+    line: int = Field(ge=0)
+    text: str = ""
+    note: str = ""
+
+
 # Binary per-criterion checks (FAQ: prefer binary over Likert scales), e.g.
 # {"metaphor_clarity": true, "aesthetic": false}. None/missing = not judged yet.
 # The criteria list itself lives in the frontend (CRITERIA in EvalDetails.tsx).
@@ -68,6 +75,7 @@ class Label(BaseModel):
     tags: list[str] = Field(default_factory=list)
     notes: str = ""
     spatial_notes: list[SpatialNote] = Field(default_factory=list)
+    line_notes: list[LineNote] = Field(default_factory=list)
     visual_annotations: VisualAnnotations = Field(default_factory=dict)
     golden: str = ""         # "must_pass" | "must_fail" | "": golden-set mark for evaluator regression checks
     annotator: str = "me"
@@ -133,7 +141,7 @@ def get_db(name: str):
     conn.execute(
         """CREATE TABLE IF NOT EXISTS labels (
             trace_id TEXT, annotator TEXT, label TEXT, tags TEXT, notes TEXT,
-            spatial_notes TEXT, visual_annotations TEXT, updated_at TEXT,
+            spatial_notes TEXT, line_notes TEXT, visual_annotations TEXT, updated_at TEXT,
             PRIMARY KEY (trace_id, annotator))"""
     )
     conn.execute(
@@ -144,6 +152,8 @@ def get_db(name: str):
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(labels)")}
     if "spatial_notes" not in columns:
         conn.execute("ALTER TABLE labels ADD COLUMN spatial_notes TEXT NOT NULL DEFAULT '[]'")
+    if "line_notes" not in columns:
+        conn.execute("ALTER TABLE labels ADD COLUMN line_notes TEXT NOT NULL DEFAULT '[]'")
     if "visual_annotations" not in columns:
         conn.execute("ALTER TABLE labels ADD COLUMN visual_annotations TEXT NOT NULL DEFAULT '{}'")
     if "golden" not in columns:
@@ -157,12 +167,28 @@ def labels_by_id(name: str, annotator: str) -> dict[str, dict]:
     conn.close()
     return {r["trace_id"]: {"label": r["label"] or "", "tags": json.loads(r["tags"] or "[]"),
                             "notes": r["notes"] or "", "spatial_notes": json.loads(r["spatial_notes"] or "[]"),
+                            "line_notes": json.loads(r["line_notes"] or "[]"),
                             "visual_annotations": clean_visual(json.loads(r["visual_annotations"] or "{}")),
                             "golden": r["golden"] or "",
                             "updated_at": r["updated_at"]} for r in rows}
 
 
-EMPTY_LABEL = {"label": "", "tags": [], "notes": "", "spatial_notes": [], "visual_annotations": {}, "golden": ""}
+EMPTY_LABEL = {"label": "", "tags": [], "notes": "", "spatial_notes": [], "line_notes": [], "visual_annotations": {}, "golden": ""}
+
+
+def others_by_id(name: str, exclude: str) -> dict[str, dict[str, dict]]:
+    """trace id -> {annotator: {label, tags, notes, visual_annotations, golden}} for every annotator except `exclude`.
+    Several people can label the same trace; each keeps their own row, and this is how we show the rest."""
+    conn = get_db(name)
+    rows = conn.execute("SELECT * FROM labels WHERE annotator != ? AND label != ''", (exclude,)).fetchall()
+    conn.close()
+    out: dict[str, dict[str, dict]] = {}
+    for r in rows:
+        out.setdefault(r["trace_id"], {})[r["annotator"]] = {
+            "label": r["label"], "tags": json.loads(r["tags"] or "[]"), "notes": r["notes"] or "",
+            "visual_annotations": clean_visual(json.loads(r["visual_annotations"] or "{}")), "golden": r["golden"] or "",
+        }
+    return out
 
 
 def group_labels_by_id(name: str, annotator: str) -> dict[str, dict]:
@@ -272,6 +298,7 @@ def agreement(name: str, a: str, b: str):
 def list_traces(name: str, annotator: str = "me"):
     """Trace index for navigation and progress (like the template's /api/inputs)."""
     labels = labels_by_id(name, annotator)
+    others = others_by_id(name, annotator)
     out = []
     for i, t in enumerate(load_traces(name)):
         lab = labels.get(t["id"], {})
@@ -279,9 +306,10 @@ def list_traces(name: str, annotator: str = "me"):
             "index": i, "id": t["id"], "model": t.get("model"), "condition": t.get("condition"),
             "experiment": t.get("experiment"), "group": group_of(t), "meta": t.get("meta", {}),
             "summary": t.get("summary", ""), "golden": lab.get("golden", ""),
+            "others": {a: v["label"] for a, v in others.get(t["id"], {}).items()},
             "grader_pass": grader_pass(t), "label": lab.get("label", ""), "tags": lab.get("tags", []),
             "visual_annotations": lab.get("visual_annotations", {}),
-            "has_notes": bool(lab.get("notes") or lab.get("spatial_notes") or any(
+            "has_notes": bool(lab.get("notes") or lab.get("spatial_notes") or lab.get("line_notes") or any(
                 value not in (None, "") for value in lab.get("visual_annotations", {}).values()
             )),
         })
@@ -295,7 +323,8 @@ def get_trace(name: str, trace_id: str, annotator: str = "me"):
             lab = labels_by_id(name, annotator).get(trace_id, dict(EMPTY_LABEL))
             g = group_of(t)
             siblings = [s["id"] for s in groups_of(load_traces(name)).get(g, [])] if g else []
-            return {"trace": t, "annotation": lab, "group": g, "siblings": siblings}
+            return {"trace": t, "annotation": lab, "group": g, "siblings": siblings,
+                    "others": others_by_id(name, annotator).get(trace_id, {})}
     raise HTTPException(status_code=404, detail="trace not found")
 
 
@@ -365,14 +394,16 @@ def save_label(name: str, trace_id: str, body: Label):
     conn = get_db(name)
     conn.execute(
         """INSERT INTO labels
-           (trace_id, annotator, label, tags, notes, spatial_notes, visual_annotations, golden, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           (trace_id, annotator, label, tags, notes, spatial_notes, line_notes, visual_annotations, golden, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(trace_id, annotator) DO UPDATE SET
              label = excluded.label, tags = excluded.tags, notes = excluded.notes,
-             spatial_notes = excluded.spatial_notes, visual_annotations = excluded.visual_annotations,
+             spatial_notes = excluded.spatial_notes, line_notes = excluded.line_notes,
+             visual_annotations = excluded.visual_annotations,
              golden = excluded.golden, updated_at = excluded.updated_at""",
         (trace_id, body.annotator, body.label, json.dumps(body.tags), body.notes,
          json.dumps([note.model_dump() for note in body.spatial_notes]),
+         json.dumps([note.model_dump() for note in body.line_notes if note.note.strip()]),
          json.dumps(clean_visual(body.visual_annotations)), body.golden,
          datetime.now(timezone.utc).isoformat(timespec="seconds")),
     )
@@ -562,15 +593,15 @@ def export_csv(name: str, annotator: str = "me"):
     w = csv.writer(buf)
     w.writerow([
         "id", "experiment", "group", "model", "condition", "grader_pass", "human_label", "golden", "tags", "notes",
-        "spatial_notes", "visual_annotations", "updated_at",
+        "spatial_notes", "line_notes", "visual_annotations", "updated_at",
     ])
     for t in load_traces(name):
         lab = labels.get(t["id"], {})
         w.writerow([t["id"], t.get("experiment", ""), group_of(t) or "", t.get("model", ""), t.get("condition", ""),
                     grader_pass(t), lab.get("label", ""), lab.get("golden", ""),
                     ";".join(lab.get("tags", [])), lab.get("notes", ""),
-                    json.dumps(lab.get("spatial_notes", [])), json.dumps(lab.get("visual_annotations", {})),
-                    lab.get("updated_at", "")])
+                    json.dumps(lab.get("spatial_notes", [])), json.dumps(lab.get("line_notes", [])),
+                    json.dumps(lab.get("visual_annotations", {})), lab.get("updated_at", "")])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{name}_labels.csv"'})

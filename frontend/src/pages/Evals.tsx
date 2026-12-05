@@ -33,7 +33,10 @@ export const GraderBadge = ({ pass }: { pass: boolean | null | undefined }) =>
     </Badge>
   );
 
-const FILTERS = ["all", "unlabeled", "pass", "fail", "defer", "disagree", "golden"];
+const FILTERS = ["all", "unlabeled", "pass", "fail", "defer", "disagree", "team-disagree", "nobody-yet", "golden"];
+
+// Every human label on a trace: yours plus teammates'. Used for the team filters.
+const humanLabels = (r: TraceRow) => [r.label, ...Object.values(r.others ?? {})].filter((l) => l === "pass" || l === "fail");
 const SORTS = [
   { value: "file", label: "file order" },
   { value: "best", label: "best first" },
@@ -81,6 +84,8 @@ function sorted<T>(items: T[], sort: Sort, score: (x: T) => number): T[] {
 export function applyFilter(rows: TraceRow[], f: string) {
   if (f === "unlabeled") return rows.filter((r) => !r.label);
   if (f === "golden") return rows.filter((r) => !!r.golden);
+  if (f === "team-disagree") return rows.filter((r) => new Set(humanLabels(r)).size > 1);
+  if (f === "nobody-yet") return rows.filter((r) => !r.label && Object.keys(r.others ?? {}).length === 0);
   if (f === "disagree")
     return rows.filter((r) => (r.label === "pass" || r.label === "fail") && r.grader_pass != null && (r.label === "pass") !== r.grader_pass);
   if (f === "all") return rows;
@@ -278,6 +283,7 @@ export function IndexPage() {
                   <Table.Th>Model / condition</Table.Th>
                   <Table.Th>Grader</Table.Th>
                   <Table.Th>Human</Table.Th>
+                  <Table.Th>Team</Table.Th>
                   <Table.Th>Tags</Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -317,6 +323,16 @@ export function IndexPage() {
                         <LabelBadge label={r.label} />
                         {r.has_notes ? <Text span size="xs">✎</Text> : null}
                         <GoldenBadge golden={r.golden} />
+                      </Group>
+                    </Table.Td>
+                    <Table.Td>
+                      <Group gap={4} wrap="nowrap">
+                        {Object.entries(r.others ?? {}).map(([who, l]) => (
+                          <Badge key={who} size="xs" variant="dot" color={l === "pass" ? "green" : l === "fail" ? "red" : "gray"}
+                            style={{ textTransform: "none" }} title={`${who}: ${l}`}>
+                            {who}
+                          </Badge>
+                        ))}
                       </Group>
                     </Table.Td>
                     <Table.Td>

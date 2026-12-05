@@ -44,7 +44,12 @@ python backend.py
   URL it prints. Anyone with the link can label, so share it only with the team.
 - Writes go to one `labels.sqlite` in WAL mode; concurrent saves are fine at this scale. Tags and the experiments log are shared
   files (last write wins).
-- Suggested split: everyone labels the same first 20 to 30 traces (for agreement and calibration), then divide the rest.
+- Everyone can label the **same** trace; each person's row is kept separately. The traces table has a **Team** column
+  (who else labeled it, coloured by their verdict) and filters **team-disagree** (humans differ) and **nobody-yet**
+  (no one has labeled it). On a trace page the **Teammates** card is collapsed until you click it, so their call does not
+  anchor yours: label first, then compare.
+- Suggested split: everyone labels the same first 20 to 30 traces (for agreement and calibration), then use **nobody-yet**
+  to divide the rest.
   `EVAL_HOST` / `EVAL_PORT` override the bind address and port.
 
 ## Load data
@@ -69,7 +74,8 @@ python adapters/sample.py data/doubleread-b01-x100/traces.jsonl --first 30
 ## The loop (what the tool is for)
 
 1. **Start session** on a trace page: 30-minute timer, 30-trace goal, shown in the header.
-2. Label pass / fail, write a note on every fail, pin notes on the image. Press **G** on clear-cut cases to add them to
+2. Label pass / fail, write a note on every fail, pin notes on the image, or open **▸ raw trace** and click a line
+   of the JSON to comment on it. Press **G** on clear-cut cases to add them to
    the **golden set** (must pass / must fail).
 3. After 20 to 30 traces, paste the notes into Claude, get 4 to 6 failure modes, add them as tags, re-tag.
 4. **Stats** shows grader vs human agreement and kappa. **Experiments** is where you write what changed and what you learned;
@@ -113,8 +119,11 @@ page shows all outputs side by side with their per-trace labels, and grades the 
 On DoubleRead traces, click either image to add a numbered note pin. Pins store normalized image
 coordinates (0–1) and remain attached to the same location when the image is resized. The composition
 and pivot-removed ablation have separate pins; pinned notes are included in label storage and CSV export.
-The optional Visual assessment provides 1–5 star ratings for metaphor clarity and aesthetic appeal;
-ratings are included in CSV export.
+
+**Line comments on the raw trace.** "▸ raw trace" on the trace page shows the trace JSON with line numbers. Click a
+line number to write a comment on that line (for example on a layer in the spec, the grader's reason, or the model's
+intention). Comments are saved as `line_notes` (`[{line, text, note}]`, with the line's text kept so a comment still
+reads if the trace is regenerated) in the label and the CSV; traces with comments count as "has notes".
 
 ## Where things are
 

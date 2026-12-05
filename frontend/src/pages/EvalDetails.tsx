@@ -1,15 +1,17 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Code, Collapse, Badge } from "@mantine/core";
+import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Badge } from "@mantine/core";
 import { useDebouncedValue, useHotkeys, getHotkeyHandler } from "@mantine/hooks";
-import { api, Annotation, Golden, Trace, TraceRow } from "../api";
+import { api, Annotation, Golden, OtherLabel, Trace, TraceRow } from "../api";
+import { LabelBadge } from "./Evals";
 import { GoldenBadge, GraderBadge } from "./Evals";
 import { rendererFor } from "../renderers";
 import { CRITERIA, cycle } from "../criteria";
 import { SessionBar } from "../Session";
+import { RawTracePanel } from "../RawTrace";
 
 const TAG_KEYS = ["q", "w", "e", "r", "t", "y"];
-const EMPTY: Annotation = { label: "", tags: [], notes: "", spatial_notes: [], visual_annotations: {}, golden: "" };
+const EMPTY: Annotation = { label: "", tags: [], notes: "", spatial_notes: [], line_notes: [], visual_annotations: {}, golden: "" };
 // G cycles the golden-set mark: must pass → must fail → clear
 const nextGolden = (g: Golden): Golden => (g === "" ? "must_pass" : g === "must_pass" ? "must_fail" : "");
 // undo stack shared across traces: [traceId, annotation before the change]
@@ -22,6 +24,7 @@ function hasVisualAnnotations(annotations: Annotation["visual_annotations"]) {
 function hasAnnotationContent(annotation: Annotation) {
   return !!annotation.notes ||
     annotation.spatial_notes.length > 0 ||
+    (annotation.line_notes ?? []).length > 0 ||
     hasVisualAnnotations(annotation.visual_annotations);
 }
 
@@ -63,18 +66,21 @@ export function EvaluatePage() {
   const navigate = useNavigate();
   const [trace, setTrace] = useState<Trace | null>(null);
   const [group, setGroup] = useState<{ id: string; siblings: string[] } | null>(null);
+  const [others, setOthers] = useState<Record<string, OtherLabel>>({});
+  const [showOthers, setShowOthers] = useState(false);   // hidden until you ask, so teammates' labels don't anchor yours
   const [ann, setAnn] = useState<Annotation>(EMPTY);
   const [rows, setRows] = useState<TraceRow[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState("");
   const [help, setHelp] = useState(false);
-  const [raw, setRaw] = useState(false);
   const notesRef = useRef<HTMLTextAreaElement>(null);
   const [debouncedNotes] = useDebouncedValue(ann.notes, 600);
   const [debouncedSpatialNotes] = useDebouncedValue(JSON.stringify(ann.spatial_notes), 600);
+  const [debouncedLineNotes] = useDebouncedValue(JSON.stringify(ann.line_notes), 600);
   const [debouncedVisualAnnotations] = useDebouncedValue(JSON.stringify(ann.visual_annotations), 600);
   const savedNotes = useRef("");
   const savedSpatialNotes = useRef("[]");
+  const savedLineNotes = useRef("[]");
   const savedVisualAnnotations = useRef(JSON.stringify(EMPTY.visual_annotations));
 
   useEffect(() => {
@@ -82,15 +88,19 @@ export function EvaluatePage() {
     api.trace(evalName, traceId).then((d) => {
       setTrace(d.trace);
       setGroup(d.group ? { id: d.group, siblings: d.siblings } : null);
+      setOthers(d.others ?? {});
+      setShowOthers(false);
       const annotation = {
         ...d.annotation,
         spatial_notes: d.annotation.spatial_notes ?? [],
+        line_notes: d.annotation.line_notes ?? [],
         visual_annotations: d.annotation.visual_annotations ?? {},
         golden: d.annotation.golden ?? "",
       };
       setAnn(annotation);
       savedNotes.current = d.annotation.notes;
       savedSpatialNotes.current = JSON.stringify(annotation.spatial_notes);
+      savedLineNotes.current = JSON.stringify(annotation.line_notes);
       savedVisualAnnotations.current = JSON.stringify(annotation.visual_annotations);
     });
     api.traces(evalName).then(setRows);
@@ -105,6 +115,7 @@ export function EvaluatePage() {
       setAnn(next);
       savedNotes.current = next.notes;
       savedSpatialNotes.current = JSON.stringify(next.spatial_notes ?? []);
+      savedLineNotes.current = JSON.stringify(next.line_notes ?? []);
       savedVisualAnnotations.current = JSON.stringify(next.visual_annotations ?? EMPTY.visual_annotations);
       api.save(evalName, traceId, next).then(() =>
         setRows((rs) => rs.map((r) => (r.id === traceId ? {
@@ -125,6 +136,11 @@ export function EvaluatePage() {
     }
   }, [debouncedSpatialNotes]);
   useEffect(() => {
+    if (trace && debouncedLineNotes !== savedLineNotes.current) {
+      persist({ ...ann, line_notes: JSON.parse(debouncedLineNotes) });
+    }
+  }, [debouncedLineNotes]);
+  useEffect(() => {
     if (trace && debouncedVisualAnnotations !== savedVisualAnnotations.current) {
       persist({ ...ann, visual_annotations: JSON.parse(debouncedVisualAnnotations) });
     }
@@ -138,11 +154,14 @@ export function EvaluatePage() {
     if (
       ann.notes !== savedNotes.current ||
       JSON.stringify(ann.spatial_notes) !== savedSpatialNotes.current ||
+      JSON.stringify(ann.line_notes) !== savedLineNotes.current ||
       JSON.stringify(ann.visual_annotations) !== savedVisualAnnotations.current
     ) persist(ann);
   };
   const updateSpatialNotes = (spatialNotes: Annotation["spatial_notes"]) =>
     setAnn((current) => ({ ...current, spatial_notes: spatialNotes }));
+  const updateLineNotes = (lineNotes: Annotation["line_notes"]) =>
+    setAnn((current) => ({ ...current, line_notes: lineNotes }));
   const setCriterion = (key: string, value: boolean | null) =>
     setAnn((current) => ({ ...current, visual_annotations: { ...current.visual_annotations, [key]: value } }));
   const cycleCriterion = (key: string) => setCriterion(key, cycle(ann.visual_annotations?.[key]));
@@ -172,6 +191,7 @@ export function EvaluatePage() {
         setAnn(a);
         savedNotes.current = a.notes;
         savedSpatialNotes.current = JSON.stringify(a.spatial_notes ?? []);
+        savedLineNotes.current = JSON.stringify(a.line_notes ?? []);
         savedVisualAnnotations.current = JSON.stringify(a.visual_annotations ?? EMPTY.visual_annotations);
       } else navigate({ to: "/evaluate/$evalName/$traceId", params: { evalName, traceId: id } });
       api.traces(evalName).then(setRows);
@@ -269,12 +289,7 @@ export function EvaluatePage() {
               spatialNotes={ann.spatial_notes}
               onSpatialNotesChange={updateSpatialNotes}
             />
-            <Button variant="subtle" size="xs" mt="sm" onClick={() => setRaw((r) => !r)}>
-              {raw ? "▾" : "▸"} raw trace
-            </Button>
-            <Collapse in={raw}>
-              <Code block>{JSON.stringify(trace, null, 2)}</Code>
-            </Collapse>
+            <RawTracePanel trace={trace} lineNotes={ann.line_notes ?? []} onChange={updateLineNotes} />
           </Card>
         </Grid.Col>
 
@@ -294,6 +309,39 @@ export function EvaluatePage() {
                 </Text>
               )}
             </Card>
+
+            {Object.keys(others).length > 0 && (
+              <Card withBorder>
+                <Group justify="space-between">
+                  <Text fw={600} size="sm">Teammates ({Object.keys(others).length})</Text>
+                  <Button size="compact-xs" variant="subtle" onClick={() => setShowOthers((s) => !s)}>
+                    {showOthers ? "hide" : ann.label ? "show" : "show (label yours first)"}
+                  </Button>
+                </Group>
+                <Collapse in={showOthers}>
+                  <Stack gap="xs" mt="xs">
+                    {Object.entries(others).map(([who, o]) => (
+                      <div key={who}>
+                        <Group gap={6} wrap="nowrap">
+                          <Text size="sm" fw={500}>{who}</Text>
+                          <LabelBadge label={o.label} />
+                          {o.golden && <GoldenBadge golden={o.golden} />}
+                          {CRITERIA.map((c) => {
+                            const v = o.visual_annotations?.[c.key];
+                            return v == null ? null : (
+                              <Badge key={c.key} size="xs" variant="light" color={v ? "green" : "red"}>{c.label}: {v ? "yes" : "no"}</Badge>
+                            );
+                          })}
+                        </Group>
+                        {o.tags.length > 0 && <Text size="xs" c="dimmed">tags: {o.tags.join(", ")}</Text>}
+                        {o.notes && <Text size="xs" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>{o.notes}</Text>}
+                      </div>
+                    ))}
+                  </Stack>
+                </Collapse>
+                {!showOthers && <Text size="xs" c="dimmed" mt={4}>Hidden so their call does not anchor yours.</Text>}
+              </Card>
+            )}
 
             <Card withBorder>
               <Text fw={600} size="sm" mb="xs">Criteria (yes / no)</Text>
