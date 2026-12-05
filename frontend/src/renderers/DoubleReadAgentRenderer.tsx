@@ -77,15 +77,23 @@ const PassChip = ({ pass }: { pass: boolean | null | undefined }) => (
   </Badge>
 );
 
-// Text that starts collapsed when long; the first line stays visible.
+// Text that starts collapsed when long; the first line stays visible. Only the ▸/▾ toggle folds it, so clicking or
+// selecting inside the text (to comment on it) never collapses it.
 function Folded({ text, label, limit = 240, open: initial = false }: { text: string; label?: string; limit?: number; open?: boolean }) {
   const [open, setOpen] = useState(initial);
   const long = text.length > limit || text.includes("\n");
   if (!long) return <Text size="xs" style={mono}>{label && <b>{label} </b>}{text}</Text>;
   return (
     <div>
-      <Text size="xs" style={{ ...mono, cursor: "pointer" }} onClick={() => setOpen((o) => !o)}>
-        {open ? "▾" : "▸"} {label && <b>{label} </b>}{open ? text : `${text.split("\n")[0].slice(0, limit)}…`}
+      <Text size="xs" style={mono}>
+        <span role="button" title={open ? "fold" : "show all"} onClick={() => setOpen((o) => !o)}
+          style={{ cursor: "pointer", userSelect: "none", color: "var(--mantine-color-blue-6)" }}>
+          {open ? "▾ " : "▸ "}
+        </span>
+        {label && <b>{label} </b>}{open ? text : `${text.split("\n")[0].slice(0, limit)}…`}
+        {!open && (
+          <span role="button" onClick={() => setOpen(true)} style={{ cursor: "pointer", userSelect: "none", color: "var(--mantine-color-blue-6)" }}> more</span>
+        )}
       </Text>
     </div>
   );
