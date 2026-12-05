@@ -70,7 +70,7 @@ traces' `eval` field (`doubleread-agent`); traces with the same id are replaced,
 Traces that share a brief land in one group. The first agent upload seeds `tags.json` with the suggested failure
 tags (reading A/B unclear, juxtaposition not replacement, cliché, stage skipped, tool misuse).
 
-Generation runs from `doubleread-dev/generate.py --review-app ..\eval-notebook` write straight into `data/<eval>/`
+Generation runs from `doubleread/generate.py --review-app ..` write straight into `data/<eval>/`
 (one eval folder per run, e.g. `doubleread-b01-x100`). Each trace may carry `experiment` (the run name); ids look like
 `<experiment>:<id>`. Before the first session, reorder so the first 30 traces are varied:
 

@@ -22,7 +22,7 @@ elif [ -x .venv/bin/python ]; then PY=.venv/bin/python
 else PY=python; fi
 [ -d node_modules/@napi-rs/canvas ] || npm install
 "$PY" -c "import shapely" 2>/dev/null || "$PY" -m pip install -r requirements.txt
-REVIEW=""; [ -d ../eval-notebook ] && REVIEW="--review-app ../eval-notebook"
+REVIEW=""; if [ -f ../backend.py ]; then REVIEW="--review-app .."; elif [ -d ../eval-notebook ]; then REVIEW="--review-app ../eval-notebook"; fi
 
 case "$MODE" in
   test) SEL="--briefs $TEST"; CAP=2;  RUN="$VER-${COMP#claude-}-$SET-test" ;;

@@ -14,7 +14,7 @@ if (-not (Test-Path node_modules\@napi-rs\canvas)) { npm install }
 $hasShapely = $true; try { & $PY -c "import shapely" 2>$null; if ($LASTEXITCODE) { $hasShapely = $false } } catch { $hasShapely = $false }
 if (-not $hasShapely) { $ErrorActionPreference = "Continue"; & $PY -m pip install -r requirements.txt; $ErrorActionPreference = "Stop" }  # pip writes notices to stderr (PS 5.1 would stop)
 if ($Set -eq "b") { $Test = "B04"; $Tasks = "fixtures\tasks_replacement30.json" } else { $Test = "D01"; $Tasks = "fixtures\tasks_dataset30.json" }
-$Review = @(); if (Test-Path ..\eval-notebook) { $Review = @("--review-app", "..\eval-notebook") }
+$Review = @(); if (Test-Path ..\backend.py) { $Review = @("--review-app", "..") } elseif (Test-Path ..\eval-notebook) { $Review = @("--review-app", "..\eval-notebook") }
 switch ($Mode) {
   "test" { $Sel = @("--briefs", $Test); $Cap = 2; $Run = "$Ver-$($Composer -replace '^claude-','')-$Set-test" }
   "ten" { $Sel = @("--tasks", $Tasks, "--limit", "10"); $Cap = 10; $Run = "$Ver-$($Composer -replace '^claude-','')-$Set-10" }
