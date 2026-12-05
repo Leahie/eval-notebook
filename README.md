@@ -63,6 +63,13 @@ python adapters/doubleread.py --samples path/to/v2_samples.json
 
 Re-running an adapter is safe: labels are stored separately by trace id in `data/<eval>/labels.sqlite`.
 
+**Upload instead of an adapter:** the index page has an **Upload traces** button. Drop in a zip holding
+`agent_traces.jsonl` / `traces.jsonl` or single-trace `*.json` files (the DoubleRead agent bundle, format in
+`agent-trace/1`), or a bare `.jsonl`. The backend writes `data/<eval>/traces.jsonl`, naming the eval after the
+traces' `eval` field (`doubleread-agent`); traces with the same id are replaced, new ones appended, labels kept.
+Traces that share a brief land in one group. The first agent upload seeds `tags.json` with the suggested failure
+tags (reading A/B unclear, juxtaposition not replacement, cliché, stage skipped, tool misuse).
+
 Generation runs from `doubleread-dev/generate.py --review-app ..\eval-notebook` write straight into `data/<eval>/`
 (one eval folder per run, e.g. `doubleread-b01-x100`). Each trace may carry `experiment` (the run name); ids look like
 `<experiment>:<id>`. Before the first session, reorder so the first 30 traces are varied:
@@ -115,6 +122,7 @@ page shows all outputs side by side with their per-trace labels, and grades the 
 | N | focus notes (Esc leaves) · Ctrl+Enter = next |
 | Voice: A / B / F / Space | play clip A / clip B / flat take / pause |
 | DoubleRead: M | thumbnail size |
+| DoubleRead agent: M / S | thumbnail size / collapse the step timeline |
 
 On DoubleRead traces, click either image to add a numbered note pin. Pins store normalized image
 coordinates (0–1) and remain attached to the same location when the image is resized. The composition

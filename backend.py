@@ -10,12 +10,14 @@ import csv
 import io
 import json
 import os
+import re
 import sqlite3
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -410,6 +412,103 @@ def save_label(name: str, trace_id: str, body: Label):
     conn.commit()
     conn.close()
     return {"success": True}
+
+
+
+# ---- upload: a zip (or a bare .jsonl / .json) of traces becomes data/<eval>/traces.jsonl ----
+# The body is the raw file (no multipart, so no extra dependency). Members are read in memory and never
+# extracted to disk, so archive paths cannot escape the data folder. Labels are never touched: they are
+# keyed by trace id in labels.sqlite, so re-uploading a run keeps everyone's work.
+
+AGENT_TAGS = ["reading A unclear", "reading B unclear", "juxtaposition not replacement", "cliché",
+              "stage skipped", "tool misuse"]
+
+
+def _parse_traces(name: str, raw: bytes) -> list[dict]:
+    """Traces in one file: a .jsonl (one per line), a .json holding one trace or a list of traces."""
+    base = Path(name).name
+    if base.startswith(".") or "__MACOSX" in name:
+        return []
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return []
+    out: list[dict] = []
+    if base.endswith(".jsonl"):
+        for line in text.splitlines():
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    pass
+    elif base.endswith(".json"):
+        try:
+            obj = json.loads(text)
+        except json.JSONDecodeError:
+            return []
+        out = obj if isinstance(obj, list) else [obj]
+    # a trace is a dict with an id and either steps or an output; skips dataset tasks, configs, etc.
+    return [t for t in out if isinstance(t, dict) and isinstance(t.get("id"), str) and ("steps" in t or "output" in t)]
+
+
+def _traces_from_upload(filename: str, body: bytes) -> list[dict]:
+    if body[:4] == b"PK\x03\x04":
+        traces: list[dict] = []
+        with zipfile.ZipFile(io.BytesIO(body)) as zf:
+            for info in zf.infolist():
+                if not info.is_dir() and info.file_size < 512 * 1024 * 1024:
+                    traces.extend(_parse_traces(info.filename, zf.read(info)))
+        return traces
+    return _parse_traces(filename or "upload.jsonl", body)
+
+
+def safe_eval_name(name: str) -> str:
+    name = re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-_.")
+    return name[:64]
+
+
+@app.post("/api/upload")
+async def upload_traces(request: Request, name: str = "", filename: str = ""):
+    """Ingest traces into data/<name>/traces.jsonl. Existing traces with the same id are replaced, new
+    ones appended; `name` defaults to the traces' `eval` field (e.g. doubleread-agent)."""
+    body = await request.body()
+    if not body:
+        raise HTTPException(status_code=400, detail="empty upload")
+    try:
+        traces = _traces_from_upload(filename, body)
+    except zipfile.BadZipFile:
+        raise HTTPException(status_code=400, detail="not a zip file")
+    if not traces:
+        raise HTTPException(status_code=400, detail="no traces found: expected agent_traces.jsonl / traces.jsonl or trace .json files")
+    ev = safe_eval_name(name or str(traces[0].get("eval") or Path(filename).stem or "upload"))
+    if not ev:
+        raise HTTPException(status_code=400, detail="bad eval name")
+    d = DATA / ev
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / "traces.jsonl"
+    existing: dict[str, dict] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                t = json.loads(line)
+                existing[t["id"]] = t
+    ids = set(existing)
+    added = updated = 0
+    for t in traces:
+        if t["id"] in ids:
+            updated += 1
+        else:
+            added += 1
+            ids.add(t["id"])
+        existing[t["id"]] = t
+    with path.open("w", encoding="utf-8") as f:
+        for t in existing.values():
+            f.write(json.dumps(t, ensure_ascii=False) + "\n")
+    tags_path = d / "tags.json"
+    if not tags_path.exists() and any(t.get("eval") == "doubleread-agent" for t in traces):
+        tags_path.write_text(json.dumps(AGENT_TAGS, indent=1, ensure_ascii=False), encoding="utf-8")
+    rows = load_traces(ev)
+    return {"name": ev, "added": added, "updated": updated, "total": len(rows), "groups": len(groups_of(rows))}
 
 
 @app.get("/api/tags/{name}")

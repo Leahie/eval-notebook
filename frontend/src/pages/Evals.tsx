@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Title, Card, Table, Button, Loader, Center, Group, SegmentedControl, Badge, Progress, Text, Anchor } from "@mantine/core";
-import { api, EvalInfo, Golden, GroupRow, TraceRow } from "../api";
+import { api, EvalInfo, Golden, GroupRow, TraceRow, UploadResult } from "../api";
 import { GROUP_CRITERIA } from "../criteria";
 
 export const GoldenBadge = ({ golden }: { golden: Golden }) =>
@@ -92,6 +92,38 @@ export function applyFilter(rows: TraceRow[], f: string) {
   return rows.filter((r) => r.label === f);
 }
 
+// Upload a zip of traces (agent_traces.jsonl / trace .json files) or a bare .jsonl; the backend writes
+// data/<eval>/traces.jsonl, grouping traces that share a brief. Labels already saved are kept.
+export function UploadButton({ onDone }: { onDone: (r: UploadResult) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await api.upload(file);
+      setMsg(`${r.name}: ${r.added} new, ${r.updated} replaced · ${r.total} traces in ${r.groups} groups`);
+      onDone(r);
+    } catch (e) {
+      setMsg(`upload failed: ${(e as Error).message}`);
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+  return (
+    <Group gap={6}>
+      <input ref={input} type="file" accept=".zip,.jsonl,.json" style={{ display: "none" }} onChange={(e) => pick(e.target.files?.[0])} />
+      <Button variant="outline" size="xs" loading={busy} onClick={() => input.current?.click()} title="zip with agent_traces.jsonl / trace .json files, or a .jsonl">
+        Upload traces
+      </Button>
+      {msg && <Text size="xs" c={msg.startsWith("upload failed") ? "red" : "dimmed"}>{msg}</Text>}
+    </Group>
+  );
+}
+
 export function IndexPage() {
   const search = useSearch({ from: "/" });
   const [evals, setEvals] = useState<EvalInfo[]>([]);
@@ -125,13 +157,24 @@ export function IndexPage() {
         <Loader />
       </Center>
     );
+  const uploaded = (r: UploadResult) => {
+    api.evals().then(setEvals);
+    setCurrent(r.name);
+    setView("traces");
+    navigate({ to: "/", search: { eval: r.name, view: undefined } });
+    if (current === r.name) {
+      api.traces(r.name).then(setRows);
+      api.groups(r.name).then(setGroups);
+    }
+  };
   if (!evals.length)
     return (
       <Card withBorder>
         <Title order={3}>No evals yet</Title>
-        <Text>
-          Run an adapter to create <code>data/&lt;eval&gt;/traces.jsonl</code>, e.g. <code>python adapters/voice.py</code>.
+        <Text mb="sm">
+          Run an adapter to create <code>data/&lt;eval&gt;/traces.jsonl</code>, e.g. <code>python adapters/voice.py</code>, or upload a zip of traces.
         </Text>
+        <UploadButton onDone={uploaded} />
       </Card>
     );
 
@@ -199,6 +242,7 @@ export function IndexPage() {
           <Anchor href={api.exportUrl(current!, "golden")} size="sm" title="must-pass / must-fail traces as JSONL with `expected`">
             Golden set
           </Anchor>
+          <UploadButton onDone={uploaded} />
         </Group>
       </Group>
 

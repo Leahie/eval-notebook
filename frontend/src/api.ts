@@ -10,8 +10,9 @@ export interface Trace {
   summary?: string;
   input: any;
   output: any;
-  grader?: { pass?: boolean | null; score?: any; threshold?: number; detail?: string } | null;
+  grader?: { pass?: boolean | null; score?: any; threshold?: number; detail?: string; first_failure?: any } | null;
   meta?: Record<string, any>;
+  steps?: any[];         // agent traces (eval "doubleread-agent"): messages, tool calls and eval steps
 }
 
 export type Golden = "" | "must_pass" | "must_fail";
@@ -143,8 +144,22 @@ export interface AnnotatorInfo {
   labeled: number;
 }
 
+export interface UploadResult {
+  name: string;
+  added: number;
+  updated: number;
+  total: number;
+  groups: number;
+}
+
 export const api = {
   evals: () => j<EvalInfo[]>(fetch(u("/api/evals"))),
+  // a zip (agent_traces.jsonl / trace .json files) or a bare .jsonl; the eval name defaults to the traces' `eval`
+  upload: (file: File, name = "") =>
+    j<UploadResult>(fetch(u(`/api/upload?filename=${encodeURIComponent(file.name)}&name=${encodeURIComponent(name)}`), {
+      method: "POST",
+      body: file,
+    })),
   traces: (ev: string) => j<TraceRow[]>(fetch(u(`/api/traces/${ev}`))),
   trace: (ev: string, id: string) =>
     j<{ trace: Trace; annotation: Annotation; group: string | null; siblings: string[]; others: Record<string, OtherLabel> }>(

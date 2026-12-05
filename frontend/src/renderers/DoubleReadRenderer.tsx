@@ -5,7 +5,7 @@ import type { PreviewProps, RendererProps } from ".";
 import type { SpatialNote } from "../api";
 import DR from "../lib/v2_render.js";
 
-function dropPivot(spec: any, pivot: string[]) {
+export function dropPivot(spec: any, pivot: string[]) {
   const s = JSON.parse(JSON.stringify(spec));
   s.layers = (s.layers || []).filter((L: any) => !pivot.includes(L.id));
   for (const L of s.layers) {
@@ -20,7 +20,7 @@ function dropPivot(spec: any, pivot: string[]) {
 // Rendered pixels, keyed by the spec's JSON: each composition is raymarched once per page session.
 type Rendered = { img: ImageData; W: number; H: number; errs: string[] };
 const cache = new Map<string, Rendered>();
-function renderCached(spec: any): Rendered {
+export function renderCached(spec: any): Rendered {
   const key = JSON.stringify(spec);
   let r = cache.get(key);
   if (!r) {
@@ -77,7 +77,7 @@ export function DoubleReadPreview({ trace }: PreviewProps) {
 }
 
 // delay lets the page (and the first composition) paint before a slow render blocks the thread
-function Composition({
+export function Composition({
   spec,
   scale,
   delay = 0,
@@ -227,7 +227,7 @@ function Composition({
   );
 }
 
-const Decode = ({ d }: { d: any }) =>
+export const Decode = ({ d }: { d: any }) =>
   d ? (
     <Group gap={4}>
       {Object.entries(d.answers ?? d).map(([k, v]) => (
