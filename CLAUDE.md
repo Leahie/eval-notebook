@@ -55,7 +55,10 @@ an `ALTER TABLE` migration in `get_db`, `labels_by_id`, `EMPTY_LABEL`, the upser
 `frontend/src/routeTree.gen.ts`, not generated despite the name). `api.ts` holds all types and fetch helpers; it
 appends the annotator from `annotator.ts` (localStorage) to every call. Pages: `Evals.tsx` (index with traces | groups
 toggle, filters, best/worst sort), `EvalDetails.tsx` (one trace), `GroupDetails.tsx` (all outputs for one prompt),
-`Stats.tsx`, `Experiments.tsx`. Index search params are `{ eval, view }`; every `navigate({ to: "/" })` must pass both.
+`Stats.tsx`, `Experiments.tsx`. `TextNotes.tsx` is the highlight-and-comment panel under the renderer: it stores
+`{anchor, quote, note}` per selection (anchor = nearest `data-anchor` element, e.g. `step:12` on agent steps, else
+`trace`) and paints the quotes with the CSS Custom Highlight API, so renderers need no changes beyond optional
+`data-anchor` attributes. Index search params are `{ eval, view }`; every `navigate({ to: "/" })` must pass both.
 
 **Renderer plug-in.** `frontend/src/renderers/index.ts` maps `trace.eval` to a full `Renderer` (with extra hotkeys in a
 `.keys` static) and a compact `Preview` for the group page; unknown evals fall back to JSON. `DoubleReadRenderer`

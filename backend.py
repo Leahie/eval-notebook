@@ -53,6 +53,16 @@ class LineNote(BaseModel):
     note: str = ""
 
 
+class TextNote(BaseModel):
+    """A highlighted passage of the rendered trace with a comment. `anchor` names the element the selection was in
+    (e.g. "step:12", or "trace" for the header), `quote` is the selected text; the highlight is re-found by searching
+    the quote inside the anchor, so it survives re-renders and layout changes."""
+    id: str
+    anchor: str = "trace"
+    quote: str
+    note: str = ""
+
+
 # Binary per-criterion checks (FAQ: prefer binary over Likert scales), e.g.
 # {"metaphor_clarity": true, "aesthetic": false}. None/missing = not judged yet.
 # The criteria list itself lives in the frontend (CRITERIA in EvalDetails.tsx).
@@ -78,6 +88,7 @@ class Label(BaseModel):
     notes: str = ""
     spatial_notes: list[SpatialNote] = Field(default_factory=list)
     line_notes: list[LineNote] = Field(default_factory=list)
+    text_notes: list[TextNote] = Field(default_factory=list)
     visual_annotations: VisualAnnotations = Field(default_factory=dict)
     golden: str = ""         # "must_pass" | "must_fail" | "": golden-set mark for evaluator regression checks
     annotator: str = "me"
@@ -160,6 +171,8 @@ def get_db(name: str):
         conn.execute("ALTER TABLE labels ADD COLUMN visual_annotations TEXT NOT NULL DEFAULT '{}'")
     if "golden" not in columns:
         conn.execute("ALTER TABLE labels ADD COLUMN golden TEXT NOT NULL DEFAULT ''")
+    if "text_notes" not in columns:
+        conn.execute("ALTER TABLE labels ADD COLUMN text_notes TEXT NOT NULL DEFAULT '[]'")
     return conn
 
 
@@ -170,12 +183,14 @@ def labels_by_id(name: str, annotator: str) -> dict[str, dict]:
     return {r["trace_id"]: {"label": r["label"] or "", "tags": json.loads(r["tags"] or "[]"),
                             "notes": r["notes"] or "", "spatial_notes": json.loads(r["spatial_notes"] or "[]"),
                             "line_notes": json.loads(r["line_notes"] or "[]"),
+                            "text_notes": json.loads(r["text_notes"] or "[]"),
                             "visual_annotations": clean_visual(json.loads(r["visual_annotations"] or "{}")),
                             "golden": r["golden"] or "",
                             "updated_at": r["updated_at"]} for r in rows}
 
 
-EMPTY_LABEL = {"label": "", "tags": [], "notes": "", "spatial_notes": [], "line_notes": [], "visual_annotations": {}, "golden": ""}
+EMPTY_LABEL = {"label": "", "tags": [], "notes": "", "spatial_notes": [], "line_notes": [], "text_notes": [],
+               "visual_annotations": {}, "golden": ""}
 
 
 def others_by_id(name: str, exclude: str) -> dict[str, dict[str, dict]]:
@@ -311,7 +326,7 @@ def list_traces(name: str, annotator: str = "me"):
             "others": {a: v["label"] for a, v in others.get(t["id"], {}).items()},
             "grader_pass": grader_pass(t), "label": lab.get("label", ""), "tags": lab.get("tags", []),
             "visual_annotations": lab.get("visual_annotations", {}),
-            "has_notes": bool(lab.get("notes") or lab.get("spatial_notes") or lab.get("line_notes") or any(
+            "has_notes": bool(lab.get("notes") or lab.get("spatial_notes") or lab.get("line_notes") or lab.get("text_notes") or any(
                 value not in (None, "") for value in lab.get("visual_annotations", {}).values()
             )),
         })
@@ -396,16 +411,17 @@ def save_label(name: str, trace_id: str, body: Label):
     conn = get_db(name)
     conn.execute(
         """INSERT INTO labels
-           (trace_id, annotator, label, tags, notes, spatial_notes, line_notes, visual_annotations, golden, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           (trace_id, annotator, label, tags, notes, spatial_notes, line_notes, text_notes, visual_annotations, golden, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(trace_id, annotator) DO UPDATE SET
              label = excluded.label, tags = excluded.tags, notes = excluded.notes,
-             spatial_notes = excluded.spatial_notes, line_notes = excluded.line_notes,
+             spatial_notes = excluded.spatial_notes, line_notes = excluded.line_notes, text_notes = excluded.text_notes,
              visual_annotations = excluded.visual_annotations,
              golden = excluded.golden, updated_at = excluded.updated_at""",
         (trace_id, body.annotator, body.label, json.dumps(body.tags), body.notes,
          json.dumps([note.model_dump() for note in body.spatial_notes]),
          json.dumps([note.model_dump() for note in body.line_notes if note.note.strip()]),
+         json.dumps([note.model_dump() for note in body.text_notes]),
          json.dumps(clean_visual(body.visual_annotations)), body.golden,
          datetime.now(timezone.utc).isoformat(timespec="seconds")),
     )
@@ -692,7 +708,7 @@ def export_csv(name: str, annotator: str = "me"):
     w = csv.writer(buf)
     w.writerow([
         "id", "experiment", "group", "model", "condition", "grader_pass", "human_label", "golden", "tags", "notes",
-        "spatial_notes", "line_notes", "visual_annotations", "updated_at",
+        "spatial_notes", "line_notes", "text_notes", "visual_annotations", "updated_at",
     ])
     for t in load_traces(name):
         lab = labels.get(t["id"], {})
@@ -700,6 +716,7 @@ def export_csv(name: str, annotator: str = "me"):
                     grader_pass(t), lab.get("label", ""), lab.get("golden", ""),
                     ";".join(lab.get("tags", [])), lab.get("notes", ""),
                     json.dumps(lab.get("spatial_notes", [])), json.dumps(lab.get("line_notes", [])),
+                    json.dumps(lab.get("text_notes", [])),
                     json.dumps(lab.get("visual_annotations", {})), lab.get("updated_at", "")])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",

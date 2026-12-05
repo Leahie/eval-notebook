@@ -81,8 +81,10 @@ python adapters/sample.py data/doubleread-b01-x100/traces.jsonl --first 30
 ## The loop (what the tool is for)
 
 1. **Start session** on a trace page: 30-minute timer, 30-trace goal, shown in the header.
-2. Label pass / fail, write a note on every fail, pin notes on the image, or open **▸ raw trace** and click a line
-   of the JSON to comment on it. Press **G** on clear-cut cases to add them to
+2. Label pass / fail, write a note on every fail, pin notes on the image, **select any text in the rendered trace
+   and click "comment on selection"** to highlight that passage with a comment (saved as `text_notes`, re-found by
+   its quote so it survives collapsing and re-rendering), or open **▸ raw trace** and click a line of the JSON to
+   comment on it. Press **G** on clear-cut cases to add them to
    the **golden set** (must pass / must fail).
 3. After 20 to 30 traces, paste the notes into Claude, get 4 to 6 failure modes, add them as tags, re-tag.
 4. **Stats** shows grader vs human agreement and kappa. **Experiments** is where you write what changed and what you learned;

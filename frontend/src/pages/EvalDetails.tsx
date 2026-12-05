@@ -9,9 +9,10 @@ import { rendererFor } from "../renderers";
 import { CRITERIA, cycle } from "../criteria";
 import { SessionBar } from "../Session";
 import { RawTracePanel } from "../RawTrace";
+import { TextNotesPanel } from "../TextNotes";
 
 const TAG_KEYS = ["q", "w", "e", "r", "t", "y"];
-const EMPTY: Annotation = { label: "", tags: [], notes: "", spatial_notes: [], line_notes: [], visual_annotations: {}, golden: "" };
+const EMPTY: Annotation = { label: "", tags: [], notes: "", spatial_notes: [], line_notes: [], text_notes: [], visual_annotations: {}, golden: "" };
 // G cycles the golden-set mark: must pass → must fail → clear
 const nextGolden = (g: Golden): Golden => (g === "" ? "must_pass" : g === "must_pass" ? "must_fail" : "");
 // undo stack shared across traces: [traceId, annotation before the change]
@@ -25,6 +26,7 @@ function hasAnnotationContent(annotation: Annotation) {
   return !!annotation.notes ||
     annotation.spatial_notes.length > 0 ||
     (annotation.line_notes ?? []).length > 0 ||
+    (annotation.text_notes ?? []).length > 0 ||
     hasVisualAnnotations(annotation.visual_annotations);
 }
 
@@ -74,13 +76,16 @@ export function EvaluatePage() {
   const [newTag, setNewTag] = useState("");
   const [help, setHelp] = useState(false);
   const notesRef = useRef<HTMLTextAreaElement>(null);
+  const renderedRef = useRef<HTMLDivElement>(null);   // the rendered trace: text selected inside it can be highlighted and commented
   const [debouncedNotes] = useDebouncedValue(ann.notes, 600);
   const [debouncedSpatialNotes] = useDebouncedValue(JSON.stringify(ann.spatial_notes), 600);
   const [debouncedLineNotes] = useDebouncedValue(JSON.stringify(ann.line_notes), 600);
+  const [debouncedTextNotes] = useDebouncedValue(JSON.stringify(ann.text_notes ?? []), 600);
   const [debouncedVisualAnnotations] = useDebouncedValue(JSON.stringify(ann.visual_annotations), 600);
   const savedNotes = useRef("");
   const savedSpatialNotes = useRef("[]");
   const savedLineNotes = useRef("[]");
+  const savedTextNotes = useRef("[]");
   const savedVisualAnnotations = useRef(JSON.stringify(EMPTY.visual_annotations));
 
   useEffect(() => {
@@ -94,6 +99,7 @@ export function EvaluatePage() {
         ...d.annotation,
         spatial_notes: d.annotation.spatial_notes ?? [],
         line_notes: d.annotation.line_notes ?? [],
+        text_notes: d.annotation.text_notes ?? [],
         visual_annotations: d.annotation.visual_annotations ?? {},
         golden: d.annotation.golden ?? "",
       };
@@ -101,6 +107,7 @@ export function EvaluatePage() {
       savedNotes.current = d.annotation.notes;
       savedSpatialNotes.current = JSON.stringify(annotation.spatial_notes);
       savedLineNotes.current = JSON.stringify(annotation.line_notes);
+      savedTextNotes.current = JSON.stringify(annotation.text_notes);
       savedVisualAnnotations.current = JSON.stringify(annotation.visual_annotations);
     });
     api.traces(evalName).then(setRows);
@@ -116,6 +123,7 @@ export function EvaluatePage() {
       savedNotes.current = next.notes;
       savedSpatialNotes.current = JSON.stringify(next.spatial_notes ?? []);
       savedLineNotes.current = JSON.stringify(next.line_notes ?? []);
+      savedTextNotes.current = JSON.stringify(next.text_notes ?? []);
       savedVisualAnnotations.current = JSON.stringify(next.visual_annotations ?? EMPTY.visual_annotations);
       api.save(evalName, traceId, next).then(() =>
         setRows((rs) => rs.map((r) => (r.id === traceId ? {
@@ -141,6 +149,11 @@ export function EvaluatePage() {
     }
   }, [debouncedLineNotes]);
   useEffect(() => {
+    if (trace && debouncedTextNotes !== savedTextNotes.current) {
+      persist({ ...ann, text_notes: JSON.parse(debouncedTextNotes) });
+    }
+  }, [debouncedTextNotes]);
+  useEffect(() => {
     if (trace && debouncedVisualAnnotations !== savedVisualAnnotations.current) {
       persist({ ...ann, visual_annotations: JSON.parse(debouncedVisualAnnotations) });
     }
@@ -155,6 +168,7 @@ export function EvaluatePage() {
       ann.notes !== savedNotes.current ||
       JSON.stringify(ann.spatial_notes) !== savedSpatialNotes.current ||
       JSON.stringify(ann.line_notes) !== savedLineNotes.current ||
+      JSON.stringify(ann.text_notes ?? []) !== savedTextNotes.current ||
       JSON.stringify(ann.visual_annotations) !== savedVisualAnnotations.current
     ) persist(ann);
   };
@@ -162,6 +176,8 @@ export function EvaluatePage() {
     setAnn((current) => ({ ...current, spatial_notes: spatialNotes }));
   const updateLineNotes = (lineNotes: Annotation["line_notes"]) =>
     setAnn((current) => ({ ...current, line_notes: lineNotes }));
+  const updateTextNotes = (textNotes: Annotation["text_notes"]) =>
+    setAnn((current) => ({ ...current, text_notes: textNotes }));
   const setCriterion = (key: string, value: boolean | null) =>
     setAnn((current) => ({ ...current, visual_annotations: { ...current.visual_annotations, [key]: value } }));
   const cycleCriterion = (key: string) => setCriterion(key, cycle(ann.visual_annotations?.[key]));
@@ -192,6 +208,7 @@ export function EvaluatePage() {
         savedNotes.current = a.notes;
         savedSpatialNotes.current = JSON.stringify(a.spatial_notes ?? []);
         savedLineNotes.current = JSON.stringify(a.line_notes ?? []);
+        savedTextNotes.current = JSON.stringify(a.text_notes ?? []);
         savedVisualAnnotations.current = JSON.stringify(a.visual_annotations ?? EMPTY.visual_annotations);
       } else navigate({ to: "/evaluate/$evalName/$traceId", params: { evalName, traceId: id } });
       api.traces(evalName).then(setRows);
@@ -283,13 +300,16 @@ export function EvaluatePage() {
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
           <Card withBorder>
-            <Renderer
-              trace={trace}
-              evalName={evalName}
-              spatialNotes={ann.spatial_notes}
-              onSpatialNotesChange={updateSpatialNotes}
-            />
-            <RawTracePanel trace={trace} lineNotes={ann.line_notes ?? []} onChange={updateLineNotes} />
+            <div ref={renderedRef} data-anchor="trace">
+              <Renderer
+                trace={trace}
+                evalName={evalName}
+                spatialNotes={ann.spatial_notes}
+                onSpatialNotesChange={updateSpatialNotes}
+              />
+              <RawTracePanel trace={trace} lineNotes={ann.line_notes ?? []} onChange={updateLineNotes} />
+            </div>
+            <TextNotesPanel containerRef={renderedRef} traceId={traceId} notes={ann.text_notes ?? []} onChange={updateTextNotes} />
           </Card>
         </Grid.Col>
 
@@ -301,7 +321,13 @@ export function EvaluatePage() {
               </Text>
               <Group gap="xs" mt={4}>
                 <GraderBadge pass={g?.pass} />
-                {g?.score !== undefined && <Text size="sm">score {String(g.score)}</Text>}
+                {g?.score !== undefined && g.score !== null && (
+                  <Text size="sm">
+                    {typeof g.score === "object"
+                      ? Object.entries(g.score).filter(([, v]) => v != null).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(" · ")
+                      : `score ${String(g.score)}`}
+                  </Text>
+                )}
               </Group>
               {g?.detail && (
                 <Text size="xs" c="dimmed" mt={4}>
@@ -462,6 +488,7 @@ export function EvaluatePage() {
               ["Q W E R T Y", "toggle failure-mode tags"],
               [CRITERIA.map((c) => c.hotkey.toUpperCase()).join(" "), "criteria: yes → no → clear"],
               ["N", "focus notes (Esc to leave)"],
+              ["select text", "highlight a passage of the trace and comment on it"],
               ["Ctrl+Enter", "save and next"],
               ["?", "toggle this guide"],
               ...rendererFor(trace.eval).keys,

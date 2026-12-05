@@ -23,6 +23,7 @@ export interface Annotation {
   notes: string;
   spatial_notes: SpatialNote[];
   line_notes: LineNote[];   // comments on lines of the raw trace JSON
+  text_notes?: TextNote[];  // highlighted passages of the rendered trace with a comment
   visual_annotations: VisualAnnotations;
   golden: Golden;   // golden-set mark for evaluator regression checks
   updated_at?: string;
@@ -40,6 +41,15 @@ export interface Experiment {
 // Binary per-criterion checks, keyed by criterion id (see CRITERIA in pages/EvalDetails.tsx).
 // true = yes, false = no, null/missing = not judged yet.
 export type VisualAnnotations = Record<string, boolean | null>;
+
+// A highlighted passage: `anchor` is the data-anchor of the element the selection was in ("step:12", "trace"),
+// `quote` the selected text. The highlight is re-found by searching the quote inside the anchor.
+export interface TextNote {
+  id: string;
+  anchor: string;
+  quote: string;
+  note: string;
+}
 
 export interface SpatialNote {
   id: string;
@@ -176,6 +186,7 @@ export const api = {
       notes: a.notes,
       spatial_notes: a.spatial_notes,
       line_notes: a.line_notes ?? [],
+      text_notes: a.text_notes ?? [],
       visual_annotations: a.visual_annotations,
       golden: a.golden ?? "",
     })),

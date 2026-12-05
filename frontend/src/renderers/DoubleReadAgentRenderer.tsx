@@ -146,7 +146,7 @@ function ToolStep({ step, pivot, delay }: { step: Step; pivot: string[]; delay: 
 function StepRow({ step, pivot, delay }: { step: Step; pivot: string[]; delay: number }) {
   const bad = step.kind !== "message" && step.pass === false;
   return (
-    <Group gap="sm" align="flex-start" wrap="nowrap"
+    <Group gap="sm" align="flex-start" wrap="nowrap" data-anchor={`step:${step.i}`}
       style={{ borderLeft: `3px solid ${bad ? "var(--mantine-color-red-5)" : "var(--mantine-color-gray-3)"}`, paddingLeft: 8 }}>
       <Text size="xs" c="dimmed" style={{ minWidth: 24, textAlign: "right" }}>{step.i}</Text>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -182,7 +182,10 @@ function GraderStrip({ trace }: { trace: RendererProps["trace"] }) {
       <Badge color={g.pass == null ? "gray" : g.pass ? "green" : "red"}>end to end: {g.pass == null ? "pending" : g.pass ? "pass" : "fail"}</Badge>
       <Badge variant="light" color={sc.steps_failed ? "red" : "green"}>calls {sc.steps_passed ?? "?"} ok / {sc.steps_failed ?? 0} failed</Badge>
       {!!sc.design_warnings && <Badge variant="light" color="yellow">{sc.design_warnings} design warnings</Badge>}
-      <Badge variant="light" color="gray">{m.build_calls ?? "?"} build · {m.evaluate_calls ?? "?"} evaluate · {m.renders ?? "?"} renders</Badge>
+      <Badge variant="light" color="gray">
+        {[m.build_calls != null && `${m.build_calls} build`, m.evaluate_calls != null && `${m.evaluate_calls} evaluate`,
+          m.renders != null && `${m.renders} renders`, m.n_tool_calls != null && `${m.n_tool_calls} calls`].filter(Boolean).slice(0, 3).join(" · ") || "no counts"}
+      </Badge>
       {m.submitted === false && <Badge color="red" variant="light">never submitted</Badge>}
       {ff && (
         <Badge color="red" variant="outline" style={{ textTransform: "none" }} title={JSON.stringify(ff.checks ?? [])}>
