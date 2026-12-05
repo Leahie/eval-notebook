@@ -7,7 +7,18 @@ import { GraderBadge } from "./Evals";
 import { rendererFor } from "../renderers";
 
 const TAG_KEYS = ["q", "w", "e", "r", "t", "y"];
-const EMPTY: Annotation = { label: "", tags: [], notes: "" };
+const EMPTY: Annotation = { label: "", tags: [], notes: "", golden: "" };
+const SESSION_GOAL = 30, SESSION_MIN = 30;
+// Review session: start time + ids labeled since then (survives page changes, resets with the browser tab)
+const session = (() => {
+  let s = { start: Date.now(), ids: [] as string[] };
+  try { s = JSON.parse(sessionStorage.getItem("review-session") || "") || s; } catch {}
+  const save = () => { try { sessionStorage.setItem("review-session", JSON.stringify(s)); } catch {} };
+  save();
+  return { get: () => s, mark: (id: string) => { if (!s.ids.includes(id)) { s.ids.push(id); save(); } },
+           reset: () => { s = { start: Date.now(), ids: [] }; save(); } };
+})();
+const GOLDEN_NEXT: Record<string, Annotation["golden"]> = { "": "must_pass", must_pass: "must_fail", must_fail: "" };
 // undo stack shared across traces: [traceId, annotation before the change]
 const undoStack: [string, Annotation][] = [];
 
@@ -24,6 +35,8 @@ export function EvaluatePage() {
   const notesRef = useRef<HTMLTextAreaElement>(null);
   const [debouncedNotes] = useDebouncedValue(ann.notes, 600);
   const savedNotes = useRef("");
+  const [, tick] = useState(0);
+  useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t); }, []);
 
   useEffect(() => {
     setTrace(null);
@@ -75,7 +88,11 @@ export function EvaluatePage() {
     const after = [...rows.slice(idx + 1), ...rows.slice(0, idx)].find((r) => !r.label);
     if (after) go(after.index);
   };
-  const setLabel = (label: Annotation["label"]) => persist({ ...ann, label: ann.label === label ? "" : label }, ann);
+  const setLabel = (label: Annotation["label"]) => {
+    if (label) session.mark(traceId);
+    persist({ ...ann, label: ann.label === label ? "" : label }, ann);
+  };
+  const cycleGolden = () => persist({ ...ann, golden: GOLDEN_NEXT[ann.golden ?? ""] }, ann);
   const toggleTag = (t: string) =>
     persist({ ...ann, tags: ann.tags.includes(t) ? ann.tags.filter((x) => x !== t) : [...ann.tags, t] }, ann);
   const undo = () => {
@@ -105,6 +122,7 @@ export function EvaluatePage() {
     ["2", () => setLabel("fail")],
     ["d", () => setLabel("defer")],
     ["u", undo],
+    ["g", cycleGolden],
     ["n", (e) => { e.preventDefault(); notesRef.current?.focus(); }],
     ["mod+Enter", next],
     ["shift+/", () => setHelp((h) => !h)],
@@ -122,6 +140,9 @@ export function EvaluatePage() {
   const Renderer = rendererFor(trace.eval);
   const labeled = rows.filter((r) => r.label).length;
   const g = trace.grader;
+  const sess = session.get();
+  const elapsed = Math.floor((Date.now() - sess.start) / 1000);
+  const over = elapsed > SESSION_MIN * 60;
 
   return (
     <>
@@ -138,6 +159,10 @@ export function EvaluatePage() {
           </Text>
         </Group>
         <Group>
+          <Text size="sm" c={over ? "red" : undefined}>
+            session: {sess.ids.length}/{SESSION_GOAL} · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} of {SESSION_MIN}:00
+          </Text>
+          <Button size="compact-xs" variant="subtle" onClick={() => { session.reset(); tick((x) => x + 1); }}>new session</Button>
           <Text size="sm">{labeled} labeled</Text>
           <Progress value={rows.length ? (100 * labeled) / rows.length : 0} w={200} />
         </Group>
@@ -187,6 +212,16 @@ export function EvaluatePage() {
                 <Button color="gray" variant={ann.label === "defer" ? "filled" : "outline"} onClick={() => setLabel("defer")}>
                   <Kbd mr={6}>D</Kbd> Defer
                 </Button>
+              </Group>
+
+              <Group gap="xs" mt="sm">
+                <Button size="xs" variant={ann.golden === "must_pass" ? "filled" : "light"} color="green" onClick={() => persist({ ...ann, golden: ann.golden === "must_pass" ? "" : "must_pass" }, ann)}>
+                  must pass
+                </Button>
+                <Button size="xs" variant={ann.golden === "must_fail" ? "filled" : "light"} color="red" onClick={() => persist({ ...ann, golden: ann.golden === "must_fail" ? "" : "must_fail" }, ann)}>
+                  must fail
+                </Button>
+                <Text size="xs" c="dimmed"><Kbd>G</Kbd> cycles · adds it to the golden set</Text>
               </Group>
 
               <Text fw={600} size="sm" mt="md" mb={4}>
@@ -259,6 +294,7 @@ export function EvaluatePage() {
               ["J", "next unlabeled trace"],
               ["1 / 2 / D", "pass / fail / defer (press again to clear)"],
               ["U", "undo last label or tag change"],
+              ["G", "cycle must pass / must fail / none (golden set)"],
               ["Q W E R T Y", "toggle failure-mode tags"],
               ["N", "focus notes (Esc to leave)"],
               ["Ctrl+Enter", "save and next"],

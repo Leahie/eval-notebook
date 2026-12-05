@@ -17,6 +17,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser()
 ap.add_argument("--samples", required=True)
 ap.add_argument("--out", default="data/doubleread")
+ap.add_argument("--experiment", default="sandbox", help="name for this run")
 a = ap.parse_args()
 
 specs = json.loads(Path(a.samples).read_text(encoding="utf-8"))
@@ -30,7 +31,8 @@ for s in specs:
         g = {"pass": verdict == "pass", "score": verdict, "detail": f"(hand note from sandbox) {headline}. {rest[0] if rest else ''}".strip()}
     spec = {k: s[k] for k in ("canvas", "background", "layers") if k in s}
     traces.append({
-        "id": s["id"],
+        "id": f"{a.experiment}:{s['id']}",
+        "experiment": a.experiment,
         "eval": "doubleread",
         "model": s.get("model", "unknown"),
         "condition": s.get("condition", "invent"),
@@ -41,5 +43,11 @@ for s in specs:
         "grader": g,
         "meta": {"layers": len(s.get("layers", [])), "has_solids": any(L.get("kind") == "solids" for L in s.get("layers", []))},
     })
-(out / "traces.jsonl").write_text("\n".join(json.dumps(t) for t in traces) + "\n", encoding="utf-8")
-print(f"wrote {len(traces)} traces to {out / 'traces.jsonl'}")
+# Keep traces from other experiments; replace this experiment's traces.
+tf = out / "traces.jsonl"
+exp = traces[0]["experiment"] if traces else None
+old = [json.loads(l) for l in tf.read_text(encoding="utf-8").splitlines() if l.strip()] if tf.exists() else []
+traces = [t for t in old if t.get("experiment") not in (exp, None)] + traces
+tf.write_text("\n".join(json.dumps(t) for t in traces) + "\n", encoding="utf-8")
+(out / "traces.full.jsonl").unlink(missing_ok=True)  # an old sample is stale now; re-run adapters/sample.py
+print(f"{len(traces)} traces now in {out / 'traces.jsonl'}")

@@ -39,6 +39,7 @@ class Label(BaseModel):
     label: str = ""          # "pass" | "fail" | "defer" | "" (cleared)
     tags: list[str] = []
     notes: str = ""
+    golden: str = ""         # "" | "must_pass" | "must_fail": goes into the regression set
     annotator: str = "me"
 
 
@@ -73,6 +74,10 @@ def get_db(name: str):
             trace_id TEXT, annotator TEXT, label TEXT, tags TEXT, notes TEXT, updated_at TEXT,
             PRIMARY KEY (trace_id, annotator))"""
     )
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(labels)")]
+    if "golden" not in cols:
+        conn.execute("ALTER TABLE labels ADD COLUMN golden TEXT DEFAULT ''")
+    conn.execute("CREATE TABLE IF NOT EXISTS experiments (name TEXT PRIMARY KEY, learnings TEXT, updated_at TEXT)")
     return conn
 
 
@@ -81,7 +86,15 @@ def labels_by_id(name: str, annotator: str) -> dict[str, dict]:
     rows = conn.execute("SELECT * FROM labels WHERE annotator = ?", (annotator,)).fetchall()
     conn.close()
     return {r["trace_id"]: {"label": r["label"] or "", "tags": json.loads(r["tags"] or "[]"),
-                            "notes": r["notes"] or "", "updated_at": r["updated_at"]} for r in rows}
+                            "notes": r["notes"] or "", "golden": r["golden"] or "", "updated_at": r["updated_at"]} for r in rows}
+
+
+def experiment_of(t: dict) -> str:
+    return t.get("experiment") or (t.get("meta") or {}).get("experiment") or t.get("condition") or "default"
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def grader_pass(t: dict):
@@ -113,7 +126,8 @@ def list_traces(name: str, annotator: str = "me"):
             "index": i, "id": t["id"], "model": t.get("model"), "condition": t.get("condition"),
             "meta": t.get("meta", {}), "summary": t.get("summary", ""),
             "grader_pass": grader_pass(t), "label": lab.get("label", ""), "tags": lab.get("tags", []),
-            "has_notes": bool(lab.get("notes")),
+            "has_notes": bool(lab.get("notes")), "golden": lab.get("golden", ""),
+            "experiment": experiment_of(t),
         })
     return out
 
@@ -122,7 +136,7 @@ def list_traces(name: str, annotator: str = "me"):
 def get_trace(name: str, trace_id: str, annotator: str = "me"):
     for t in load_traces(name):
         if t["id"] == trace_id:
-            lab = labels_by_id(name, annotator).get(trace_id, {"label": "", "tags": [], "notes": ""})
+            lab = labels_by_id(name, annotator).get(trace_id, {"label": "", "tags": [], "notes": "", "golden": ""})
             return {"trace": t, "annotation": lab}
     raise HTTPException(status_code=404, detail="trace not found")
 
@@ -134,12 +148,14 @@ def save_label(name: str, trace_id: str, body: Label):
         raise HTTPException(status_code=404, detail="trace not found")
     if body.label not in ("", "pass", "fail", "defer"):
         raise HTTPException(status_code=400, detail="label must be pass, fail, defer or empty")
+    if body.golden not in ("", "must_pass", "must_fail"):
+        raise HTTPException(status_code=400, detail="golden must be must_pass, must_fail or empty")
     conn = get_db(name)
     conn.execute(
-        """INSERT INTO labels (trace_id, annotator, label, tags, notes, updated_at) VALUES (?, ?, ?, ?, ?, ?)
-           ON CONFLICT(trace_id, annotator) DO UPDATE SET
-             label = excluded.label, tags = excluded.tags, notes = excluded.notes, updated_at = excluded.updated_at""",
-        (trace_id, body.annotator, body.label, json.dumps(body.tags), body.notes,
+        """INSERT INTO labels (trace_id, annotator, label, tags, notes, golden, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(trace_id, annotator) DO UPDATE SET label = excluded.label, tags = excluded.tags,
+             notes = excluded.notes, golden = excluded.golden, updated_at = excluded.updated_at""",
+        (trace_id, body.annotator, body.label, json.dumps(body.tags), body.notes, body.golden,
          datetime.now(timezone.utc).isoformat(timespec="seconds")),
     )
     conn.commit()
@@ -210,14 +226,72 @@ def export_csv(name: str, annotator: str = "me"):
     labels = labels_by_id(name, annotator)
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["id", "model", "condition", "grader_pass", "human_label", "tags", "notes", "updated_at"])
+    w.writerow(["id", "experiment", "model", "condition", "grader_pass", "human_label", "tags", "notes", "golden", "updated_at"])
     for t in load_traces(name):
         lab = labels.get(t["id"], {})
-        w.writerow([t["id"], t.get("model", ""), t.get("condition", ""), grader_pass(t), lab.get("label", ""),
-                    ";".join(lab.get("tags", [])), lab.get("notes", ""), lab.get("updated_at", "")])
+        w.writerow([t["id"], experiment_of(t), t.get("model", ""), t.get("condition", ""), grader_pass(t), lab.get("label", ""),
+                    ";".join(lab.get("tags", [])), lab.get("notes", ""), lab.get("golden", ""), lab.get("updated_at", "")])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{name}_labels.csv"'})
+
+
+class Learnings(BaseModel):
+    learnings: str
+
+
+@app.get("/api/experiments/{name}")
+def experiments(name: str, annotator: str = "me"):
+    """One row per experiment (a run of the eval): progress, label and tag counts, grader pass rate, learnings."""
+    labels = labels_by_id(name, annotator)
+    conn = get_db(name)
+    notes = {r["name"]: r["learnings"] for r in conn.execute("SELECT * FROM experiments")}
+    conn.close()
+    out: dict[str, dict] = {}
+    for t in load_traces(name):
+        e = out.setdefault(experiment_of(t), {"name": experiment_of(t), "total": 0, "labeled": 0, "pass": 0, "fail": 0,
+                                              "defer": 0, "grader_pass": 0, "grader_n": 0, "tags": {}, "golden": 0})
+        lab = labels.get(t["id"], {})
+        e["total"] += 1
+        if lab.get("label"):
+            e["labeled"] += 1
+            e[lab["label"]] += 1
+        if lab.get("golden"):
+            e["golden"] += 1
+        for tag in lab.get("tags", []):
+            e["tags"][tag] = e["tags"].get(tag, 0) + 1
+        g = grader_pass(t)
+        if g is not None:
+            e["grader_n"] += 1
+            e["grader_pass"] += bool(g)
+    for e in out.values():
+        e["learnings"] = notes.get(e["name"], "")
+    return list(out.values())
+
+
+@app.put("/api/experiments/{name}/{exp}")
+def save_learnings(name: str, exp: str, body: Learnings):
+    conn = get_db(name)
+    conn.execute("""INSERT INTO experiments (name, learnings, updated_at) VALUES (?, ?, ?)
+                    ON CONFLICT(name) DO UPDATE SET learnings = excluded.learnings, updated_at = excluded.updated_at""",
+                 (exp, body.learnings, now()))
+    conn.commit()
+    conn.close()
+    return {"success": True}
+
+
+@app.get("/api/golden/{name}")
+def golden_set(name: str, annotator: str = "me"):
+    """The regression set: every trace marked must-pass or must-fail, as JSONL with the expected verdict."""
+    labels = labels_by_id(name, annotator)
+    lines = []
+    for t in load_traces(name):
+        lab = labels.get(t["id"], {})
+        if lab.get("golden"):
+            lines.append(json.dumps({**t, "expected": "pass" if lab["golden"] == "must_pass" else "fail",
+                                     "human_tags": lab.get("tags", []), "human_notes": lab.get("notes", "")}))
+    return StreamingResponse(iter(["\n".join(lines) + ("\n" if lines else "")]), media_type="application/x-ndjson",
+                             headers={"Content-Disposition": f'attachment; filename="{name}_golden.jsonl"'})
 
 
 # Media files referenced by traces: /media/<eval>/<path inside data/<eval>/>

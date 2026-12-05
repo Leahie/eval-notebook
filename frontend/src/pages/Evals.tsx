@@ -25,12 +25,13 @@ export const GraderBadge = ({ pass }: { pass: boolean | null | undefined }) =>
     </Badge>
   );
 
-const FILTERS = ["all", "unlabeled", "pass", "fail", "defer", "disagree"];
+const FILTERS = ["all", "unlabeled", "pass", "fail", "defer", "disagree", "golden"];
 
 export function applyFilter(rows: TraceRow[], f: string) {
   if (f === "unlabeled") return rows.filter((r) => !r.label);
   if (f === "disagree")
     return rows.filter((r) => (r.label === "pass" || r.label === "fail") && r.grader_pass != null && (r.label === "pass") !== r.grader_pass);
+  if (f === "golden") return rows.filter((r) => r.golden);
   if (f === "all") return rows;
   return rows.filter((r) => r.label === f);
 }
@@ -95,9 +96,15 @@ export function IndexPage() {
           <Button disabled={!firstUnlabeled} onClick={() => firstUnlabeled && open(firstUnlabeled.id)}>
             {labeled ? "Continue reviewing" : "Start reviewing"}
           </Button>
+          <Button variant="outline" onClick={() => navigate({ to: "/experiments/$evalName", params: { evalName: current! } })}>
+            Experiments
+          </Button>
           <Button variant="outline" onClick={() => navigate({ to: "/stats/$evalName", params: { evalName: current! } })}>
             Stats
           </Button>
+          <Anchor href={`/api/golden/${current}`} size="sm">
+            Golden set
+          </Anchor>
           <Anchor href={`/api/export/${current}`} size="sm">
             Export CSV
           </Anchor>
@@ -148,6 +155,7 @@ export function IndexPage() {
                 <Table.Td>
                   <LabelBadge label={r.label} />
                   {r.has_notes ? " ✎" : ""}
+                  {r.golden ? <Badge ml={4} size="xs" variant="outline">{r.golden === "must_pass" ? "must pass" : "must fail"}</Badge> : null}
                 </Table.Td>
                 <Table.Td>
                   <Text size="xs">{r.tags.join(", ")}</Text>

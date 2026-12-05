@@ -15,6 +15,7 @@ export interface Annotation {
   label: "" | "pass" | "fail" | "defer";
   tags: string[];
   notes: string;
+  golden?: "" | "must_pass" | "must_fail";
   updated_at?: string;
 }
 
@@ -29,6 +30,8 @@ export interface TraceRow {
   label: Annotation["label"];
   tags: string[];
   has_notes: boolean;
+  golden: string;
+  experiment: string;
 }
 
 export interface EvalInfo {
@@ -52,7 +55,7 @@ export const api = {
     j(fetch(`/api/labels/${ev}/${encodeURIComponent(id)}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ label: a.label, tags: a.tags, notes: a.notes }),
+      body: JSON.stringify({ label: a.label, tags: a.tags, notes: a.notes, golden: a.golden ?? "" }),
     })),
   tags: (ev: string) => j<string[]>(fetch(`/api/tags/${ev}`)),
   setTags: (ev: string, tags: string[]) =>
@@ -62,6 +65,13 @@ export const api = {
       body: JSON.stringify({ tags }),
     })),
   stats: (ev: string) => j<any>(fetch(`/api/stats/${ev}`)),
+  experiments: (ev: string) => j<any[]>(fetch(`/api/experiments/${ev}`)),
+  saveLearnings: (ev: string, exp: string, learnings: string) =>
+    j(fetch(`/api/experiments/${ev}/${encodeURIComponent(exp)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ learnings }),
+    })),
 };
 
 // Media paths in traces are relative to data/<eval>/

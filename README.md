@@ -36,6 +36,17 @@ python adapters/doubleread.py --samples path/to/v2_samples.json
 
 Re-running an adapter is safe: labels are stored separately by trace id in `data/<eval>/labels.sqlite`.
 
+## Minimal eval loop
+
+1. Generate traces. For DoubleRead, `doubleread-dev/generate.py` writes them straight into `data/`. For voice, run `adapters/voice.py`.
+2. Optional: `python adapters/sample.py --eval voice --n 100` reorders traces round-robin over item x condition x model, so the first 30 are as varied as possible.
+3. Review: press **Start reviewing**. The header shows the session goal (30 labeled) and a 30-minute timer, and **new session** resets both.
+   Label pass/fail, write notes, and once failure modes are clear, add them as tags.
+   Mark traces that must always pass or must always fail with **G**. They form the golden set (**Golden set** link downloads `<eval>_golden.jsonl`).
+4. **Experiments** page: each run gets its counts, top failure modes, and a learnings box. **Copy summary** gives Markdown to share.
+5. **Stats** page: auto-grader vs your labels (agreement, kappa, confusion matrix, disagreements).
+6. Change the prompt, model or grader, then re-run with a new experiment name and repeat.
+
 ## Hotkeys (press ? on a trace)
 
 | Key | Action |
@@ -44,6 +55,7 @@ Re-running an adapter is safe: labels are stored separately by trace id in `data
 | J | next unlabeled |
 | 1 / 2 / D | pass / fail / defer (press again to clear) |
 | U | undo |
+| G | cycle must pass / must fail / none (golden set) |
 | Q W E R T Y | toggle failure-mode tags |
 | N | focus notes (Esc leaves) · Ctrl+Enter = next |
 | Voice: A / B / F / Space | play clip A / clip B / flat take / pause |

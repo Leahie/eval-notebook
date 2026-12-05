@@ -3,6 +3,7 @@ import { createRoute, createRootRoute, Outlet } from "@tanstack/react-router";
 import { IndexPage } from "./pages/Evals";
 import { EvaluatePage } from "./pages/EvalDetails";
 import { StatsPage } from "./pages/Stats";
+import { ExperimentsPage } from "./pages/Experiments";
 import React from "react";
 
 const rootRoute = createRootRoute({
@@ -28,4 +29,10 @@ const statsRoute = createRoute({
   component: StatsPage,
 });
 
-export const routeTree = rootRoute.addChildren([indexRoute, evaluateRoute, statsRoute]);
+const experimentsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/experiments/$evalName",
+  component: ExperimentsPage,
+});
+
+export const routeTree = rootRoute.addChildren([indexRoute, evaluateRoute, statsRoute, experimentsRoute]);
