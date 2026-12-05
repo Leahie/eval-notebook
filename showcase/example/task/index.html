@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleRead example: the task</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body data-page="task" data-root="../../">
+<div class="wrap" style="padding-top:28px"><div id="tabs"></div>
+<div id="brief"></div>
+<h2 style="margin:22px 0 12px">The result</h2>
+<div class="result"><div id="res"></div><div id="what"></div></div>
+<h2 style="margin:0 0 4px">How the agent got there</h2>
+<p class="sub">Each stage holds the model's own thinking, its tool calls and the canvases it drew. Open one to read it.</p>
+<div id="pipe"><p class="sub">Loading the run…</p></div></div>
+<script src="../../assets/common.js"></script>
+<script>{const {load,$,esc,tabs,briefBox,posterBlock,pipeline}=DR;$('tabs').innerHTML=tabs();
+load('example.json').then(D=>{const o=D.output;$('brief').innerHTML=briefBox(D);$('res').innerHTML=posterBlock(D,'pb');
+$('what').innerHTML=`<p><b>A, shown:</b> ${esc(o.shown)}</p><p><b>B, never drawn:</b> ${esc(o.absent)}</p><p><b>The slot:</b> ${esc(o.slot)}</p><p class="sub">${esc(o.intention)}</p><p><a href="../evaluated/index.html" style="color:var(--accent);font-weight:700">See how the eval grades it →</a></p>`;
+$('pipe').innerHTML=pipeline(D);}).catch(e=>$('pipe').textContent='Could not load the run: '+e.message);}</script>
+</body></html>

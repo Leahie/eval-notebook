@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleRead</title><meta name="description" content="DoubleRead: can a vision-language agent draw a visual metaphor a stranger can decode?">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="home" data-root="./">
+<header><p class="small">A design eval for vision-language agents · Frontier AI Evals hackathon</p>
+<h1>Can an agent draw a visual metaphor a stranger can decode?</h1>
+<p class="sub">DoubleRead gives an agent a one-line ad brief and a shape-kit tool API. It must draw a <b>replacement metaphor</b>: object A in the exact spot where object B belongs, so the viewer infers B without seeing it. A blind decoder from another model family grades the poster, then grades it again with A removed.</p></header>
+<div class="wrap"><div class="home">
+  <a class="door" href="example/task/index.html"><div class="pic" id="p1"></div><h2>See one task</h2><p class="sub">Follow one run from brief to poster: the model's own thinking, every tool call and canvas, then how the eval grades it.</p><span class="go">Open the example →</span></a>
+  <a class="door" href="benchmark/index.html"><div class="pic" id="p2" style="color:var(--ink);flex-direction:column;gap:6px"><span class="big" id="hs" style="font-size:64px">…</span><span class="small" id="hl"></span></div><h2>Model benchmark</h2><p class="sub">The DoubleRead score per model, with its confidence interval and failure gates, next to results reported by related papers.</p><span class="go">Open the benchmark →</span></a>
+</div></div>
+<script src="assets/common.js"></script>
+<script>{const {load,svg,$,esc}=DR;load('example.json').then(D=>{$('p1').innerHTML=svg(D.final)});load('benchmark.json').then(B=>{const m=B.models.filter(r=>r.n>1).sort((a,b)=>b.n-a.n)[0];if(m){$('hs').textContent=m.score.toFixed(2);$('hl').textContent='DoubleRead score, '+m.models.join(', ')+' on '+m.n+' briefs';}})}</script>
+</body></html>
