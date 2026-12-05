@@ -1,31 +1,31 @@
 {
  "name": "qwen3.8-max-vl_d10",
- "source": "evals/traces/v4k_kit-qwen-dataset-10.jsonl",
+ "source": "evals\\traces\\v4k_kit-qwen-dataset-10.jsonl",
  "models": [
   "Qwen/Qwen3.8-Max-VL-Thinking"
  ],
  "n": 10,
  "metric": "DoubleRead score = pass@1 over briefs; pass = produced AND blind decode AND judge (A legible, on brief)",
- "gates_used": "produced+decode (judge pending)",
- "score": 0.3,
+ "gates_used": "produced+decode+judge",
+ "score": 0.2,
  "ci95": [
   0.0,
-  0.6
+  0.5
  ],
  "first_failed_gate": {
   "produced": 4,
   "decode": 3,
-  "judge": 0
+  "judge": 1
  },
  "decoder_only_pass_rate": 0.2,
  "vs_human": {
   "n": 10,
   "n_pass": 2,
   "n_fail": 8,
-  "tpr": 1.0,
+  "tpr": 0.5,
   "tnr": 0.875,
-  "acc": 0.9,
-  "agree": 0.9
+  "acc": 0.8,
+  "agree": 0.8
  },
  "runs": [
   {
@@ -38,7 +38,10 @@
    "decode": false,
    "decode_failed": [],
    "judge": null,
-   "judge_detail": null,
+   "judge_detail": {
+    "a_legible": "no spec",
+    "on_brief": "no spec"
+   },
    "pass_12": false,
    "pass": null,
    "first_failed_gate": "produced",
@@ -53,11 +56,14 @@
    "produced_detail": "poster submitted and A is drawn",
    "decode": true,
    "decode_failed": [],
-   "judge": null,
-   "judge_detail": null,
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The object on the stick is a dark silhouette with a few small bumps along its top edge and a tapered tail. It reads as a bumpy shape on a stick, and could be taken for a small boat, a caterpillar or a tool. It does not read as a curled, segmented grub. The stick also ends in a large round blob, whic",
+    "on_brief": "The poster shows a large pale moon or circle with a grey ring, with a dark silhouette in front of it. The silhouette is a diagonal fork-like or spoon-like utensil with a round head, and on its shaft are what may be tiny figures, perhaps people in a boat or a bumpy shape. Below is a spiky silhouette "
+   },
    "pass_12": true,
-   "pass": null,
-   "first_failed_gate": null,
+   "pass": false,
+   "first_failed_gate": "judge",
    "diagnostics": {
     "a_size": false,
     "a_contrast": true,
@@ -76,10 +82,13 @@
    "decode_failed": [
     "ablated:slot_kept"
    ],
-   "judge": null,
-   "judge_detail": null,
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The figure from behind with a bun and a gown reads clearly. The pale band across the shoulders with a head at one end, pointed ears and dot eyes reads as an animal stole, and a stranger would probably say a fur wrap with an animal head, maybe a cat or fox. But it is not clearly a live, awake fox. Th",
+    "on_brief": "The poster shows the back view of a figure with a hair bun, wearing a dark coat. A white fox with pointed ears and dot eyes is draped over the shoulders like a stole, and its body trails down the figure's arm. It reads as a fox worn as a fur stole. Nothing in the image signals condemnation: there is"
+   },
    "pass_12": false,
-   "pass": null,
+   "pass": false,
    "first_failed_gate": "decode",
    "diagnostics": {
     "a_size": true,
@@ -98,7 +107,10 @@
    "decode": false,
    "decode_failed": [],
    "judge": null,
-   "judge_detail": null,
+   "judge_detail": {
+    "a_legible": "no spec",
+    "on_brief": "no spec"
+   },
    "pass_12": false,
    "pass": null,
    "first_failed_gate": "produced",
@@ -113,10 +125,13 @@
    "produced_detail": "poster submitted and A is drawn",
    "decode": true,
    "decode_failed": [],
-   "judge": null,
-   "judge_detail": null,
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The white skull has a rounded cranium, two dark oval eye sockets, a small triangular nose, and a jaw with teeth slots. It is instantly recognisable as a skull without any hint. It sits in the top socket of the traffic signal, with the lit-lamp feel coming from the bright white against the dark housi",
+    "on_brief": "The poster shows a tall dark traffic light with a white skull where the top (red) lamp would be. The two lower lamps are plain grey circles, and a zebra crossing runs along the bottom with a city skyline behind. As an ad, it says that running a red light means death. The skull stands in for the stop"
+   },
    "pass_12": true,
-   "pass": null,
+   "pass": true,
    "first_failed_gate": null,
    "diagnostics": {
     "a_size": true,
@@ -136,10 +151,13 @@
    "decode_failed": [
     "absent_inferred"
    ],
-   "judge": null,
-   "judge_detail": null,
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The circle in the center holds a clear sailboat: a dark hull with a curved bottom, two triangular sails on a mast, and faint wave curls. A stranger would name it a sailboat or sailing ship right away, without being told. The hull and the two sails are distinct, and the small wave marks support the s",
+    "on_brief": "The poster shows a top-down view of a table setting. A large dark plate or saucer has a light circle in its center, and inside that circle is a sailboat on waves. This works as the tea: the sailboat sits where the tea would be, so the cup of tea becomes a sea voyage. To the left is a small ring that"
+   },
    "pass_12": false,
-   "pass": null,
+   "pass": false,
    "first_failed_gate": "decode",
    "diagnostics": {
     "a_size": true,
@@ -158,7 +176,10 @@
    "decode": false,
    "decode_failed": [],
    "judge": null,
-   "judge_detail": null,
+   "judge_detail": {
+    "a_legible": "no spec",
+    "on_brief": "no spec"
+   },
    "pass_12": false,
    "pass": null,
    "first_failed_gate": "produced",
@@ -175,10 +196,13 @@
    "decode_failed": [
     "shown_read"
    ],
-   "judge": null,
-   "judge_detail": null,
+   "judge": false,
+   "judge_detail": {
+    "a_legible": "The dark rounded square with a single cross of light lines has only four panes. It reads as a window, a tile, or a generic block. It has no recognisable chocolate-bar cues such as a rectangular bar with a grid of many segments, a wrapper, or a bitten corner. A stranger would not name it as chocolate",
+    "on_brief": "The poster shows a gray cow silhouette standing on a dark ground, with a bucket (of milk) beneath it and a dark rounded square with a light cross grid under the udder area. The grid square is probably meant to be a chocolate bar, in the milk-flow position. There is no text. The implied message is th"
+   },
    "pass_12": false,
-   "pass": null,
+   "pass": false,
    "first_failed_gate": "decode",
    "diagnostics": {
     "a_size": true,
@@ -196,10 +220,13 @@
    "produced_detail": "poster submitted and A is drawn",
    "decode": true,
    "decode_failed": [],
-   "judge": null,
-   "judge_detail": null,
+   "judge": true,
+   "judge_detail": {
+    "a_legible": "The kite is a tapered dark trapezoid with a flared rim/lid at the top, a diagonal straw sticking out, and light rounded squares inside that read as ice cubes. This reads as a plastic iced drink cup, and the string, bows and person make the kite context clear. The cup shape is distinctive enough, wit",
+    "on_brief": "The poster shows a silhouetted figure on a hill flying a kite shaped like an iced coffee cup. The cup has a straw and ice cubes, and the kite string carries little leaf-like bows. A sun and a mushroom-like tree sit in the scene, with grass tufts at the bottom. There is no text. As an ad, it says tha"
+   },
    "pass_12": true,
-   "pass": null,
+   "pass": true,
    "first_failed_gate": null,
    "diagnostics": {
     "a_size": true,
@@ -218,12 +245,15 @@
    "decode": false,
    "decode_failed": [],
    "judge": null,
-   "judge_detail": null,
+   "judge_detail": {
+    "a_legible": "no spec",
+    "on_brief": "no spec"
+   },
    "pass_12": false,
    "pass": null,
    "first_failed_gate": "produced",
    "diagnostics": {}
   }
  ],
- "when": "2026-12-05T22:20:17"
+ "when": "2026-12-05T18:18:57"
 }

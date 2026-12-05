@@ -1,6 +1,6 @@
-# DoubleRead evaluator validation (2026-12-05 22:12)
+# DoubleRead evaluator validation (2026-12-05 18:18)
 
-Eval set: `doubleread_evalset_v1.jsonl` (183 items). Judges run: False. Spend: $0.00.
+Eval set: `doubleread_evalset_v1.jsonl` (183 items). Judges run: True. Spend: $1.22.
 
 TPR = share of true passes passed; TNR = share of true fails caught. `human` = only items whose label came from the annotators (tiny n); `all` = human + synthetic-by-construction + inherited. Thresholds and judge examples were set on train; read dev/test.
 
@@ -35,25 +35,21 @@ TPR = share of true passes passed; TNR = share of true fails caught. `human` = o
 | code:focus_on_a | focus_on_a | test | all | 12 | 0/12 |  | 8% |
 | code:focus_on_a | focus_on_a | all | human | 4 | 1/3 | 100% | 0% |
 | code:focus_on_a | focus_on_a | all | all | 26 | 3/23 | 100% | 13% |
+| judge:a_legible | a_legible | dev | human | 1 | 0/1 |  | 100% |
+| judge:a_legible | a_legible | dev | all | 16 | 0/16 |  | 100% |
+| judge:a_legible | a_legible | test | human | 3 | 1/2 | 100% | 50% |
+| judge:a_legible | a_legible | test | all | 30 | 4/26 | 100% | 77% |
+| judge:a_legible | a_legible | all | human | 6 | 2/4 | 100% | 75% |
+| judge:a_legible | a_legible | all | all | 66 | 8/58 | 100% | 86% |
+| judge:on_brief | on_brief | dev | human | 2 | 1/1 | 0% | 100% |
+| judge:on_brief | on_brief | dev | all | 34 | 3/31 | 0% | 100% |
+| judge:on_brief | on_brief | test | human | 3 | 3/0 | 67% |  |
+| judge:on_brief | on_brief | test | all | 51 | 9/42 | 78% | 100% |
+| judge:on_brief | on_brief | all | human | 7 | 5/2 | 60% | 50% |
+| judge:on_brief | on_brief | all | all | 119 | 15/104 | 67% | 97% |
+| judge:kept_best_idea | kept_best_idea | dev | human | 2 | 0/2 |  | 0% |
+| judge:kept_best_idea | kept_best_idea | dev | all | 6 | 0/6 |  | 0% |
+| judge:kept_best_idea | kept_best_idea | all | human | 3 | 0/3 |  | 0% |
+| judge:kept_best_idea | kept_best_idea | all | all | 9 | 0/9 |  | 0% |
 
-Golden regression: 29/49 golden items get the expected verdict.
-- FLIP D11-v4k_kit-0~original: expected fail, got pass
-- FLIP D11-v4k_kit-0~brief_swap_D31: expected fail, got pass
-- FLIP D11-v4k_kit-0~brief_swap_D06: expected fail, got pass
-- FLIP D11-v4k_kit-0~brief_swap_D18: expected fail, got pass
-- FLIP D25-v4k_kit-0~brief_swap_D03: expected fail, got pass
-- FLIP D25-v4k_kit-0~brief_swap_D30: expected fail, got pass
-- FLIP D25-v4k_kit-0~brief_swap_D14: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwen10~brief_swap_D08: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwen10~brief_swap_D31: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwen10~brief_swap_D28: expected fail, got pass
-- FLIP D22-v4k_kit-0~original: expected fail, got pass
-- FLIP D22-v4k_kit-0~brief_swap_D16: expected fail, got pass
-- FLIP D22-v4k_kit-0~brief_swap_D42: expected fail, got pass
-- FLIP D22-v4k_kit-0~brief_swap_D29: expected fail, got pass
-- FLIP D12-v4k_kit-0~brief_swap_D29: expected fail, got pass
-- FLIP D12-v4k_kit-0~brief_swap_D09: expected fail, got pass
-- FLIP D12-v4k_kit-0~brief_swap_D43: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwentest~brief_swap_D42: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwentest~brief_swap_D38: expected fail, got pass
-- FLIP D01-v4k_kit-0@qwentest~brief_swap_D31: expected fail, got pass
+Golden regression: 49/49 golden items get the expected verdict.
