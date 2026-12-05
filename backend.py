@@ -11,6 +11,7 @@ import io
 import json
 import os
 import re
+import shutil
 import sqlite3
 import zipfile
 from datetime import datetime, timezone
@@ -19,7 +20,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -467,13 +468,20 @@ def _parse_traces(name: str, raw: bytes) -> list[dict]:
     return [t for t in out if isinstance(t, dict) and isinstance(t.get("id"), str) and ("steps" in t or "output" in t)]
 
 
-def _traces_from_upload(filename: str, body: bytes) -> list[dict]:
+def _traces_from_upload(filename: str, body: bytes, renders: dict | None = None) -> list[dict]:
+    """All traces in the upload. With `renders`, also collects PNG files by safe base name."""
     if body[:4] == b"PK\x03\x04":
         traces: list[dict] = []
         with zipfile.ZipFile(io.BytesIO(body)) as zf:
             for info in zf.infolist():
-                if not info.is_dir() and info.file_size < 512 * 1024 * 1024:
-                    traces.extend(_parse_traces(info.filename, zf.read(info)))
+                if info.is_dir() or info.file_size >= 512 * 1024 * 1024:
+                    continue
+                base = Path(info.filename).name
+                if renders is not None and base.lower().endswith(".png") and not base.startswith(".") \
+                        and "__MACOSX" not in info.filename and info.file_size < 20 * 1024 * 1024:
+                    renders[re.sub(r"[^A-Za-z0-9_.-]+", "_", base)] = zf.read(info)
+                    continue
+                traces.extend(_parse_traces(info.filename, zf.read(info)))
         return traces
     return _parse_traces(filename or "upload.jsonl", body)
 
@@ -490,13 +498,15 @@ async def upload_traces(request: Request, name: str = "", filename: str = ""):
     body = await request.body()
     if not body:
         raise HTTPException(status_code=400, detail="empty upload")
+    renders: dict[str, bytes] = {}
     try:
-        traces = _traces_from_upload(filename, body)
+        traces = _traces_from_upload(filename, body, renders)
     except zipfile.BadZipFile:
         raise HTTPException(status_code=400, detail="not a zip file")
     if not traces:
         raise HTTPException(status_code=400, detail="no traces found: expected agent_traces.jsonl / traces.jsonl or trace .json files")
-    ev = safe_eval_name(name or str(traces[0].get("eval") or Path(filename).stem or "upload"))
+    # one dataset per import: named by the user, else after the uploaded file (e.g. qwen-D01-r1-trace)
+    ev = safe_eval_name(name or Path(filename).stem or str(traces[0].get("eval") or "upload"))
     if not ev:
         raise HTTPException(status_code=400, detail="bad eval name")
     d = DATA / ev
@@ -510,6 +520,14 @@ async def upload_traces(request: Request, name: str = "", filename: str = ""):
                 existing[t["id"]] = t
     ids = set(existing)
     added = updated = 0
+    # A bundle can hold the same trace twice (agent_traces.jsonl + trace_<id>.json + an older traces.jsonl):
+    # keep the richest copy, i.e. an agent-trace with steps over a flat trace.
+    best: dict[str, dict] = {}
+    for t in traces:
+        cur = best.get(t["id"])
+        if cur is None or ("steps" in t and "steps" not in cur):
+            best[t["id"]] = t
+    traces = list(best.values())
     for t in traces:
         if t["id"] in ids:
             updated += 1
@@ -523,8 +541,126 @@ async def upload_traces(request: Request, name: str = "", filename: str = ""):
     tags_path = d / "tags.json"
     if not tags_path.exists() and any(t.get("eval") == "doubleread-agent" for t in traces):
         tags_path.write_text(json.dumps(AGENT_TAGS, indent=1, ensure_ascii=False), encoding="utf-8")
+    if renders:
+        rd = d / "renders"
+        rd.mkdir(exist_ok=True)
+        for fn, data in renders.items():
+            (rd / fn).write_bytes(data)
+    info_path = d / "dataset.json"
+    info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {"created_at": now()}
+    info.setdefault("imports", []).append({"file": Path(filename).name, "at": now(), "added": added, "updated": updated,
+                                           "renders": len(renders)})
+    info["schema"] = sorted({str(t.get("schema") or t.get("eval") or "trace") for t in existing.values()})
+    info_path.write_text(json.dumps(info, indent=1), encoding="utf-8")
     rows = load_traces(ev)
-    return {"name": ev, "added": added, "updated": updated, "total": len(rows), "groups": len(groups_of(rows))}
+    return {"name": ev, "added": added, "updated": updated, "total": len(rows), "groups": len(groups_of(rows)),
+            "renders": len(renders)}
+
+
+# ---- datasets: every folder under data/ with a traces.jsonl ----
+
+@app.get("/api/datasets")
+def list_datasets(annotator: str = "me"):
+    out = []
+    for e in list_evals(annotator):
+        d = DATA / e["name"]
+        info = json.loads((d / "dataset.json").read_text(encoding="utf-8")) if (d / "dataset.json").exists() else {}
+        labels = labels_by_id(e["name"], annotator)
+        counts = {k: sum(1 for v in labels.values() if v["label"] == k) for k in ("pass", "fail", "defer")}
+        imports = info.get("imports", [])
+        out.append({**e, **counts, "created_at": info.get("created_at"), "schema": info.get("schema", []),
+                    "source": imports[-1]["file"] if imports else None})
+    return out
+
+
+@app.delete("/api/datasets/{name}")
+def delete_dataset(name: str):
+    """Delete a dataset folder: its traces, renders AND everyone's labels. The UI asks to type the name first."""
+    d = eval_dir(name)
+    shutil.rmtree(d)
+    _cache.pop(name, None)
+    return {"deleted": name}
+
+
+# ---- export for a model: one flat record per trace, human labels next to what the model did ----
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _first_failure(t: dict):
+    ff = (t.get("grader") or {}).get("first_failure")
+    if not ff:
+        return None
+    return {"step": ff.get("step"), "at": ff.get("at"), "after": ff.get("after"), "checks": ff.get("checks", [])}
+
+
+def model_record(t: dict, lab: dict) -> dict:
+    o, i, g = t.get("output") or {}, t.get("input") or {}, t.get("grader") or {}
+    notes = [lab.get("notes", "")] if lab.get("notes") else []
+    for n in lab.get("text_notes", []):
+        notes.append(f'[{n.get("anchor", "trace")}] "{n.get("quote", "")}": {n.get("note", "")}')
+    for n in lab.get("line_notes", []):
+        notes.append(f'[line {n.get("line", "?")}] {n.get("note", "")}')
+    for n in lab.get("spatial_notes", []):
+        notes.append(f'[image region] {n.get("note", "")}')
+    human_steps = sorted({n.get("anchor") for n in lab.get("text_notes", []) if str(n.get("anchor", "")).startswith("step:")})
+    return {
+        "trace_id": t["id"],
+        "experiment": t.get("experiment"),
+        "model": t.get("model"),
+        "condition": t.get("condition"),
+        "brief": i.get("brief") or t.get("summary"),
+        "model_declared": {"shown": o.get("shown"), "absent": o.get("absent"), "slot": o.get("slot"),
+                           "concepts": o.get("concepts"), "pivot": o.get("pivot"), "intention": o.get("intention")},
+        "reference": i.get("reference"),
+        "grader": {"pass": g.get("pass"), "detail": g.get("detail"), "score": g.get("score")},
+        "first_failure_step": _first_failure(t),
+        "human": {"label": lab.get("label") or None, "failure_tags": lab.get("tags", []),
+                  "notes": notes, "steps_flagged": human_steps, "golden": lab.get("golden") or None,
+                  "criteria": lab.get("visual_annotations", {}), "updated_at": lab.get("updated_at")},
+        "human_agrees_with_grader": (None if g.get("pass") is None or lab.get("label") not in ("pass", "fail")
+                                     else (lab["label"] == "pass") == bool(g["pass"])),
+    }
+
+
+@app.get("/api/export-model/{name}")
+def export_model(name: str, format: str = "json", annotator: str = "me", labeled_only: bool = False):
+    labels = labels_by_id(name, annotator)
+    recs = [model_record(t, labels.get(t["id"], {})) for t in load_traces(name)]
+    if labeled_only:
+        recs = [r for r in recs if r["human"]["label"]]
+    if format == "csv":
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(["trace_id", "experiment", "model", "brief", "model_shown", "model_absent", "model_slot",
+                    "reference_shown", "reference_absent", "grader_pass", "grader_detail", "first_failure_step",
+                    "first_failure_at", "first_failure_checks", "human_label", "failure_tags", "notes",
+                    "steps_flagged", "golden", "human_agrees_with_grader"])
+        for r in recs:
+            ff, md, ref = r["first_failure_step"] or {}, r["model_declared"], r["reference"] or {}
+            w.writerow([r["trace_id"], r["experiment"], r["model"], r["brief"], md["shown"], md["absent"], md["slot"],
+                        ref.get("shown"), ref.get("absent"), r["grader"]["pass"], r["grader"]["detail"],
+                        ff.get("step"), ff.get("at"), ";".join(ff.get("checks", [])), r["human"]["label"],
+                        ";".join(r["human"]["failure_tags"]), " | ".join(r["human"]["notes"]),
+                        ";".join(r["human"]["steps_flagged"]), r["human"]["golden"], r["human_agrees_with_grader"]])
+        return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
+                                 headers={"Content-Disposition": f'attachment; filename="{name}_annotations.csv"'})
+    doc = {
+        "dataset": name,
+        "annotator": annotator,
+        "exported_at": now(),
+        "readme": ("One record per trace. model_declared = what the model said it drew (shown object, absent object, "
+                   "the slot the shown object fills). grader = automatic verdict; first_failure_step = first step whose "
+                   "tool/args/state checks failed. human = the annotator's binary pass/fail, failure tags, notes "
+                   "(notes quoting a step start with [step:N]), golden = must_pass/must_fail regression marks."),
+        "failure_tags": get_tags(name),
+        "counts": {k: sum(1 for r in recs if r["human"]["label"] == k) for k in ("pass", "fail", "defer")}
+                  | {"unlabeled": sum(1 for r in recs if not r["human"]["label"])},
+        "records": recs,
+    }
+    return JSONResponse(doc, headers={"Content-Disposition": f'attachment; filename="{name}_annotations.json"'})
+
 
 
 @app.get("/api/tags/{name}")

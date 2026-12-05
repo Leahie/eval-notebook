@@ -14,3 +14,7 @@ doubleread/node_modules/
 doubleread/runs/cache/
 **/__pycache__/
 *.zip
+
+# datasets are imported through the app (Import zip); keep them out of git
+data/*
+!data/.gitkeep

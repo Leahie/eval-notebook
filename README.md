@@ -8,6 +8,19 @@ Started from Isaac Flath's FastAPI + React template:
 https://github.com/ai-evals-course/isaac-fasthtml-workshop/tree/main/fastapi_react_app
 (commit 3256f6a; its original README is kept as `TEMPLATE_README.md`). See `PLAN.md` for the design.
 
+## Datasets (import a zip, annotate, export)
+
+The home page lists **datasets**; each one is a folder `data/<name>/` holding an array of traces.
+**Import zip** creates a dataset named after the zip (or the name you type). It reads `agent_traces.jsonl`,
+`trace_*.json` and `traces.jsonl` (schema `agent-trace/1` from `doubleread/drbundle.py`, or flat traces), keeps
+the richest copy of a trace that appears twice, and saves PNG renders to `data/<name>/renders/`. Importing into an
+existing name adds or replaces traces by id and never touches labels.
+
+Inside a dataset, **Export JSON** / **Export CSV** (`/api/export-model/<name>?format=json|csv`) give one record per
+trace for a model to read: trace id, brief, what the model declared (shown / absent / slot), the hidden reference,
+grader verdict and first failing step, and the human label, failure tags, notes, flagged steps and golden mark.
+Datasets are local: `data/*` is git-ignored. Delete one from the home page (type its name to confirm).
+
 ## Run (Windows, PowerShell, from this folder)
 
 ```powershell

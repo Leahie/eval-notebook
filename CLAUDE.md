@@ -34,7 +34,7 @@ cd frontend; npm run build
 
 ## Architecture
 
-**Data flow.** `data/<eval>/traces.jsonl` (one JSON trace per line, written by an adapter or by the generator in the
+**Data flow.** Each folder under `data/` is a *dataset* (home page list; created by **Import zip** → `POST /api/upload`, deleted by `DELETE /api/datasets/<name>`; `dataset.json` records its imports; `data/*` is git-ignored). Model-readable export: `/api/export-model/<name>?format=json|csv` (`model_record()` in backend.py). `data/<eval>/traces.jsonl` (one JSON trace per line, written by an adapter or by the generator in the
 `doubleread/` subfolder) is the read-only input. Human work goes to `data/<eval>/labels.sqlite` (tables `labels`
 and `group_labels`, keyed by trace/group id **and annotator**). `tags.json` and `experiments.json` in the same folder are
 shared, committed, last-write-wins files. Media is served from `data/<eval>/` at `/media/<eval>/...`. Re-running an

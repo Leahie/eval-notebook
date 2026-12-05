@@ -174,10 +174,25 @@ export interface UploadResult {
   updated: number;
   total: number;
   groups: number;
+  renders?: number;
+}
+
+export interface DatasetInfo extends EvalInfo {
+  pass: number;
+  fail: number;
+  defer: number;
+  created_at?: string | null;
+  schema: string[];
+  source?: string | null;
 }
 
 export const api = {
   evals: () => j<EvalInfo[]>(fetch(u("/api/evals"))),
+  datasets: () => j<DatasetInfo[]>(fetch(u("/api/datasets"))),
+  deleteDataset: (ev: string) => j(fetch(`/api/datasets/${encodeURIComponent(ev)}`, { method: "DELETE" })),
+  // One record per trace with the human labels next to what the model did: easy for a model to read.
+  modelExportUrl: (ev: string, format: "json" | "csv") =>
+    `/api/export-model/${ev}?format=${format}&annotator=${encodeURIComponent(who())}`,
   // a zip (agent_traces.jsonl / trace .json files) or a bare .jsonl; the eval name defaults to the traces' `eval`
   upload: (file: File, name = "") =>
     j<UploadResult>(fetch(u(`/api/upload?filename=${encodeURIComponent(file.name)}&name=${encodeURIComponent(name)}`), {

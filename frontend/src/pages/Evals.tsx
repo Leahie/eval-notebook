@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { Title, Card, Table, Button, Loader, Center, Group, SegmentedControl, Badge, Progress, Text, Anchor } from "@mantine/core";
-import { api, EvalInfo, Golden, GroupRow, TraceRow, UploadResult } from "../api";
+import { Title, Card, Table, Button, Loader, Center, Group, SegmentedControl, Badge, Progress, Text, Anchor, Stack, TextInput } from "@mantine/core";
+import { api, EvalInfo, Golden, GroupRow, TraceRow, UploadResult, DatasetInfo } from "../api";
 import { GROUP_CRITERIA } from "../criteria";
 
 export const GoldenBadge = ({ golden }: { golden: Golden }) =>
@@ -94,7 +94,7 @@ export function applyFilter(rows: TraceRow[], f: string) {
 
 // Upload a zip of traces (agent_traces.jsonl / trace .json files) or a bare .jsonl; the backend writes
 // data/<eval>/traces.jsonl, grouping traces that share a brief. Labels already saved are kept.
-export function UploadButton({ onDone }: { onDone: (r: UploadResult) => void }) {
+export function UploadButton({ onDone, name = "", label = "Upload traces" }: { onDone: (r: UploadResult) => void; name?: string; label?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -103,7 +103,7 @@ export function UploadButton({ onDone }: { onDone: (r: UploadResult) => void }) 
     setBusy(true);
     setMsg(null);
     try {
-      const r = await api.upload(file);
+      const r = await api.upload(file, name);
       setMsg(`${r.name}: ${r.added} new, ${r.updated} replaced · ${r.total} traces in ${r.groups} groups`);
       onDone(r);
     } catch (e) {
@@ -117,17 +117,94 @@ export function UploadButton({ onDone }: { onDone: (r: UploadResult) => void }) 
     <Group gap={6}>
       <input ref={input} type="file" accept=".zip,.jsonl,.json" style={{ display: "none" }} onChange={(e) => pick(e.target.files?.[0])} />
       <Button variant="outline" size="xs" loading={busy} onClick={() => input.current?.click()} title="zip with agent_traces.jsonl / trace .json files, or a .jsonl">
-        Upload traces
+        {label}
       </Button>
       {msg && <Text size="xs" c={msg.startsWith("upload failed") ? "red" : "dimmed"}>{msg}</Text>}
     </Group>
   );
 }
 
+// Home: the list of datasets. Each imported zip becomes one dataset (a folder under data/).
+function DatasetsHome() {
+  const navigate = useNavigate();
+  const [sets, setSets] = useState<DatasetInfo[] | null>(null);
+  const [name, setName] = useState("");
+  const [confirm, setConfirm] = useState<string | null>(null);
+  const [typed, setTyped] = useState("");
+  const load = () => api.datasets().then(setSets);
+  useEffect(() => {
+    load();
+  }, []);
+  const open = (ev: string) => navigate({ to: "/", search: { eval: ev, view: undefined } });
+  if (!sets)
+    return (
+      <Center h={200}>
+        <Loader />
+      </Center>
+    );
+  return (
+    <>
+      <Group justify="space-between" mb="sm" align="flex-end">
+        <Title order={2}>Datasets</Title>
+        <Group gap="xs" align="flex-end">
+          <TextInput size="xs" label="Name (optional)" placeholder="defaults to the zip's name" value={name}
+            onChange={(e) => setName(e.target.value)} w={220} />
+          <UploadButton label="Import zip" name={name} onDone={(r) => { setName(""); load(); open(r.name); }} />
+        </Group>
+      </Group>
+      <Text size="sm" c="dimmed" mb="md">
+        A dataset is an array of traces. Import a zip with <code>agent_traces.jsonl</code>, <code>trace_*.json</code> files or a{" "}
+        <code>traces.jsonl</code> (PNG renders inside it are kept too). Importing into an existing name adds traces and keeps labels.
+      </Text>
+      {sets.length === 0 && (
+        <Card withBorder>
+          <Text>No datasets yet. Import a zip to start, for example <code>doubleread-trace-sample.zip</code>.</Text>
+        </Card>
+      )}
+      <Stack gap="sm">
+        {sets.map((d) => (
+          <Card key={d.name} withBorder>
+            <Group justify="space-between">
+              <div>
+                <Anchor fw={700} onClick={() => open(d.name)}>{d.name}</Anchor>
+                <Text size="xs" c="dimmed">
+                  {d.count} traces{d.source ? ` · from ${d.source}` : ""}{d.schema?.length ? ` · ${d.schema.join(", ")}` : ""}
+                </Text>
+              </div>
+              <Group gap="md">
+                <Text size="sm">{d.labeled} / {d.count} labeled · {d.pass} pass · {d.fail} fail · {d.defer} defer</Text>
+                <Progress value={d.count ? (100 * d.labeled) / d.count : 0} w={140} />
+                <Button size="xs" onClick={() => open(d.name)}>Open</Button>
+                <Anchor size="sm" href={api.modelExportUrl(d.name, "json")}>JSON</Anchor>
+                <Anchor size="sm" href={api.modelExportUrl(d.name, "csv")}>CSV</Anchor>
+                <Button size="xs" variant="subtle" color="red" onClick={() => { setConfirm(d.name); setTyped(""); }}>Delete</Button>
+              </Group>
+            </Group>
+            {confirm === d.name && (
+              <Group mt="sm" gap="xs">
+                <Text size="sm" c="red">Deletes its traces and everyone's labels. Type the name to confirm:</Text>
+                <TextInput size="xs" value={typed} onChange={(e) => setTyped(e.target.value)} />
+                <Button size="xs" color="red" disabled={typed !== d.name}
+                  onClick={() => api.deleteDataset(d.name).then(() => { setConfirm(null); load(); })}>Delete dataset</Button>
+                <Button size="xs" variant="default" onClick={() => setConfirm(null)}>Cancel</Button>
+              </Group>
+            )}
+          </Card>
+        ))}
+      </Stack>
+    </>
+  );
+}
+
 export function IndexPage() {
   const search = useSearch({ from: "/" });
+  return search.eval ? <DatasetPage key={search.eval} ev={search.eval} /> : <DatasetsHome />;
+}
+
+function DatasetPage({ ev }: { ev: string }) {
+  const search = useSearch({ from: "/" });
   const [evals, setEvals] = useState<EvalInfo[]>([]);
-  const [current, setCurrent] = useState<string | undefined>(search.eval);
+  const [current, setCurrent] = useState<string | undefined>(ev);
   const [rows, setRows] = useState<TraceRow[]>([]);
   const [groups, setGroups] = useState<GroupRow[]>([]);
   const [view, setView] = useState<"traces" | "groups">(search.view ?? "traces");
@@ -167,14 +244,11 @@ export function IndexPage() {
       api.groups(r.name).then(setGroups);
     }
   };
-  if (!evals.length)
+  if (!evals.some((e) => e.name === current))
     return (
       <Card withBorder>
-        <Title order={3}>No evals yet</Title>
-        <Text mb="sm">
-          Run an adapter to create <code>data/&lt;eval&gt;/traces.jsonl</code>, e.g. <code>python adapters/voice.py</code>, or upload a zip of traces.
-        </Text>
-        <UploadButton onDone={uploaded} />
+        <Title order={3}>Dataset “{current}” not found</Title>
+        <Button mt="sm" variant="light" onClick={() => navigate({ to: "/", search: { eval: undefined, view: undefined } })}>← Datasets</Button>
       </Card>
     );
 
@@ -192,15 +266,11 @@ export function IndexPage() {
     <>
       <Group justify="space-between" mb="sm">
         <Group>
-          <Title order={2}>{view === "groups" ? "Groups" : "Traces"}</Title>
-          <SegmentedControl
-            value={current}
-            onChange={(v) => {
-              setCurrent(v);
-              navigate({ to: "/", search: { eval: v, view: view === "groups" ? "groups" : undefined } });
-            }}
-            data={evals.map((e) => ({ value: e.name, label: `${e.name} (${e.count})` }))}
-          />
+          <Button variant="subtle" size="xs" onClick={() => navigate({ to: "/", search: { eval: undefined, view: undefined } })}>
+            ← Datasets
+          </Button>
+          <Title order={2}>{current}</Title>
+          <Text c="dimmed">{view === "groups" ? "groups" : "traces"}</Text>
           {hasGroups && (
             <SegmentedControl
               value={view}
@@ -231,8 +301,14 @@ export function IndexPage() {
           <Button variant="outline" onClick={() => navigate({ to: "/experiments/$evalName", params: { evalName: current! } })}>
             Experiments
           </Button>
-          <Anchor href={api.exportUrl(current!, "export")} size="sm">
+          <Anchor href={api.modelExportUrl(current!, "json")} size="sm" title="one record per trace: brief, what the model declared, grader, your label, tags, notes, first failing step">
+            Export JSON
+          </Anchor>
+          <Anchor href={api.modelExportUrl(current!, "csv")} size="sm" title="same records, flattened to CSV">
             Export CSV
+          </Anchor>
+          <Anchor href={api.exportUrl(current!, "export")} size="sm" title="every raw label field">
+            Raw labels
           </Anchor>
           {hasGroups && (
             <Anchor href={api.exportUrl(current!, "export-groups")} size="sm">
@@ -242,7 +318,7 @@ export function IndexPage() {
           <Anchor href={api.exportUrl(current!, "golden")} size="sm" title="must-pass / must-fail traces as JSONL with `expected`">
             Golden set
           </Anchor>
-          <UploadButton onDone={uploaded} />
+          <UploadButton label="Add traces" name={current} onDone={uploaded} />
         </Group>
       </Group>
 
