@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Badge } from "@mantine/core";
+import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Badge, Collapse } from "@mantine/core";
 import { useDebouncedValue, useHotkeys, getHotkeyHandler } from "@mantine/hooks";
 import { api, Annotation, Golden, OtherLabel, Trace, TraceRow } from "../api";
 import { LabelBadge } from "./Evals";
