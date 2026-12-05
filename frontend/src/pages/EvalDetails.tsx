@@ -1,49 +1,107 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Code, Collapse } from "@mantine/core";
+import { Title, Card, Button, Textarea, Loader, Center, Group, Text, Progress, Grid, Checkbox, Kbd, Modal, Table, Stack, TextInput, Badge } from "@mantine/core";
 import { useDebouncedValue, useHotkeys, getHotkeyHandler } from "@mantine/hooks";
-import { api, Annotation, Trace, TraceRow } from "../api";
-import { GraderBadge } from "./Evals";
+import { api, Annotation, Golden, OtherLabel, Trace, TraceRow } from "../api";
+import { LabelBadge } from "./Evals";
+import { GoldenBadge, GraderBadge } from "./Evals";
 import { rendererFor } from "../renderers";
+import { CRITERIA, cycle } from "../criteria";
+import { SessionBar } from "../Session";
+import { RawTracePanel } from "../RawTrace";
 
 const TAG_KEYS = ["q", "w", "e", "r", "t", "y"];
-const EMPTY: Annotation = { label: "", tags: [], notes: "", golden: "" };
-const SESSION_GOAL = 30, SESSION_MIN = 30;
-// Review session: start time + ids labeled since then (survives page changes, resets with the browser tab)
-const session = (() => {
-  let s = { start: Date.now(), ids: [] as string[] };
-  try { s = JSON.parse(sessionStorage.getItem("review-session") || "") || s; } catch {}
-  const save = () => { try { sessionStorage.setItem("review-session", JSON.stringify(s)); } catch {} };
-  save();
-  return { get: () => s, mark: (id: string) => { if (!s.ids.includes(id)) { s.ids.push(id); save(); } },
-           reset: () => { s = { start: Date.now(), ids: [] }; save(); } };
-})();
-const GOLDEN_NEXT: Record<string, Annotation["golden"]> = { "": "must_pass", must_pass: "must_fail", must_fail: "" };
+const EMPTY: Annotation = { label: "", tags: [], notes: "", spatial_notes: [], line_notes: [], visual_annotations: {}, golden: "" };
+// G cycles the golden-set mark: must pass → must fail → clear
+const nextGolden = (g: Golden): Golden => (g === "" ? "must_pass" : g === "must_pass" ? "must_fail" : "");
 // undo stack shared across traces: [traceId, annotation before the change]
 const undoStack: [string, Annotation][] = [];
+
+function hasVisualAnnotations(annotations: Annotation["visual_annotations"]) {
+  return Object.values(annotations ?? {}).some((v) => v !== null && v !== undefined);
+}
+
+function hasAnnotationContent(annotation: Annotation) {
+  return !!annotation.notes ||
+    annotation.spatial_notes.length > 0 ||
+    (annotation.line_notes ?? []).length > 0 ||
+    hasVisualAnnotations(annotation.visual_annotations);
+}
+
+export function BinaryField({
+  label,
+  hotkey,
+  question,
+  value,
+  onChange,
+}: {
+  label: string;
+  hotkey: string;
+  question: string;
+  value: boolean | null | undefined;
+  onChange: (value: boolean | null) => void;
+}) {
+  return (
+    <Stack gap={2}>
+      <Group justify="space-between" gap="xs" wrap="nowrap">
+        <Text size="sm"><Kbd mr={6}>{hotkey.toUpperCase()}</Kbd>{label}</Text>
+        <Button.Group>
+          <Button size="compact-xs" color="green" variant={value === true ? "filled" : "outline"}
+            onClick={() => onChange(value === true ? null : true)}>
+            Yes
+          </Button>
+          <Button size="compact-xs" color="red" variant={value === false ? "filled" : "outline"}
+            onClick={() => onChange(value === false ? null : false)}>
+            No
+          </Button>
+        </Button.Group>
+      </Group>
+      <Text size="xs" c="dimmed">{question}</Text>
+    </Stack>
+  );
+}
 
 export function EvaluatePage() {
   const { evalName, traceId } = useParams({ from: "/evaluate/$evalName/$traceId" });
   const navigate = useNavigate();
   const [trace, setTrace] = useState<Trace | null>(null);
+  const [group, setGroup] = useState<{ id: string; siblings: string[] } | null>(null);
+  const [others, setOthers] = useState<Record<string, OtherLabel>>({});
+  const [showOthers, setShowOthers] = useState(false);   // hidden until you ask, so teammates' labels don't anchor yours
   const [ann, setAnn] = useState<Annotation>(EMPTY);
   const [rows, setRows] = useState<TraceRow[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState("");
   const [help, setHelp] = useState(false);
-  const [raw, setRaw] = useState(false);
   const notesRef = useRef<HTMLTextAreaElement>(null);
   const [debouncedNotes] = useDebouncedValue(ann.notes, 600);
+  const [debouncedSpatialNotes] = useDebouncedValue(JSON.stringify(ann.spatial_notes), 600);
+  const [debouncedLineNotes] = useDebouncedValue(JSON.stringify(ann.line_notes), 600);
+  const [debouncedVisualAnnotations] = useDebouncedValue(JSON.stringify(ann.visual_annotations), 600);
   const savedNotes = useRef("");
-  const [, tick] = useState(0);
-  useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t); }, []);
+  const savedSpatialNotes = useRef("[]");
+  const savedLineNotes = useRef("[]");
+  const savedVisualAnnotations = useRef(JSON.stringify(EMPTY.visual_annotations));
 
   useEffect(() => {
     setTrace(null);
     api.trace(evalName, traceId).then((d) => {
       setTrace(d.trace);
-      setAnn(d.annotation);
+      setGroup(d.group ? { id: d.group, siblings: d.siblings } : null);
+      setOthers(d.others ?? {});
+      setShowOthers(false);
+      const annotation = {
+        ...d.annotation,
+        spatial_notes: d.annotation.spatial_notes ?? [],
+        line_notes: d.annotation.line_notes ?? [],
+        visual_annotations: d.annotation.visual_annotations ?? {},
+        golden: d.annotation.golden ?? "",
+      };
+      setAnn(annotation);
       savedNotes.current = d.annotation.notes;
+      savedSpatialNotes.current = JSON.stringify(annotation.spatial_notes);
+      savedLineNotes.current = JSON.stringify(annotation.line_notes);
+      savedVisualAnnotations.current = JSON.stringify(annotation.visual_annotations);
     });
     api.traces(evalName).then(setRows);
   }, [evalName, traceId]);
@@ -56,8 +114,13 @@ export function EvaluatePage() {
       if (prev) undoStack.push([traceId, prev]);
       setAnn(next);
       savedNotes.current = next.notes;
+      savedSpatialNotes.current = JSON.stringify(next.spatial_notes ?? []);
+      savedLineNotes.current = JSON.stringify(next.line_notes ?? []);
+      savedVisualAnnotations.current = JSON.stringify(next.visual_annotations ?? EMPTY.visual_annotations);
       api.save(evalName, traceId, next).then(() =>
-        setRows((rs) => rs.map((r) => (r.id === traceId ? { ...r, label: next.label, tags: next.tags, has_notes: !!next.notes } : r)))
+        setRows((rs) => rs.map((r) => (r.id === traceId ? {
+          ...r, label: next.label, tags: next.tags, golden: next.golden, has_notes: hasAnnotationContent(next),
+        } : r)))
       );
     },
     [evalName, traceId]
@@ -67,14 +130,41 @@ export function EvaluatePage() {
   useEffect(() => {
     if (trace && debouncedNotes !== savedNotes.current) persist({ ...ann, notes: debouncedNotes });
   }, [debouncedNotes]);
+  useEffect(() => {
+    if (trace && debouncedSpatialNotes !== savedSpatialNotes.current) {
+      persist({ ...ann, spatial_notes: JSON.parse(debouncedSpatialNotes) });
+    }
+  }, [debouncedSpatialNotes]);
+  useEffect(() => {
+    if (trace && debouncedLineNotes !== savedLineNotes.current) {
+      persist({ ...ann, line_notes: JSON.parse(debouncedLineNotes) });
+    }
+  }, [debouncedLineNotes]);
+  useEffect(() => {
+    if (trace && debouncedVisualAnnotations !== savedVisualAnnotations.current) {
+      persist({ ...ann, visual_annotations: JSON.parse(debouncedVisualAnnotations) });
+    }
+  }, [debouncedVisualAnnotations]);
 
   const idx = rows.findIndex((r) => r.id === traceId);
   const go = (i: number) => {
     if (i >= 0 && i < rows.length) navigate({ to: "/evaluate/$evalName/$traceId", params: { evalName, traceId: rows[i].id } });
   };
   const flushNotes = () => {
-    if (ann.notes !== savedNotes.current) persist(ann);
+    if (
+      ann.notes !== savedNotes.current ||
+      JSON.stringify(ann.spatial_notes) !== savedSpatialNotes.current ||
+      JSON.stringify(ann.line_notes) !== savedLineNotes.current ||
+      JSON.stringify(ann.visual_annotations) !== savedVisualAnnotations.current
+    ) persist(ann);
   };
+  const updateSpatialNotes = (spatialNotes: Annotation["spatial_notes"]) =>
+    setAnn((current) => ({ ...current, spatial_notes: spatialNotes }));
+  const updateLineNotes = (lineNotes: Annotation["line_notes"]) =>
+    setAnn((current) => ({ ...current, line_notes: lineNotes }));
+  const setCriterion = (key: string, value: boolean | null) =>
+    setAnn((current) => ({ ...current, visual_annotations: { ...current.visual_annotations, [key]: value } }));
+  const cycleCriterion = (key: string) => setCriterion(key, cycle(ann.visual_annotations?.[key]));
   const next = () => {
     flushNotes();
     go(idx + 1);
@@ -88,11 +178,8 @@ export function EvaluatePage() {
     const after = [...rows.slice(idx + 1), ...rows.slice(0, idx)].find((r) => !r.label);
     if (after) go(after.index);
   };
-  const setLabel = (label: Annotation["label"]) => {
-    if (label) session.mark(traceId);
-    persist({ ...ann, label: ann.label === label ? "" : label }, ann);
-  };
-  const cycleGolden = () => persist({ ...ann, golden: GOLDEN_NEXT[ann.golden ?? ""] }, ann);
+  const setLabel = (label: Annotation["label"]) => persist({ ...ann, label: ann.label === label ? "" : label }, ann);
+  const setGolden = (golden: Golden) => persist({ ...ann, golden: ann.golden === golden ? "" : golden }, ann);
   const toggleTag = (t: string) =>
     persist({ ...ann, tags: ann.tags.includes(t) ? ann.tags.filter((x) => x !== t) : [...ann.tags, t] }, ann);
   const undo = () => {
@@ -103,6 +190,9 @@ export function EvaluatePage() {
       if (id === traceId) {
         setAnn(a);
         savedNotes.current = a.notes;
+        savedSpatialNotes.current = JSON.stringify(a.spatial_notes ?? []);
+        savedLineNotes.current = JSON.stringify(a.line_notes ?? []);
+        savedVisualAnnotations.current = JSON.stringify(a.visual_annotations ?? EMPTY.visual_annotations);
       } else navigate({ to: "/evaluate/$evalName/$traceId", params: { evalName, traceId: id } });
       api.traces(evalName).then(setRows);
     });
@@ -121,13 +211,14 @@ export function EvaluatePage() {
     ["1", () => setLabel("pass")],
     ["2", () => setLabel("fail")],
     ["d", () => setLabel("defer")],
+    ["g", () => persist({ ...ann, golden: nextGolden(ann.golden) }, ann)],
     ["u", undo],
-    ["g", cycleGolden],
     ["n", (e) => { e.preventDefault(); notesRef.current?.focus(); }],
     ["mod+Enter", next],
     ["shift+/", () => setHelp((h) => !h)],
     ["Escape", () => setHelp(false)],
     ...TAG_KEYS.slice(0, tags.length).map((k, i) => [k, () => toggleTag(tags[i])] as [string, () => void]),
+    ...CRITERIA.map((c) => [c.hotkey, () => cycleCriterion(c.key)] as [string, () => void]),
   ]);
 
   if (!trace)
@@ -139,45 +230,66 @@ export function EvaluatePage() {
 
   const Renderer = rendererFor(trace.eval);
   const labeled = rows.filter((r) => r.label).length;
+  // group number = order of first appearance in the trace list (matches the groups table)
+  const groupOrder = rows.map((r) => r.group).filter((g, i, a): g is string => !!g && a.indexOf(g) === i);
+  const groupIndex = group ? groupOrder.indexOf(group.id) + 1 : 0;
   const g = trace.grader;
-  const sess = session.get();
-  const elapsed = Math.floor((Date.now() - sess.start) / 1000);
-  const over = elapsed > SESSION_MIN * 60;
 
   return (
     <>
       <Group justify="space-between" mb="xs">
         <Group>
-          <Button variant="subtle" size="xs" onClick={() => navigate({ to: "/", search: { eval: evalName } })}>
+          <Button variant="subtle" size="xs" onClick={() => navigate({ to: "/", search: { eval: evalName, view: undefined } })}>
             ← all traces
           </Button>
           <Title order={4}>
             Trace {idx + 1} / {rows.length} · <code>{trace.id}</code>
           </Title>
           <Text size="sm" c="dimmed">
-            {trace.model} · {trace.condition}
+            {trace.model} · {trace.condition}{trace.experiment ? <> · run <code>{trace.experiment}</code></> : null}
           </Text>
+          {group && (
+            <Group gap={4}>
+              <Badge
+                variant="outline"
+                style={{ cursor: "pointer", maxWidth: 260, textTransform: "none" }}
+                title={group.id}
+                onClick={() => navigate({ to: "/group/$evalName/$groupId", params: { evalName, groupId: group.id } })}
+              >
+                Group {groupIndex} · {group.id}
+              </Badge>
+              <Text size="xs" c="dimmed">output {group.siblings.indexOf(traceId) + 1} of {group.siblings.length} ·</Text>
+              {group.siblings.map((id, i) => (
+                <Button key={id} size="compact-xs" variant={id === traceId ? "filled" : "subtle"}
+                  onClick={() => navigate({ to: "/evaluate/$evalName/$traceId", params: { evalName, traceId: id } })}>
+                  {i + 1}
+                </Button>
+              ))}
+              <Button size="compact-xs" variant="light"
+                onClick={() => navigate({ to: "/group/$evalName/$groupId", params: { evalName, groupId: group.id } })}>
+                grade group
+              </Button>
+            </Group>
+          )}
         </Group>
         <Group>
-          <Text size="sm" c={over ? "red" : undefined}>
-            session: {sess.ids.length}/{SESSION_GOAL} · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} of {SESSION_MIN}:00
-          </Text>
-          <Button size="compact-xs" variant="subtle" onClick={() => { session.reset(); tick((x) => x + 1); }}>new session</Button>
-          <Text size="sm">{labeled} labeled</Text>
-          <Progress value={rows.length ? (100 * labeled) / rows.length : 0} w={200} />
+          <SessionBar evalName={evalName} labeled={labeled} />
+          <Text size="sm" c="dimmed">·</Text>
+          <Text size="sm">{labeled} / {rows.length} labeled</Text>
+          <Progress value={rows.length ? (100 * labeled) / rows.length : 0} w={160} />
         </Group>
       </Group>
 
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
           <Card withBorder>
-            <Renderer trace={trace} evalName={evalName} />
-            <Button variant="subtle" size="xs" mt="sm" onClick={() => setRaw((r) => !r)}>
-              {raw ? "▾" : "▸"} raw trace
-            </Button>
-            <Collapse in={raw}>
-              <Code block>{JSON.stringify(trace, null, 2)}</Code>
-            </Collapse>
+            <Renderer
+              trace={trace}
+              evalName={evalName}
+              spatialNotes={ann.spatial_notes}
+              onSpatialNotesChange={updateSpatialNotes}
+            />
+            <RawTracePanel trace={trace} lineNotes={ann.line_notes ?? []} onChange={updateLineNotes} />
           </Card>
         </Grid.Col>
 
@@ -198,6 +310,56 @@ export function EvaluatePage() {
               )}
             </Card>
 
+            {Object.keys(others).length > 0 && (
+              <Card withBorder>
+                <Group justify="space-between">
+                  <Text fw={600} size="sm">Teammates ({Object.keys(others).length})</Text>
+                  <Button size="compact-xs" variant="subtle" onClick={() => setShowOthers((s) => !s)}>
+                    {showOthers ? "hide" : ann.label ? "show" : "show (label yours first)"}
+                  </Button>
+                </Group>
+                <Collapse in={showOthers}>
+                  <Stack gap="xs" mt="xs">
+                    {Object.entries(others).map(([who, o]) => (
+                      <div key={who}>
+                        <Group gap={6} wrap="nowrap">
+                          <Text size="sm" fw={500}>{who}</Text>
+                          <LabelBadge label={o.label} />
+                          {o.golden && <GoldenBadge golden={o.golden} />}
+                          {CRITERIA.map((c) => {
+                            const v = o.visual_annotations?.[c.key];
+                            return v == null ? null : (
+                              <Badge key={c.key} size="xs" variant="light" color={v ? "green" : "red"}>{c.label}: {v ? "yes" : "no"}</Badge>
+                            );
+                          })}
+                        </Group>
+                        {o.tags.length > 0 && <Text size="xs" c="dimmed">tags: {o.tags.join(", ")}</Text>}
+                        {o.notes && <Text size="xs" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>{o.notes}</Text>}
+                      </div>
+                    ))}
+                  </Stack>
+                </Collapse>
+                {!showOthers && <Text size="xs" c="dimmed" mt={4}>Hidden so their call does not anchor yours.</Text>}
+              </Card>
+            )}
+
+            <Card withBorder>
+              <Text fw={600} size="sm" mb="xs">Criteria (yes / no)</Text>
+              <Stack gap="sm" mt="sm">
+                {CRITERIA.map((c) => (
+                  <BinaryField
+                    key={c.key}
+                    label={c.label}
+                    hotkey={c.hotkey}
+                    question={c.question}
+                    value={ann.visual_annotations?.[c.key]}
+                    onChange={(v) => setCriterion(c.key, v)}
+                  />
+                ))}
+              </Stack>
+              <Text size="xs" c="dimmed" mt="xs">Key cycles yes → no → clear · auto-saves</Text>
+            </Card>
+
             <Card withBorder>
               <Text fw={600} size="sm" mb="xs">
                 Your label
@@ -214,15 +376,17 @@ export function EvaluatePage() {
                 </Button>
               </Group>
 
-              <Group gap="xs" mt="sm">
-                <Button size="xs" variant={ann.golden === "must_pass" ? "filled" : "light"} color="green" onClick={() => persist({ ...ann, golden: ann.golden === "must_pass" ? "" : "must_pass" }, ann)}>
+              <Group gap="xs" mt="sm" align="center">
+                <Text size="xs" c="dimmed"><Kbd mr={4}>G</Kbd>golden set:</Text>
+                <Button size="compact-xs" color="yellow" variant={ann.golden === "must_pass" ? "filled" : "outline"} onClick={() => setGolden("must_pass")}>
                   must pass
                 </Button>
-                <Button size="xs" variant={ann.golden === "must_fail" ? "filled" : "light"} color="red" onClick={() => persist({ ...ann, golden: ann.golden === "must_fail" ? "" : "must_fail" }, ann)}>
+                <Button size="compact-xs" color="orange" variant={ann.golden === "must_fail" ? "filled" : "outline"} onClick={() => setGolden("must_fail")}>
                   must fail
                 </Button>
-                <Text size="xs" c="dimmed"><Kbd>G</Kbd> cycles · adds it to the golden set</Text>
+                {ann.golden && <GoldenBadge golden={ann.golden} />}
               </Group>
+              <Text size="xs" c="dimmed" mt={2}>Mark clear-cut examples. Every evaluator must get these right.</Text>
 
               <Text fw={600} size="sm" mt="md" mb={4}>
                 Failure modes
@@ -293,9 +457,10 @@ export function EvaluatePage() {
               ["← / →", "previous / next trace"],
               ["J", "next unlabeled trace"],
               ["1 / 2 / D", "pass / fail / defer (press again to clear)"],
+              ["G", "golden set: must pass → must fail → clear"],
               ["U", "undo last label or tag change"],
-              ["G", "cycle must pass / must fail / none (golden set)"],
               ["Q W E R T Y", "toggle failure-mode tags"],
+              [CRITERIA.map((c) => c.hotkey.toUpperCase()).join(" "), "criteria: yes → no → clear"],
               ["N", "focus notes (Esc to leave)"],
               ["Ctrl+Enter", "save and next"],
               ["?", "toggle this guide"],

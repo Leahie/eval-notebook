@@ -2,7 +2,7 @@
 
 Minimal annotation and review tool for our hackathon eval, following the AI Evals FAQ (pp. 41-46):
 see each output in its native form, label Pass / Fail / Defer with hotkeys, write notes, tag failure
-modes, and measure how often the auto-grader agrees with you.
+modes, pin notes to locations in DoubleRead images, and measure how often the auto-grader agrees with you.
 
 Started from Isaac Flath's FastAPI + React template:
 https://github.com/ai-evals-course/isaac-fasthtml-workshop/tree/main/fastapi_react_app
@@ -25,6 +25,33 @@ npm run dev                            # open http://localhost:5173
 
 Single-port option for the demo: `cd frontend; npm run build`, then just `python backend.py` and open http://localhost:8000.
 
+## Several people at once
+
+Everyone labels on **one** server; each person picks a name on first visit (top-right badge changes it). Labels, notes,
+progress, undo and the session timer are kept per name, and Stats has an annotator picker plus an
+**inter-annotator agreement** card (percent agreement, Cohen's kappa, per-criterion agreement, the disagreements).
+
+```powershell
+# host (one laptop): build once, then run. It prints the address teammates use.
+cd frontend; npm run build; cd ..
+python backend.py
+#   eval-notebook: open http://localhost:8000  ·  teammates on this network: http://192.168.1.23:8000
+```
+
+- **Same Wi-Fi:** teammates open the printed `http://<ip>:8000`. On Windows, allow Python through the firewall when asked
+  (or `New-NetFirewallRule -DisplayName eval-notebook -Direction Inbound -LocalPort 8000 -Protocol TCP -Action Allow`).
+- **Not on the same network:** on the host run `cloudflared tunnel --url http://localhost:8000` (or `ngrok http 8000`) and share the
+  URL it prints. Anyone with the link can label, so share it only with the team.
+- Writes go to one `labels.sqlite` in WAL mode; concurrent saves are fine at this scale. Tags and the experiments log are shared
+  files (last write wins).
+- Everyone can label the **same** trace; each person's row is kept separately. The traces table has a **Team** column
+  (who else labeled it, coloured by their verdict) and filters **team-disagree** (humans differ) and **nobody-yet**
+  (no one has labeled it). On a trace page the **Teammates** card is collapsed until you click it, so their call does not
+  anchor yours: label first, then compare.
+- Suggested split: everyone labels the same first 20 to 30 traces (for agreement and calibration), then use **nobody-yet**
+  to divide the rest.
+  `EVAL_HOST` / `EVAL_PORT` override the bind address and port.
+
 ## Load data
 
 Each eval lives in `data/<eval>/traces.jsonl` (one JSON trace per line; see PLAN.md 4.1). Adapters make them:
@@ -36,16 +63,27 @@ python adapters/doubleread.py --samples path/to/v2_samples.json
 
 Re-running an adapter is safe: labels are stored separately by trace id in `data/<eval>/labels.sqlite`.
 
-## Minimal eval loop
+Generation runs from `doubleread-dev/generate.py --review-app ..\eval-notebook` write straight into `data/<eval>/`
+(one eval folder per run, e.g. `doubleread-b01-x100`). Each trace may carry `experiment` (the run name); ids look like
+`<experiment>:<id>`. Before the first session, reorder so the first 30 traces are varied:
 
-1. Generate traces. For DoubleRead, `doubleread-dev/generate.py` writes them straight into `data/`. For voice, run `adapters/voice.py`.
-2. Optional: `python adapters/sample.py --eval voice --n 100` reorders traces round-robin over item x condition x model, so the first 30 are as varied as possible.
-3. Review: press **Start reviewing**. The header shows the session goal (30 labeled) and a 30-minute timer, and **new session** resets both.
-   Label pass/fail, write notes, and once failure modes are clear, add them as tags.
-   Mark traces that must always pass or must always fail with **G**. They form the golden set (**Golden set** link downloads `<eval>_golden.jsonl`).
-4. **Experiments** page: each run gets its counts, top failure modes, and a learnings box. **Copy summary** gives Markdown to share.
-5. **Stats** page: auto-grader vs your labels (agreement, kappa, confusion matrix, disagreements).
-6. Change the prompt, model or grader, then re-run with a new experiment name and repeat.
+```powershell
+python adapters/sample.py data/doubleread-b01-x100/traces.jsonl --first 30
+```
+
+## The loop (what the tool is for)
+
+1. **Start session** on a trace page: 30-minute timer, 30-trace goal, shown in the header.
+2. Label pass / fail, write a note on every fail, pin notes on the image, or open **▸ raw trace** and click a line
+   of the JSON to comment on it. Press **G** on clear-cut cases to add them to
+   the **golden set** (must pass / must fail).
+3. After 20 to 30 traces, paste the notes into Claude, get 4 to 6 failure modes, add them as tags, re-tag.
+4. **Stats** shows grader vs human agreement and kappa. **Experiments** is where you write what changed and what you learned;
+   **Copy Markdown summary** gives one paste (stats + learnings) for the team.
+5. Change one thing, re-run generation into a new eval folder, repeat.
+
+Exports: `/api/export/<eval>` (labels CSV), `/api/export-groups/<eval>` (group grades CSV),
+`/api/golden/<eval>` (golden set as JSONL with `expected`, for evaluator regression checks), `/api/summary/<eval>` (Markdown).
 
 ## Hotkeys (press ? on a trace)
 
@@ -54,12 +92,38 @@ Re-running an adapter is safe: labels are stored separately by trace id in `data
 | ← / → | previous / next trace |
 | J | next unlabeled |
 | 1 / 2 / D | pass / fail / defer (press again to clear) |
+| G | golden set: must pass → must fail → clear |
 | U | undo |
-| G | cycle must pass / must fail / none (golden set) |
 | Q W E R T Y | toggle failure-mode tags |
+| Z / X | binary criteria (metaphor clear / aesthetic): yes → no → clear |
+
+## Groups (several outputs for one prompt)
+
+When an agent generates e.g. 3 graphics for the same prompt, those traces form a **group**. The group id is
+the trace's `group` field, else `meta.group`, `meta.item`, or `input.brief` / `input.prompt` (so the voice
+items and DoubleRead briefs group automatically). The index page gets a **traces | groups** toggle; a group
+page shows all outputs side by side with their per-trace labels, and grades the set on a binary rubric
+(`GROUP_CRITERIA` in `frontend/src/criteria.ts`: variety, all on brief, one is shippable) plus a
+**best output** pick. Group grades live in `group_labels` in the same sqlite file; `/api/export-groups/<eval>` is the CSV.
+
+| Key (group page) | Action |
+|---|---|
+| ← / → · J | previous / next group · next ungraded |
+| 1 … N | pick the best output (again to clear) |
+| Z X C | group rubric: yes → no → clear |
+| U · N · Ctrl+Enter · ? | undo · notes · save and next · hotkey guide |
 | N | focus notes (Esc leaves) · Ctrl+Enter = next |
 | Voice: A / B / F / Space | play clip A / clip B / flat take / pause |
 | DoubleRead: M | thumbnail size |
+
+On DoubleRead traces, click either image to add a numbered note pin. Pins store normalized image
+coordinates (0–1) and remain attached to the same location when the image is resized. The composition
+and pivot-removed ablation have separate pins; pinned notes are included in label storage and CSV export.
+
+**Line comments on the raw trace.** "▸ raw trace" on the trace page shows the trace JSON with line numbers. Click a
+line number to write a comment on that line (for example on a layer in the spec, the grader's reason, or the model's
+intention). Comments are saved as `line_notes` (`[{line, text, note}]`, with the line's text kept so a comment still
+reads if the trace is regenerated) in the label and the CSV; traces with comments count as "has notes".
 
 ## Where things are
 

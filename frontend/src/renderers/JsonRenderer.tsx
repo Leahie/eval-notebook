@@ -1,5 +1,9 @@
 import { Code, Text } from "@mantine/core";
-import type { RendererProps } from ".";
+import type { PreviewProps, RendererProps } from ".";
+
+export function JsonPreview({ trace }: PreviewProps) {
+  return <Code block style={{ maxHeight: 240, overflow: "auto" }}>{JSON.stringify(trace.output, null, 2)}</Code>;
+}
 
 export function JsonRenderer({ trace }: RendererProps) {
   return (

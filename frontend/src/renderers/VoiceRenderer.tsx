@@ -1,8 +1,23 @@
 import { useRef } from "react";
 import { Badge, Group, Paper, SimpleGrid, Stack, Text, Tooltip } from "@mantine/core";
 import { useHotkeys } from "@mantine/hooks";
-import type { RendererProps } from ".";
+import type { PreviewProps, RendererProps } from ".";
 import { mediaUrl } from "../api";
+
+// Compact: the two clips and their target words, for the group view.
+export function VoicePreview({ trace, evalName }: PreviewProps) {
+  const clips: Clip[] = trace.output?.clips ?? [];
+  return (
+    <Stack gap={4}>
+      {clips.map((c) => (
+        <div key={c.label}>
+          <Text size="xs">Clip {c.label} · target <b>{c.target}</b> · loudest: {c.top_word}</Text>
+          {c.audio && <audio src={mediaUrl(evalName, c.audio)} controls style={{ width: "100%" }} />}
+        </div>
+      ))}
+    </Stack>
+  );
+}
 
 interface Clip {
   label: string;

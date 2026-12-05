@@ -1,6 +1,9 @@
 # eval-notebook: plan for a minimal annotation and review tool
 
 Status: BUILT (Dec 5, see README.md). Revision 2 (Dec 5 2026): **FastAPI + React**, at lz's request.
+Revision 3 (Dec 5 2026, later): added binary criteria instead of 1-5 scales, groups (N outputs per prompt, graded on a
+group rubric + best pick), golden-set marks (G), session goal + timer, Experiments page + Markdown summary, and
+`adapters/sample.py`. See `EVAL_PLAN.md` for how these fit the loop.
 
 ## 1. What we are building (from the AI Evals FAQ, pp. 41-46)
 

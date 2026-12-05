@@ -1,52 +1,58 @@
-"""Pick a diverse review sample from data/<eval>/traces.jsonl and order it so the first 30 cover the most ground.
+"""Reorder data/<eval>/traces.jsonl so the first N traces are as varied as possible.
 
-Diversity = round-robin over strata (default: item x condition x model). Traces from each stratum are shuffled,
-then dealt one per stratum in turn, so trace 1..k spans k different strata before any stratum repeats.
+The FAQ says to start with diverse traces: the first 30 you label should cover different prompts,
+models, conditions and grader verdicts, not 30 of the same thing. This greedily picks, at each step,
+the trace whose feature values have been seen least so far (round-robin across every feature at once).
+Features: group (prompt), model, condition, experiment, grader pass/fail, and every meta.* value.
 
-  python adapters/sample.py --eval voice --n 100                 # rewrites data/voice/traces.jsonl in that order
-  python adapters/sample.py --eval voice --n 100 --strata meta.item,condition --experiment el_full
-Original order is kept in traces.full.jsonl, and labels are untouched (they are keyed by trace id).
+Labels are keyed by trace id, so reordering never loses them.
+
+Usage:
+  python adapters/sample.py data/doubleread/traces.jsonl             # reorder in place
+  python adapters/sample.py data/doubleread/traces.jsonl --first 30  # only the first 30 are optimized
+  python adapters/sample.py data/doubleread/traces.jsonl --seed 1    # tie-break order
 """
-import argparse, json, random, shutil
-from collections import defaultdict
+import argparse, json, random
+from collections import Counter
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--eval", required=True)
-ap.add_argument("--n", type=int, default=100)
-ap.add_argument("--strata", default="meta.item,condition,model", help="comma-separated fields; dots go into nested dicts")
-ap.add_argument("--experiment", default=None, help="only sample traces from this experiment")
+ap.add_argument("traces")
+ap.add_argument("--first", type=int, default=30, help="how many leading traces to optimise for variety (rest keep order)")
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--out", help="write here instead of in place")
 a = ap.parse_args()
 
-d = Path("data") / a.eval
-full = d / "traces.full.jsonl"
-if not full.exists():
-    shutil.copyfile(d / "traces.jsonl", full)
-traces = [json.loads(l) for l in full.read_text(encoding="utf-8").splitlines() if l.strip()]
-pool = [t for t in traces if not a.experiment or t.get("experiment") == a.experiment]
+path = Path(a.traces)
+traces = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-def get(t, field):
-    for k in field.split("."):
-        t = t.get(k) if isinstance(t, dict) else None
-    return str(t)
+def features(t: dict) -> list[tuple[str, str]]:
+    meta, inp, grader = t.get("meta") or {}, t.get("input") or {}, t.get("grader") or {}
+    group = t.get("group") or meta.get("group") or meta.get("item") or inp.get("brief") or inp.get("prompt")
+    f = [("group", str(group)), ("model", str(t.get("model"))), ("condition", str(t.get("condition"))),
+         ("experiment", str(t.get("experiment"))), ("grader", str(grader.get("pass")))]
+    f += [(f"meta.{k}", str(v)) for k, v in meta.items() if k not in ("group", "item")]
+    return f
 
 
 rng = random.Random(a.seed)
-groups = defaultdict(list)
-for t in pool:
-    groups[tuple(get(t, f) for f in a.strata.split(","))].append(t)
-keys = list(groups)
-rng.shuffle(keys)
-for k in keys:
-    rng.shuffle(groups[k])
-picked = []
-while len(picked) < min(a.n, len(pool)):
-    for k in keys:
-        if groups[k] and len(picked) < a.n:
-            picked.append(groups[k].pop())
-(d / "traces.jsonl").write_text("\n".join(json.dumps(t) for t in picked) + "\n", encoding="utf-8")
-print(f"{len(picked)} of {len(pool)} traces from {len(keys)} strata -> {d / 'traces.jsonl'} (all traces kept in {full.name})")
-if len(pool) < a.n:
-    print(f"note: only {len(pool)} traces available; generate more to reach {a.n}")
+remaining = traces[:]
+rng.shuffle(remaining)
+seen: Counter = Counter()
+picked: list[dict] = []
+while remaining and len(picked) < a.first:
+    # score = how often this trace's feature values were already picked; lowest wins
+    best = min(remaining, key=lambda t: sum(seen[f] for f in features(t)))
+    picked.append(best)
+    seen.update(features(best))
+    remaining.remove(best)
+picked_ids = {t["id"] for t in picked}
+rest = [t for t in traces if t["id"] not in picked_ids]   # original order for the tail
+
+out = Path(a.out) if a.out else path
+out.write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in picked + rest) + "\n", encoding="utf-8")
+cov = Counter(k for t in picked for k, _ in features(t))
+distinct = {k: len({v for t in picked for kk, v in features(t) if kk == k}) for k in cov}
+print(f"wrote {len(picked) + len(rest)} traces to {out}; first {len(picked)} cover: " +
+      ", ".join(f"{k}={n}" for k, n in sorted(distinct.items())))

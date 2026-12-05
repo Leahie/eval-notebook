@@ -34,6 +34,8 @@ for s in specs:
         "id": f"{a.experiment}:{s['id']}",
         "experiment": a.experiment,
         "eval": "doubleread",
+        # outputs for the same prompt share a group (graded together: variety, best pick)
+        "group": s.get("group") or s.get("brief"),
         "model": s.get("model", "unknown"),
         "condition": s.get("condition", "invent"),
         "summary": f"{s.get('brief', '')}  [{' + '.join(s.get('concepts', []))}]",

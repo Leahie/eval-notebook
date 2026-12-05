@@ -16,8 +16,10 @@ measure the grader against the human labels, share what we learned, repeat. Poli
 | Piece | Where | Status |
 |---|---|---|
 | Generator: Claude composes a DoubleRead poster, then render, pivot ablation, blind decode, grade | `doubleread-dev/generate.py` (logic in `drlib.py`) | Built. Has not made real API calls yet. |
-| Review tool: FastAPI + React, hotkeys, notes, failure tags, grader-vs-human stats | `eval-notebook/` (`README.md` explains how to run it) | Built and checked locally |
-| Session goal (30 traces) + 30-minute timer, must-pass / must-fail marks (golden set), Experiments page with learnings + Markdown summary | `eval-notebook/` | Built |
+| Review tool: FastAPI + React, hotkeys, notes, failure tags, image pin notes, grader-vs-human stats | `eval-notebook/` (`README.md` explains how to run it) | Built and checked locally |
+| Binary criteria per output (metaphor clear, aesthetic; keys Z X) with a "pass all" rate | `eval-notebook/frontend/src/criteria.ts` | Built |
+| Groups: the N outputs for one prompt shown side by side, graded on a group rubric (variety, all on brief, one shippable) plus a best pick | `eval-notebook/` (traces / groups toggle) | Built |
+| Session goal (30 traces) + 30-minute timer, must-pass / must-fail marks (golden set, key G), Experiments page with learnings + Markdown summary | `eval-notebook/` | Built |
 | Sampler that orders traces so the first 30 are varied | `eval-notebook/adapters/sample.py` | Built |
 
 Both folders live next to each other in `frontier-hackathon/`.
@@ -48,7 +50,7 @@ python backend.py          # open http://localhost:8000, choose "doubleread-b01-
 - [ ] About 100 traces show up in the tool under `doubleread-b01-x100`.
 - [ ] One 30-minute session: at least 30 traces labeled pass/fail, with a note on every fail.
 - [ ] 4 to 6 failure modes written as tags (have Claude group your notes), then the 30 traces re-tagged.
-- [ ] Clear must-pass and must-fail examples marked with **G**.
+- [ ] Clear must-pass and must-fail examples marked with **G** (download them from the "Golden set" link).
 - [ ] Learnings written on the Experiments page, and the summary copied to the team.
 - [ ] The Stats page shows agreement and kappa between our grader and the human labels.
 
@@ -80,6 +82,8 @@ Target: 100 to 200 labeled examples per failure mode, plus must-pass and must-fa
 
 - Trace format: one JSON object per line in `eval-notebook/data/<eval>/traces.jsonl`. The fields are listed in `eval-notebook/PLAN.md` section 4.1.
   Each trace carries `experiment` (the run name), and ids look like `<experiment>:<id>`.
+- Several outputs for one prompt: give them the same `group` (the adapter uses the brief). The tool then shows a groups view.
+- Experiments log is `data/<eval>/experiments.json` (commit it: it is the shared record). Labels and golden marks stay in sqlite.
 - Labels live in `data/<eval>/labels.sqlite`, keyed by trace id, so re-running generation never wipes labels.
 - Don't commit `data/*/media` or `labels.sqlite` (they are in `.gitignore`).
 - Keep the review tool minimal. Add a feature only when the review itself is slowed down without it.
