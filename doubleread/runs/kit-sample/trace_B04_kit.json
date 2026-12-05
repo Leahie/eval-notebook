@@ -51,7 +51,7 @@
    "i": 1,
    "kind": "message",
    "role": "user",
-   "text": "Brief: \"Poster for a documentary about a lighthouse keeper's last night.\". Invent a visual blend for it: one form (the pivot) that reads as two different things at once and says something about the brief. Avoid the most obvious stock icon. Start with thumbnails."
+   "text": "Brief: \"Poster for a documentary about a lighthouse keeper's last night.\". Make a REPLACEMENT visual metaphor for it: choose an object B whose usual place is easy to recognize, draw that place (its setting) but leave B out, and put a different object A exactly where B belongs, so the viewer sees A and infers B from the slot. A in B's place must say something about the brief. Do not draw B, do not merge A and B into one hybrid, and do not put them side by side. Avoid the most obvious stock image. Start with thumbnails."
   },
   {
    "i": 2,

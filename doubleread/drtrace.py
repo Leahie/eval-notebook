@@ -90,7 +90,8 @@ class Recorder:
                                               "budget": {"max_renders": max_renders}, "note": note},
                   "steps": self.steps}
         self.message("system", system_text if system_text is not None else drlib.STAGED_SYSTEM + drlib.STAGED_VERSIONS.get(system_version, ""))
-        self.message("user", drlib.STAGED_USER.format(brief=brief))
+        user_t = drlib.STAGED_USER if system_version == "v4_staged" else drlib.REPLACE_USER  # log the user prompt the composer actually got
+        self.message("user", user_t.format(brief=brief))
 
     # ---- messages
     def message(self, role: str, text: str):
