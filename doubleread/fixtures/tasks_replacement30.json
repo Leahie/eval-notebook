@@ -1,0 +1,38 @@
+{
+ "_doc": "30 replacement-metaphor tasks = the first 30 briefs in generate.py's seeded review order (seed 7), so they span all domains and difficulties. B04 = test task.",
+ "ids": [
+  "B08",
+  "B13",
+  "B16",
+  "B11",
+  "B05",
+  "B25",
+  "B06",
+  "B15",
+  "B22",
+  "B33",
+  "B01",
+  "B31",
+  "B09",
+  "B20",
+  "B32",
+  "B24",
+  "B28",
+  "B14",
+  "B29",
+  "B23",
+  "B07",
+  "B17",
+  "B30",
+  "B19",
+  "B12",
+  "B04",
+  "B18",
+  "B27",
+  "B03",
+  "B02"
+ ],
+ "test": [
+  "B04"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "_doc": "One sample task run by hand by Claude in the project thread, acting as the composer, using the same look sheet and geometry report that drlib.compose_loop gives a model. Not an API run; no decode scores.",
+ "brief": "Poster for a documentary about a lighthouse keeper's last night.",
+ "pipelines": {
+  "A_oneshot": {"spec": "A_oneshot.json", "notes": "Written in one go without seeing the render. Geometry report afterwards: 'drips: NOT VISIBLE' (white on the white tower), the flame floats 6 px above the tower, and there is no lantern room or gallery, so the lighthouse reading rests on stripes alone."},
+  "B_loop": {
+   "idea": {"a": "lighthouse", "b": "candle", "shape": "cylinder with a light on top", "mapping": "the whole candle maps onto the tower; the flame is the lantern room",
+            "cues_a": ["painted stripes", "gallery rail under the lantern"], "cues_b": ["flame shape", "wax running down and pooling"]},
+   "rounds": [
+    {"spec": "A_oneshot.json", "first_look": "A striped tower with a white leaf shape above it and a grey beam to the right.",
+     "problems": ["drips not visible (same value as tower)", "flame floats; nothing joins it to the tower", "no lantern room, so 'lighthouse' is weak", "beam comes out of the side of the flame"]},
+    {"spec": "B_r2.json", "first_look": "A white candle standing in a pool of wax on a rock, with a small temple inside the flame and light rays behind.",
+     "problems": ["candle now dominates; lighthouse needs its gallery rail", "drips read as bumpy shoulders, not runs", "flame still joined only by its tip"]},
+    {"spec": "B_r3.json", "first_look": "(after adding the gallery) report said 'gallery: NOT VISIBLE': dark rail on the dark sky. Changed it to mid value.",
+     "problems": ["gallery invisible (value 0 on background 0), caught only by the geometry report", "drips still inside the outline"]},
+    {"spec": "B_r4.json", "first_look": "A striped lighthouse with a railed gallery whose lantern is a candle flame, wax pooling at its base.",
+     "problems": ["drips still faint: they need to cross the stripes or break the outline more", "stopped here for the demo"]}
+   ]
+  },
+  "C_layer_by_layer": {"image": "C_build.png", "notes": "What an incremental builder (SketchAgent / Render-in-the-Loop style) would see after each layer of the final B scene. More calls, and the Render-in-the-Loop paper reports little gain for off-the-shelf models without training, so B is the default."}
+ }
+}

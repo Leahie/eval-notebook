@@ -1,0 +1,84 @@
+{
+ "intention": "A lighthouse that is also a candle on its last night: the lantern room sits inside the flame above a dark gallery rail, wax runs down the striped tower in drops and pools over the rock.",
+ "concepts": [
+  "lighthouse",
+  "candle"
+ ],
+ "pivot": [
+  "flame",
+  "lantern"
+ ],
+ "canvas": {
+  "w": 160,
+  "h": 300
+ },
+ "background": 0,
+ "layers": [
+  {
+   "id": "beam",
+   "kind": "flat",
+   "v": 1,
+   "d": "M80 62 L0 30 L0 96 Z M80 62 L160 30 L160 96 Z"
+  },
+  {
+   "id": "sea",
+   "kind": "flat",
+   "v": 1,
+   "d": "M0 262 H160 V300 H0 Z"
+  },
+  {
+   "id": "rock",
+   "kind": "flat",
+   "v": 0,
+   "d": "M20 262 C40 248 120 248 140 262 L150 282 H10 Z"
+  },
+  {
+   "id": "pool",
+   "kind": "flat",
+   "v": 2,
+   "d": "M38 258 C50 246 110 246 122 258 C112 264 48 264 38 258 Z"
+  },
+  {
+   "id": "tower",
+   "kind": "flat",
+   "v": 2,
+   "d": "M60 112 H100 L104 254 H56 Z"
+  },
+  {
+   "id": "stripe1",
+   "kind": "flat",
+   "v": 1,
+   "d": "M58 150 H102 V166 H58 Z"
+  },
+  {
+   "id": "stripe2",
+   "kind": "flat",
+   "v": 1,
+   "d": "M57 200 H103 V216 H57 Z"
+  },
+  {
+   "id": "drips",
+   "kind": "flat",
+   "v": 2,
+   "d": "M57 112 H63 V136 A4.5 4.5 0 1 1 57 138 Z M97 112 H103 V172 A4.5 4.5 0 1 1 97 174 Z M76 112 H81 V124 A3 3 0 1 1 76 125 Z"
+  },
+  {
+   "id": "gallery",
+   "kind": "flat",
+   "v": 1,
+   "d": "M50 102 H110 V108 H50 Z M54 96 H56 V102 H54 Z M64 96 H66 V102 H64 Z M94 96 H96 V102 H94 Z M104 96 H106 V102 H104 Z M50 94 H110 V96 H50 Z"
+  },
+  {
+   "id": "flame",
+   "kind": "flat",
+   "v": 2,
+   "d": "M80 16 C98 44 102 80 80 104 C58 80 62 44 80 16 Z"
+  },
+  {
+   "id": "lantern",
+   "kind": "flat",
+   "v": 0,
+   "d": "M70 70 H90 V73 H70 Z M72 73 H74 V96 H72 Z M79 73 H81 V96 H79 Z M86 73 H88 V96 H86 Z M68 96 H92 V100 H68 Z M74 62 L80 54 L86 62 Z"
+  }
+ ]
+}

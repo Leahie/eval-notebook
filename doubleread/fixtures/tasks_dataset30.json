@@ -1,0 +1,38 @@
+{
+ "_doc": "30 dataset-derived replacement tasks (D-series, from briefs_dataset.json): D01 + 29 more from a seed-7 shuffle. D01 = test task.",
+ "ids": [
+  "D01",
+  "D22",
+  "D32",
+  "D15",
+  "D16",
+  "D11",
+  "D43",
+  "D12",
+  "D17",
+  "D25",
+  "D42",
+  "D38",
+  "D40",
+  "D27",
+  "D09",
+  "D44",
+  "D20",
+  "D13",
+  "D37",
+  "D23",
+  "D28",
+  "D36",
+  "D19",
+  "D02",
+  "D30",
+  "D18",
+  "D29",
+  "D08",
+  "D39",
+  "D31"
+ ],
+ "test": [
+  "D01"
+ ]
+}

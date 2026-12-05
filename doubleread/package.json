@@ -1,0 +1,7 @@
+{
+  "name": "doubleread-dev",
+  "private": true,
+  "type": "module",
+  "description": "Runs vendor/v2_render.js (the same renderer as the sandbox and the review tool) under Node.",
+  "dependencies": { "@napi-rs/canvas": "^1.2.1" }
+}

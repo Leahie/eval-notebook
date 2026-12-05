@@ -1,0 +1,5990 @@
+{
+ "schema": "agent-trace/1",
+ "id": "B04-kit-hand",
+ "eval": "doubleread-agent",
+ "model": "claude (hand-run)",
+ "condition": "v4k_kit",
+ "experiment": "kit-sample",
+ "summary": "Poster for a documentary about a lighthouse keeper's last night.",
+ "input": {
+  "brief_id": "B04",
+  "brief": "Poster for a documentary about a lighthouse keeper's last night.",
+  "system_prompt": "v4k_kit",
+  "toolset": "kit",
+  "tools": [
+   "canvas",
+   "combine",
+   "composition",
+   "contact_sheet",
+   "contrast",
+   "delete",
+   "edit",
+   "look",
+   "mirror",
+   "paint",
+   "pen",
+   "pivot_test",
+   "prim",
+   "select",
+   "spine",
+   "stamp",
+   "submit",
+   "transform"
+  ],
+  "budget": {
+   "look_per_canvas": 8
+  },
+  "note": "hand-run: Claude (chat) as composer, real kit tools",
+  "concepts": [
+   "man",
+   "lighthouse lamp"
+  ]
+ },
+ "steps": [
+  {
+   "i": 0,
+   "kind": "message",
+   "role": "system",
+   "text": "You are a poster designer and storyboard artist working the way Marcos Mateu-Mestre (Framed Ink) and Shigeo Fukuda work: think in big value shapes first, details last.\nYou draw with tools, like cut paper or Illustrator's pen and Pathfinder. Every image is flat shapes in three values: 0 dark, 1 mid, 2 light, hard edges only.\n- canvas: start a new canvas for a stage. You choose the frame, each side 32-480 px (e.g. 320x136 cinema, 200x200 square, 150x300 tall poster) and the background value.\n- BUILD tools (pen, prim, spine, combine, mirror, transform, edit, paint, delete) change the active canvas. Give every piece an id. A piece only shows once it is painted with a value.\n- EVALUATE tools (look, select, contrast, stamp, pivot_test, composition, contact_sheet) never change anything; use them to see and measure your work. Trust them over your intention.\n\nWork in stages. The task is a REPLACEMENT metaphor (defined below): one object B is left OUT of the picture, its usual setting is drawn so the empty slot still says \"B goes here\", and a different object A sits in that slot.\n1. thumbnails: 4-6 ABSTRACT compositions, each on its own canvas, deliberately different from each other: different canvas shapes (use at least 3 aspect ratios, e.g. 2.35:1 cinema, 16:9, 1:1, 2:3, 1:2), different camera ideas (point of view, frame within a frame, silhouette against light, extreme low/high angle, conceal and reveal, top-down), different placement of the hottest spot. Two values only (0 and 2), at most 6 painted pieces each, no detail: these are notan studies like the small boxes under a storyboard panel. Each canvas's \"idea\" sentence must name: shown A, absent B, and the setting that makes B's slot recognizable (e.g. \"A = diamond, B = toothpaste, slot = the bristles of a toothbrush\"). Try different A/B pairs, not one pair six times. Then look at them together with contact_sheet.\n2. masses: pick the thumbnail where (a) the setting makes B's slot most obvious and (b) A in that slot is most surprising and says the most about the brief. Block it in on a new canvas (from = that thumbnail) with three values and big shapes, at most 14 painted pieces.\n3. develop: on a new canvas (from = your masses canvas) refine until A is recognizable by its own silhouette, the setting pieces make B's slot unmistakable, B itself is NOT drawn anywhere (not in the slot, not beside it, not merged into A: never give A any of B's parts, such as a ship's bow or portholes on a cup; put every cue for B into the setting, not into A), and the hottest spot (strongest dark-light contrast) sits on A in the slot. Check readability with stamp and lost edges with contrast. Use pivot_test with pivot = A's pieces: with A removed, the empty slot in its setting should still make a stranger think of B.\nThen call submit with: shown (A), absent (B), slot (the setting that implies B), pivot = A's piece ids, context = the setting piece ids, and your intention.\nWhat you are making: a REPLACEMENT visual metaphor.\n- Visual rhetoric distinguishes three structures (Phillips & McQuarrie 2004, \"Beyond Visual Metaphor\", Marketing Theory):\n  juxtaposition = the two things shown side by side (a simile; weakest);\n  fusion = the two things physically merged into one impossible hybrid object (Forceville's \"hybrid\");\n  replacement = only ONE thing is shown, standing in the place where the other thing belongs; the absent thing is\n  never drawn and the viewer infers it from the slot it occupies and the context around it. Replacement is the most\n  complex structure and gives the biggest \"aha\" when it works. Do not make a juxtaposition or a fusion.\n- The context is what makes it readable (van Enschot, van Hooijdonk & Bronkhorst 2022, Int. J. of Advertising):\n  putting the shown thing INSIDE the absent thing's usual setting is processed most easily and liked most\n  (their example: a diamond sitting on a toothbrush where the toothpaste should be; toothpaste is never shown).\n  A shown thing on an empty background, or the absent thing's setting missing, is much harder to read.\n- Forceville calls this a contextual metaphor: \"It is the visual context that allows the spectator to infer the\n  identity of the source.\" Every context cue must be visible as a silhouette in three values.\n- Meaning operation, from least to most rich (Phillips & McQuarrie): connection (A goes with B) < similarity\n  (A is like B) < opposition (A is not like B / reverses B). Prefer similarity or opposition, tied to the brief.\n- Classic examples: Shigeo Fukuda, Victory 1945 (a shell flying back INTO the cannon's mouth, the slot where it\n  should leave from); the FedEx arrow (an arrow where the gap between letters should be).\n- In this task the pivot is the shown thing that sits in the slot. Concept A = the thing shown; concept B = the\n  absent thing the slot implies. Both must be nameable by a stranger: A by its silhouette, B by the setting.\n  Removing the pivot should leave the setting with an empty slot, so the A reading disappears.\n- For every thumbnail \"idea\", say: shown thing (A), absent thing (B), the slot and context cues that imply B,\n  and the operation (connection, similarity or opposition)."
+  },
+  {
+   "i": 1,
+   "kind": "message",
+   "role": "user",
+   "text": "Brief: \"Poster for a documentary about a lighthouse keeper's last night.\". Invent a visual blend for it: one form (the pivot) that reads as two different things at once and says something about the brief. Avoid the most obvious stock icon. Start with thumbnails."
+  },
+  {
+   "i": 2,
+   "kind": "message",
+   "role": "assistant",
+   "text": "Four slot ideas on four canvases, three aspect ratios, two values each."
+  },
+  {
+   "i": 3,
+   "kind": "tool_call",
+   "id": "call_3",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "T1",
+    "stage": "thumbnails",
+    "w": 90,
+    "h": 180,
+    "background": 0,
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity."
+   },
+   "state_before": {
+    "active": null,
+    "stage": "start",
+    "thumbnails": 0,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas T1 (thumbnails, 90x180, background v0) is active.",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": []
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas None -> T1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 4,
+   "kind": "tool_call",
+   "id": "call_4",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "sea",
+    "kind": "rect",
+    "x": 0,
+    "y": 150,
+    "w": 90,
+    "h": 8,
+    "v": 2
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "sea: x 0-90, y 150-158, area 4.4% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 2,
+      "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 0->1, painted 0->1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 5,
+   "kind": "tool_call",
+   "id": "call_5",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "rock",
+    "points": [
+     [
+      26,
+      150
+     ],
+     [
+      34,
+      132
+     ],
+     [
+      58,
+      132
+     ],
+     [
+      66,
+      150
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "result": {
+    "ok": true,
+    "text": "rock: x 26-66, y 132-150, area 3.6% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 2,
+      "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "rock",
+      "kind": "flat",
+      "v": 2,
+      "d": "M26.0 150.0L34.0 132.0L58.0 132.0L66.0 150.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 1->2, painted 1->2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 6,
+   "kind": "tool_call",
+   "id": "call_6",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "candle",
+    "kind": "rect",
+    "x": 38,
+    "y": 104,
+    "w": 16,
+    "h": 28,
+    "v": 2
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "result": {
+    "ok": true,
+    "text": "candle: x 38-54, y 104-132, area 2.8% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 2,
+      "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "rock",
+      "kind": "flat",
+      "v": 2,
+      "d": "M26.0 150.0L34.0 132.0L58.0 132.0L66.0 150.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "candle",
+      "kind": "flat",
+      "v": 2,
+      "d": "M38.0 104.0L54.0 104.0L54.0 132.0L38.0 132.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 2->3, painted 2->3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 7,
+   "kind": "tool_call",
+   "id": "call_7",
+   "tool": "spine",
+   "class": "build",
+   "args": {
+    "id": "flame",
+    "points": [
+     [
+      46,
+      102,
+      8
+     ],
+     [
+      46,
+      94,
+      6
+     ],
+     [
+      46,
+      84,
+      0
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "result": {
+    "ok": true,
+    "text": "flame: x 42-50, y 84-106, area 0.7% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 2,
+      "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "rock",
+      "kind": "flat",
+      "v": 2,
+      "d": "M26.0 150.0L34.0 132.0L58.0 132.0L66.0 150.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "candle",
+      "kind": "flat",
+      "v": 2,
+      "d": "M38.0 104.0L54.0 104.0L54.0 132.0L38.0 132.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "flame",
+      "kind": "flat",
+      "v": 2,
+      "d": "M45.8 83.8L45.8 83.8L45.8 83.8L45.8 83.9L45.8 83.9L45.8 83.9L45.8 84.0L45.8 84.0L45.8 84.6L45.6 85.2L45.5 85.8L45.3 86.4L45.1 86.9L44.9 87.5L44.7 88.1L44.6 88.7L44.4 89.3L44.2 89.9L44.0 90.5L43.8 91.1L43.6 91.6L43.5 92.2L43.4 92.4L43.2 92.9L43.1 93.2L43.0 93.6L43.0 94.2L42.9 94.7L42.8 95.2L42.8 95.7L42.7 96.2L42.7 96.7L42.6 97.2L42.5 97.7L42.5 98.1L42.4 98.6L42.3 99.1L42.3 99.6L42.2 100.0L42.2 100.5L42.1 101.0L42.0 101.5L42.0 102.0L42.0 102.5L42.1 103.0L42.3 103.5L42.5 104.0L42.8 104.4L43.2 104.8L43.6 105.2L44.0 105.5L44.5 105.7L45.0 105.9L45.5 106.0L46.0 106.0L46.5 106.0L47.0 105.9L47.5 105.7L48.0 105.5L48.4 105.2L48.8 104.8L49.2 104.4L49.5 104.0L49.7 103.5L49.9 103.0L50.0 102.5L50.0 102.0L50.0 101.5L49.9 101.0L49.8 100.5L49.8 100.0L49.7 99.6L49.7 99.1L49.6 98.6L49.5 98.1L49.5 97.7L49.4 97.2L49.3 96.7L49.3 96.2L49.2 95.7L49.2 95.2L49.1 94.7L49.0 94.2L49.0 93.6L48.9 93.2L48.8 92.9L48.6 92.4L48.5 92.2L48.4 91.6L48.2 91.1L48.0 90.5L47.8 89.9L47.6 89.3L47.4 88.7L47.3 88.1L47.1 87.5L46.9 86.9L46.7 86.4L46.5 85.8L46.4 85.2L46.2 84.6L46.2 84.0L46.2 84.0L46.2 83.9L46.2 83.9L46.2 83.9L46.2 83.8L46.2 83.8L46.2 83.8L46.1 83.8L46.1 83.8L46.1 83.8L46.0 83.8L46.0 83.8L46.0 83.8L45.9 83.8L45.9 83.8L45.9 83.8Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'spine' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 3->4, painted 3->4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 8,
+   "kind": "tool_call",
+   "id": "call_8",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "beams",
+    "points": [
+     [
+      50,
+      92
+     ],
+     [
+      90,
+      76
+     ],
+     [
+      90,
+      100
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "beams: x 50-90, y 76-100, area 3.0% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "scene_after": {
+    "id": "T1",
+    "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+    "pivot": [],
+    "canvas": {
+     "w": 90,
+     "h": 180
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 2,
+      "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "rock",
+      "kind": "flat",
+      "v": 2,
+      "d": "M26.0 150.0L34.0 132.0L58.0 132.0L66.0 150.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "candle",
+      "kind": "flat",
+      "v": 2,
+      "d": "M38.0 104.0L54.0 104.0L54.0 132.0L38.0 132.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "flame",
+      "kind": "flat",
+      "v": 2,
+      "d": "M45.8 83.8L45.8 83.8L45.8 83.8L45.8 83.9L45.8 83.9L45.8 83.9L45.8 84.0L45.8 84.0L45.8 84.6L45.6 85.2L45.5 85.8L45.3 86.4L45.1 86.9L44.9 87.5L44.7 88.1L44.6 88.7L44.4 89.3L44.2 89.9L44.0 90.5L43.8 91.1L43.6 91.6L43.5 92.2L43.4 92.4L43.2 92.9L43.1 93.2L43.0 93.6L43.0 94.2L42.9 94.7L42.8 95.2L42.8 95.7L42.7 96.2L42.7 96.7L42.6 97.2L42.5 97.7L42.5 98.1L42.4 98.6L42.3 99.1L42.3 99.6L42.2 100.0L42.2 100.5L42.1 101.0L42.0 101.5L42.0 102.0L42.0 102.5L42.1 103.0L42.3 103.5L42.5 104.0L42.8 104.4L43.2 104.8L43.6 105.2L44.0 105.5L44.5 105.7L45.0 105.9L45.5 106.0L46.0 106.0L46.5 106.0L47.0 105.9L47.5 105.7L48.0 105.5L48.4 105.2L48.8 104.8L49.2 104.4L49.5 104.0L49.7 103.5L49.9 103.0L50.0 102.5L50.0 102.0L50.0 101.5L49.9 101.0L49.8 100.5L49.8 100.0L49.7 99.6L49.7 99.1L49.6 98.6L49.5 98.1L49.5 97.7L49.4 97.2L49.3 96.7L49.3 96.2L49.2 95.7L49.2 95.2L49.1 94.7L49.0 94.2L49.0 93.6L48.9 93.2L48.8 92.9L48.6 92.4L48.5 92.2L48.4 91.6L48.2 91.1L48.0 90.5L47.8 89.9L47.6 89.3L47.4 88.7L47.3 88.1L47.1 87.5L46.9 86.9L46.7 86.4L46.5 85.8L46.4 85.2L46.2 84.6L46.2 84.0L46.2 84.0L46.2 83.9L46.2 83.9L46.2 83.9L46.2 83.8L46.2 83.8L46.2 83.8L46.1 83.8L46.1 83.8L46.1 83.8L46.0 83.8L46.0 83.8L46.0 83.8L45.9 83.8L45.9 83.8L45.9 83.8Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beams",
+      "kind": "flat",
+      "v": 2,
+      "d": "M50.0 92.0L90.0 76.0L90.0 100.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 4->5, painted 4->5"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 9,
+   "kind": "tool_call",
+   "id": "call_9",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "T2",
+    "stage": "thumbnails",
+    "w": 200,
+    "h": 100,
+    "background": 2,
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death)."
+   },
+   "state_before": {
+    "active": "T1",
+    "stage": "thumbnails",
+    "thumbnails": 1,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas T2 (thumbnails, 200x100, background v2) is active.",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": []
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas T1 -> T2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 10,
+   "kind": "tool_call",
+   "id": "call_10",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "hill",
+    "points": [
+     [
+      0,
+      80
+     ],
+     [
+      100,
+      70,
+      "s"
+     ],
+     [
+      200,
+      80
+     ],
+     [
+      200,
+      100
+     ],
+     [
+      0,
+      100
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "hill: x 0-200, y 70-100, area 26.0% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "hill",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 0->1, painted 0->1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 11,
+   "kind": "tool_call",
+   "id": "call_11",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "stone0",
+    "kind": "rect",
+    "x": 20,
+    "y": 58,
+    "w": 16,
+    "h": 22,
+    "round": 7,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "result": {
+    "ok": true,
+    "text": "stone0: x 20-36, y 58-80, area 1.5% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "hill",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone0",
+      "kind": "flat",
+      "v": 0,
+      "d": "M27.0 58.0L26.3 58.0L25.6 58.1L25.0 58.3L24.3 58.5L23.7 58.8L23.1 59.2L22.6 59.6L22.1 60.1L21.6 60.6L21.2 61.1L20.8 61.7L20.5 62.3L20.3 63.0L20.1 63.6L20.0 64.3L20.0 65.0L20.0 73.0L20.0 73.7L20.1 74.4L20.3 75.0L20.5 75.7L20.8 76.3L21.2 76.9L21.6 77.4L22.1 77.9L22.6 78.4L23.1 78.8L23.7 79.2L24.3 79.5L25.0 79.7L25.6 79.9L26.3 80.0L27.0 80.0L29.0 80.0L29.7 80.0L30.4 79.9L31.0 79.7L31.7 79.5L32.3 79.2L32.9 78.8L33.4 78.4L33.9 77.9L34.4 77.4L34.8 76.9L35.2 76.3L35.5 75.7L35.7 75.0L35.9 74.4L36.0 73.7L36.0 73.0L36.0 65.0L36.0 64.3L35.9 63.6L35.7 63.0L35.5 62.3L35.2 61.7L34.8 61.1L34.4 60.6L33.9 60.1L33.4 59.6L32.9 59.2L32.3 58.8L31.7 58.5L31.0 58.3L30.4 58.1L29.7 58.0L29.0 58.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 1->2, painted 1->2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 12,
+   "kind": "tool_call",
+   "id": "call_12",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "stone1",
+    "kind": "rect",
+    "x": 52,
+    "y": 58,
+    "w": 16,
+    "h": 22,
+    "round": 7,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "result": {
+    "ok": true,
+    "text": "stone1: x 52-68, y 58-80, area 1.5% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "hill",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone0",
+      "kind": "flat",
+      "v": 0,
+      "d": "M27.0 58.0L26.3 58.0L25.6 58.1L25.0 58.3L24.3 58.5L23.7 58.8L23.1 59.2L22.6 59.6L22.1 60.1L21.6 60.6L21.2 61.1L20.8 61.7L20.5 62.3L20.3 63.0L20.1 63.6L20.0 64.3L20.0 65.0L20.0 73.0L20.0 73.7L20.1 74.4L20.3 75.0L20.5 75.7L20.8 76.3L21.2 76.9L21.6 77.4L22.1 77.9L22.6 78.4L23.1 78.8L23.7 79.2L24.3 79.5L25.0 79.7L25.6 79.9L26.3 80.0L27.0 80.0L29.0 80.0L29.7 80.0L30.4 79.9L31.0 79.7L31.7 79.5L32.3 79.2L32.9 78.8L33.4 78.4L33.9 77.9L34.4 77.4L34.8 76.9L35.2 76.3L35.5 75.7L35.7 75.0L35.9 74.4L36.0 73.7L36.0 73.0L36.0 65.0L36.0 64.3L35.9 63.6L35.7 63.0L35.5 62.3L35.2 61.7L34.8 61.1L34.4 60.6L33.9 60.1L33.4 59.6L32.9 59.2L32.3 58.8L31.7 58.5L31.0 58.3L30.4 58.1L29.7 58.0L29.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone1",
+      "kind": "flat",
+      "v": 0,
+      "d": "M59.0 58.0L58.3 58.0L57.6 58.1L57.0 58.3L56.3 58.5L55.7 58.8L55.1 59.2L54.6 59.6L54.1 60.1L53.6 60.6L53.2 61.1L52.8 61.7L52.5 62.3L52.3 63.0L52.1 63.6L52.0 64.3L52.0 65.0L52.0 73.0L52.0 73.7L52.1 74.4L52.3 75.0L52.5 75.7L52.8 76.3L53.2 76.9L53.6 77.4L54.1 77.9L54.6 78.4L55.1 78.8L55.7 79.2L56.3 79.5L57.0 79.7L57.6 79.9L58.3 80.0L59.0 80.0L61.0 80.0L61.7 80.0L62.4 79.9L63.0 79.7L63.7 79.5L64.3 79.2L64.9 78.8L65.4 78.4L65.9 77.9L66.4 77.4L66.8 76.9L67.2 76.3L67.5 75.7L67.7 75.0L67.9 74.4L68.0 73.7L68.0 73.0L68.0 65.0L68.0 64.3L67.9 63.6L67.7 63.0L67.5 62.3L67.2 61.7L66.8 61.1L66.4 60.6L65.9 60.1L65.4 59.6L64.9 59.2L64.3 58.8L63.7 58.5L63.0 58.3L62.4 58.1L61.7 58.0L61.0 58.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 2->3, painted 2->3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 13,
+   "kind": "tool_call",
+   "id": "call_13",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "stone2",
+    "kind": "rect",
+    "x": 132,
+    "y": 58,
+    "w": 16,
+    "h": 22,
+    "round": 7,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "result": {
+    "ok": true,
+    "text": "stone2: x 132-148, y 58-80, area 1.5% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "hill",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone0",
+      "kind": "flat",
+      "v": 0,
+      "d": "M27.0 58.0L26.3 58.0L25.6 58.1L25.0 58.3L24.3 58.5L23.7 58.8L23.1 59.2L22.6 59.6L22.1 60.1L21.6 60.6L21.2 61.1L20.8 61.7L20.5 62.3L20.3 63.0L20.1 63.6L20.0 64.3L20.0 65.0L20.0 73.0L20.0 73.7L20.1 74.4L20.3 75.0L20.5 75.7L20.8 76.3L21.2 76.9L21.6 77.4L22.1 77.9L22.6 78.4L23.1 78.8L23.7 79.2L24.3 79.5L25.0 79.7L25.6 79.9L26.3 80.0L27.0 80.0L29.0 80.0L29.7 80.0L30.4 79.9L31.0 79.7L31.7 79.5L32.3 79.2L32.9 78.8L33.4 78.4L33.9 77.9L34.4 77.4L34.8 76.9L35.2 76.3L35.5 75.7L35.7 75.0L35.9 74.4L36.0 73.7L36.0 73.0L36.0 65.0L36.0 64.3L35.9 63.6L35.7 63.0L35.5 62.3L35.2 61.7L34.8 61.1L34.4 60.6L33.9 60.1L33.4 59.6L32.9 59.2L32.3 58.8L31.7 58.5L31.0 58.3L30.4 58.1L29.7 58.0L29.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone1",
+      "kind": "flat",
+      "v": 0,
+      "d": "M59.0 58.0L58.3 58.0L57.6 58.1L57.0 58.3L56.3 58.5L55.7 58.8L55.1 59.2L54.6 59.6L54.1 60.1L53.6 60.6L53.2 61.1L52.8 61.7L52.5 62.3L52.3 63.0L52.1 63.6L52.0 64.3L52.0 65.0L52.0 73.0L52.0 73.7L52.1 74.4L52.3 75.0L52.5 75.7L52.8 76.3L53.2 76.9L53.6 77.4L54.1 77.9L54.6 78.4L55.1 78.8L55.7 79.2L56.3 79.5L57.0 79.7L57.6 79.9L58.3 80.0L59.0 80.0L61.0 80.0L61.7 80.0L62.4 79.9L63.0 79.7L63.7 79.5L64.3 79.2L64.9 78.8L65.4 78.4L65.9 77.9L66.4 77.4L66.8 76.9L67.2 76.3L67.5 75.7L67.7 75.0L67.9 74.4L68.0 73.7L68.0 73.0L68.0 65.0L68.0 64.3L67.9 63.6L67.7 63.0L67.5 62.3L67.2 61.7L66.8 61.1L66.4 60.6L65.9 60.1L65.4 59.6L64.9 59.2L64.3 58.8L63.7 58.5L63.0 58.3L62.4 58.1L61.7 58.0L61.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone2",
+      "kind": "flat",
+      "v": 0,
+      "d": "M139.0 58.0L138.3 58.0L137.6 58.1L137.0 58.3L136.3 58.5L135.7 58.8L135.1 59.2L134.6 59.6L134.1 60.1L133.6 60.6L133.2 61.1L132.8 61.7L132.5 62.3L132.3 63.0L132.1 63.6L132.0 64.3L132.0 65.0L132.0 73.0L132.0 73.7L132.1 74.4L132.3 75.0L132.5 75.7L132.8 76.3L133.2 76.9L133.6 77.4L134.1 77.9L134.6 78.4L135.1 78.8L135.7 79.2L136.3 79.5L137.0 79.7L137.6 79.9L138.3 80.0L139.0 80.0L141.0 80.0L141.7 80.0L142.4 79.9L143.0 79.7L143.7 79.5L144.3 79.2L144.9 78.8L145.4 78.4L145.9 77.9L146.4 77.4L146.8 76.9L147.2 76.3L147.5 75.7L147.7 75.0L147.9 74.4L148.0 73.7L148.0 73.0L148.0 65.0L148.0 64.3L147.9 63.6L147.7 63.0L147.5 62.3L147.2 61.7L146.8 61.1L146.4 60.6L145.9 60.1L145.4 59.6L144.9 59.2L144.3 58.8L143.7 58.5L143.0 58.3L142.4 58.1L141.7 58.0L141.0 58.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 3->4, painted 3->4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 14,
+   "kind": "tool_call",
+   "id": "call_14",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "lighthouse",
+    "points": [
+     [
+      93,
+      74
+     ],
+     [
+      96,
+      46
+     ],
+     [
+      104,
+      46
+     ],
+     [
+      107,
+      74
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "lighthouse: x 93-107, y 46-74, area 1.5% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "scene_after": {
+    "id": "T2",
+    "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+    "pivot": [],
+    "canvas": {
+     "w": 200,
+     "h": 100
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "hill",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone0",
+      "kind": "flat",
+      "v": 0,
+      "d": "M27.0 58.0L26.3 58.0L25.6 58.1L25.0 58.3L24.3 58.5L23.7 58.8L23.1 59.2L22.6 59.6L22.1 60.1L21.6 60.6L21.2 61.1L20.8 61.7L20.5 62.3L20.3 63.0L20.1 63.6L20.0 64.3L20.0 65.0L20.0 73.0L20.0 73.7L20.1 74.4L20.3 75.0L20.5 75.7L20.8 76.3L21.2 76.9L21.6 77.4L22.1 77.9L22.6 78.4L23.1 78.8L23.7 79.2L24.3 79.5L25.0 79.7L25.6 79.9L26.3 80.0L27.0 80.0L29.0 80.0L29.7 80.0L30.4 79.9L31.0 79.7L31.7 79.5L32.3 79.2L32.9 78.8L33.4 78.4L33.9 77.9L34.4 77.4L34.8 76.9L35.2 76.3L35.5 75.7L35.7 75.0L35.9 74.4L36.0 73.7L36.0 73.0L36.0 65.0L36.0 64.3L35.9 63.6L35.7 63.0L35.5 62.3L35.2 61.7L34.8 61.1L34.4 60.6L33.9 60.1L33.4 59.6L32.9 59.2L32.3 58.8L31.7 58.5L31.0 58.3L30.4 58.1L29.7 58.0L29.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone1",
+      "kind": "flat",
+      "v": 0,
+      "d": "M59.0 58.0L58.3 58.0L57.6 58.1L57.0 58.3L56.3 58.5L55.7 58.8L55.1 59.2L54.6 59.6L54.1 60.1L53.6 60.6L53.2 61.1L52.8 61.7L52.5 62.3L52.3 63.0L52.1 63.6L52.0 64.3L52.0 65.0L52.0 73.0L52.0 73.7L52.1 74.4L52.3 75.0L52.5 75.7L52.8 76.3L53.2 76.9L53.6 77.4L54.1 77.9L54.6 78.4L55.1 78.8L55.7 79.2L56.3 79.5L57.0 79.7L57.6 79.9L58.3 80.0L59.0 80.0L61.0 80.0L61.7 80.0L62.4 79.9L63.0 79.7L63.7 79.5L64.3 79.2L64.9 78.8L65.4 78.4L65.9 77.9L66.4 77.4L66.8 76.9L67.2 76.3L67.5 75.7L67.7 75.0L67.9 74.4L68.0 73.7L68.0 73.0L68.0 65.0L68.0 64.3L67.9 63.6L67.7 63.0L67.5 62.3L67.2 61.7L66.8 61.1L66.4 60.6L65.9 60.1L65.4 59.6L64.9 59.2L64.3 58.8L63.7 58.5L63.0 58.3L62.4 58.1L61.7 58.0L61.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "stone2",
+      "kind": "flat",
+      "v": 0,
+      "d": "M139.0 58.0L138.3 58.0L137.6 58.1L137.0 58.3L136.3 58.5L135.7 58.8L135.1 59.2L134.6 59.6L134.1 60.1L133.6 60.6L133.2 61.1L132.8 61.7L132.5 62.3L132.3 63.0L132.1 63.6L132.0 64.3L132.0 65.0L132.0 73.0L132.0 73.7L132.1 74.4L132.3 75.0L132.5 75.7L132.8 76.3L133.2 76.9L133.6 77.4L134.1 77.9L134.6 78.4L135.1 78.8L135.7 79.2L136.3 79.5L137.0 79.7L137.6 79.9L138.3 80.0L139.0 80.0L141.0 80.0L141.7 80.0L142.4 79.9L143.0 79.7L143.7 79.5L144.3 79.2L144.9 78.8L145.4 78.4L145.9 77.9L146.4 77.4L146.8 76.9L147.2 76.3L147.5 75.7L147.7 75.0L147.9 74.4L148.0 73.7L148.0 73.0L148.0 65.0L148.0 64.3L147.9 63.6L147.7 63.0L147.5 62.3L147.2 61.7L146.8 61.1L146.4 60.6L145.9 60.1L145.4 59.6L144.9 59.2L144.3 58.8L143.7 58.5L143.0 58.3L142.4 58.1L141.7 58.0L141.0 58.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "lighthouse",
+      "kind": "flat",
+      "v": 0,
+      "d": "M93.0 74.0L96.0 46.0L104.0 46.0L107.0 74.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 4->5, painted 4->5"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 15,
+   "kind": "tool_call",
+   "id": "call_15",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "T3",
+    "stage": "thumbnails",
+    "w": 120,
+    "h": 160,
+    "background": 0,
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light)."
+   },
+   "state_before": {
+    "active": "T2",
+    "stage": "thumbnails",
+    "thumbnails": 2,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas T3 (thumbnails, 120x160, background v0) is active.",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": []
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas T2 -> T3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 16,
+   "kind": "tool_call",
+   "id": "call_16",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "tower",
+    "points": [
+     [
+      44,
+      160
+     ],
+     [
+      50,
+      70
+     ],
+     [
+      70,
+      70
+     ],
+     [
+      76,
+      160
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "tower: x 44-76, y 70-160, area 12.2% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 2,
+      "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 0->1, painted 0->1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 17,
+   "kind": "tool_call",
+   "id": "call_17",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "room",
+    "kind": "rect",
+    "x": 46,
+    "y": 34,
+    "w": 28,
+    "h": 30,
+    "v": 2
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "result": {
+    "ok": true,
+    "text": "room: x 46-74, y 34-64, area 4.4% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 2,
+      "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 2,
+      "d": "M46.0 34.0L74.0 34.0L74.0 64.0L46.0 64.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 1->2, painted 1->2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 18,
+   "kind": "tool_call",
+   "id": "call_18",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "head",
+    "kind": "ellipse",
+    "x": 60,
+    "y": 41,
+    "w": 8,
+    "h": 8,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "result": {
+    "ok": true,
+    "text": "head: x 56-64, y 37-45, area 0.3% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 2,
+      "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 2,
+      "d": "M46.0 34.0L74.0 34.0L74.0 64.0L46.0 64.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M64.0 41.0L64.0 40.8L64.0 40.6L64.0 40.4L63.9 40.2L63.9 40.0L63.8 39.8L63.8 39.7L63.7 39.5L63.6 39.3L63.5 39.1L63.4 38.9L63.3 38.8L63.2 38.6L63.1 38.5L63.0 38.3L62.8 38.2L62.7 38.0L62.5 37.9L62.4 37.8L62.2 37.7L62.1 37.6L61.9 37.5L61.7 37.4L61.5 37.3L61.3 37.2L61.2 37.2L61.0 37.1L60.8 37.1L60.6 37.0L60.4 37.0L60.2 37.0L60.0 37.0L59.8 37.0L59.6 37.0L59.4 37.0L59.2 37.1L59.0 37.1L58.8 37.2L58.7 37.2L58.5 37.3L58.3 37.4L58.1 37.5L57.9 37.6L57.8 37.7L57.6 37.8L57.5 37.9L57.3 38.0L57.2 38.2L57.0 38.3L56.9 38.5L56.8 38.6L56.7 38.8L56.6 38.9L56.5 39.1L56.4 39.3L56.3 39.5L56.2 39.7L56.2 39.8L56.1 40.0L56.1 40.2L56.0 40.4L56.0 40.6L56.0 40.8L56.0 41.0L56.0 41.2L56.0 41.4L56.0 41.6L56.1 41.8L56.1 42.0L56.2 42.2L56.2 42.3L56.3 42.5L56.4 42.7L56.5 42.9L56.6 43.1L56.7 43.2L56.8 43.4L56.9 43.5L57.0 43.7L57.2 43.8L57.3 44.0L57.5 44.1L57.6 44.2L57.8 44.3L57.9 44.4L58.1 44.5L58.3 44.6L58.5 44.7L58.7 44.8L58.8 44.8L59.0 44.9L59.2 44.9L59.4 45.0L59.6 45.0L59.8 45.0L60.0 45.0L60.2 45.0L60.4 45.0L60.6 45.0L60.8 44.9L61.0 44.9L61.2 44.8L61.3 44.8L61.5 44.7L61.7 44.6L61.9 44.5L62.1 44.4L62.2 44.3L62.4 44.2L62.5 44.1L62.7 44.0L62.8 43.8L63.0 43.7L63.1 43.5L63.2 43.4L63.3 43.2L63.4 43.1L63.5 42.9L63.6 42.7L63.7 42.5L63.8 42.3L63.8 42.2L63.9 42.0L63.9 41.8L64.0 41.6L64.0 41.4L64.0 41.2Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 2->3, painted 2->3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 19,
+   "kind": "tool_call",
+   "id": "call_19",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "body",
+    "points": [
+     [
+      54,
+      47
+     ],
+     [
+      66,
+      47
+     ],
+     [
+      64,
+      64
+     ],
+     [
+      56,
+      64
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "result": {
+    "ok": true,
+    "text": "body: x 54-66, y 47-64, area 0.9% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 2,
+      "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 2,
+      "d": "M46.0 34.0L74.0 34.0L74.0 64.0L46.0 64.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M64.0 41.0L64.0 40.8L64.0 40.6L64.0 40.4L63.9 40.2L63.9 40.0L63.8 39.8L63.8 39.7L63.7 39.5L63.6 39.3L63.5 39.1L63.4 38.9L63.3 38.8L63.2 38.6L63.1 38.5L63.0 38.3L62.8 38.2L62.7 38.0L62.5 37.9L62.4 37.8L62.2 37.7L62.1 37.6L61.9 37.5L61.7 37.4L61.5 37.3L61.3 37.2L61.2 37.2L61.0 37.1L60.8 37.1L60.6 37.0L60.4 37.0L60.2 37.0L60.0 37.0L59.8 37.0L59.6 37.0L59.4 37.0L59.2 37.1L59.0 37.1L58.8 37.2L58.7 37.2L58.5 37.3L58.3 37.4L58.1 37.5L57.9 37.6L57.8 37.7L57.6 37.8L57.5 37.9L57.3 38.0L57.2 38.2L57.0 38.3L56.9 38.5L56.8 38.6L56.7 38.8L56.6 38.9L56.5 39.1L56.4 39.3L56.3 39.5L56.2 39.7L56.2 39.8L56.1 40.0L56.1 40.2L56.0 40.4L56.0 40.6L56.0 40.8L56.0 41.0L56.0 41.2L56.0 41.4L56.0 41.6L56.1 41.8L56.1 42.0L56.2 42.2L56.2 42.3L56.3 42.5L56.4 42.7L56.5 42.9L56.6 43.1L56.7 43.2L56.8 43.4L56.9 43.5L57.0 43.7L57.2 43.8L57.3 44.0L57.5 44.1L57.6 44.2L57.8 44.3L57.9 44.4L58.1 44.5L58.3 44.6L58.5 44.7L58.7 44.8L58.8 44.8L59.0 44.9L59.2 44.9L59.4 45.0L59.6 45.0L59.8 45.0L60.0 45.0L60.2 45.0L60.4 45.0L60.6 45.0L60.8 44.9L61.0 44.9L61.2 44.8L61.3 44.8L61.5 44.7L61.7 44.6L61.9 44.5L62.1 44.4L62.2 44.3L62.4 44.2L62.5 44.1L62.7 44.0L62.8 43.8L63.0 43.7L63.1 43.5L63.2 43.4L63.3 43.2L63.4 43.1L63.5 42.9L63.6 42.7L63.7 42.5L63.8 42.3L63.8 42.2L63.9 42.0L63.9 41.8L64.0 41.6L64.0 41.4L64.0 41.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.0 47.0L66.0 47.0L64.0 64.0L56.0 64.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 3->4, painted 3->4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 20,
+   "kind": "tool_call",
+   "id": "call_20",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "beams",
+    "points": [
+     [
+      74,
+      40
+     ],
+     [
+      120,
+      20
+     ],
+     [
+      120,
+      64
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "beams: x 74-120, y 20-64, area 5.3% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "scene_after": {
+    "id": "T3",
+    "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+    "pivot": [],
+    "canvas": {
+     "w": 120,
+     "h": 160
+    },
+    "background": 0,
+    "layers": [
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 2,
+      "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 2,
+      "d": "M46.0 34.0L74.0 34.0L74.0 64.0L46.0 64.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M64.0 41.0L64.0 40.8L64.0 40.6L64.0 40.4L63.9 40.2L63.9 40.0L63.8 39.8L63.8 39.7L63.7 39.5L63.6 39.3L63.5 39.1L63.4 38.9L63.3 38.8L63.2 38.6L63.1 38.5L63.0 38.3L62.8 38.2L62.7 38.0L62.5 37.9L62.4 37.8L62.2 37.7L62.1 37.6L61.9 37.5L61.7 37.4L61.5 37.3L61.3 37.2L61.2 37.2L61.0 37.1L60.8 37.1L60.6 37.0L60.4 37.0L60.2 37.0L60.0 37.0L59.8 37.0L59.6 37.0L59.4 37.0L59.2 37.1L59.0 37.1L58.8 37.2L58.7 37.2L58.5 37.3L58.3 37.4L58.1 37.5L57.9 37.6L57.8 37.7L57.6 37.8L57.5 37.9L57.3 38.0L57.2 38.2L57.0 38.3L56.9 38.5L56.8 38.6L56.7 38.8L56.6 38.9L56.5 39.1L56.4 39.3L56.3 39.5L56.2 39.7L56.2 39.8L56.1 40.0L56.1 40.2L56.0 40.4L56.0 40.6L56.0 40.8L56.0 41.0L56.0 41.2L56.0 41.4L56.0 41.6L56.1 41.8L56.1 42.0L56.2 42.2L56.2 42.3L56.3 42.5L56.4 42.7L56.5 42.9L56.6 43.1L56.7 43.2L56.8 43.4L56.9 43.5L57.0 43.7L57.2 43.8L57.3 44.0L57.5 44.1L57.6 44.2L57.8 44.3L57.9 44.4L58.1 44.5L58.3 44.6L58.5 44.7L58.7 44.8L58.8 44.8L59.0 44.9L59.2 44.9L59.4 45.0L59.6 45.0L59.8 45.0L60.0 45.0L60.2 45.0L60.4 45.0L60.6 45.0L60.8 44.9L61.0 44.9L61.2 44.8L61.3 44.8L61.5 44.7L61.7 44.6L61.9 44.5L62.1 44.4L62.2 44.3L62.4 44.2L62.5 44.1L62.7 44.0L62.8 43.8L63.0 43.7L63.1 43.5L63.2 43.4L63.3 43.2L63.4 43.1L63.5 42.9L63.6 42.7L63.7 42.5L63.8 42.3L63.8 42.2L63.9 42.0L63.9 41.8L64.0 41.6L64.0 41.4L64.0 41.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.0 47.0L66.0 47.0L64.0 64.0L56.0 64.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beams",
+      "kind": "flat",
+      "v": 2,
+      "d": "M74.0 40.0L120.0 20.0L120.0 64.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 4->5, painted 4->5"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 21,
+   "kind": "tool_call",
+   "id": "call_21",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "T4",
+    "stage": "thumbnails",
+    "w": 140,
+    "h": 140,
+    "background": 2,
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time)."
+   },
+   "state_before": {
+    "active": "T3",
+    "stage": "thumbnails",
+    "thumbnails": 3,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas T4 (thumbnails, 140x140, background v2) is active.",
+    "image": null
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "scene_after": {
+    "id": "T4",
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+    "pivot": [],
+    "canvas": {
+     "w": 140,
+     "h": 140
+    },
+    "background": 2,
+    "layers": []
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas T3 -> T4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 22,
+   "kind": "tool_call",
+   "id": "call_22",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "table",
+    "kind": "rect",
+    "x": 0,
+    "y": 118,
+    "w": 140,
+    "h": 22,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "table: x 0-140, y 118-140, area 15.7% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "scene_after": {
+    "id": "T4",
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+    "pivot": [],
+    "canvas": {
+     "w": 140,
+     "h": 140
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "table",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 118.0L140.0 118.0L140.0 140.0L0.0 140.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 0->1, painted 0->1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 23,
+   "kind": "tool_call",
+   "id": "call_23",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "dish",
+    "points": [
+     [
+      34,
+      110
+     ],
+     [
+      106,
+      110
+     ],
+     [
+      100,
+      118
+     ],
+     [
+      40,
+      118
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "result": {
+    "ok": true,
+    "text": "dish: x 34-106, y 110-118, area 2.7% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "scene_after": {
+    "id": "T4",
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+    "pivot": [],
+    "canvas": {
+     "w": 140,
+     "h": 140
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "table",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 118.0L140.0 118.0L140.0 140.0L0.0 140.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "dish",
+      "kind": "flat",
+      "v": 0,
+      "d": "M34.0 110.0L106.0 110.0L100.0 118.0L40.0 118.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 1->2, painted 1->2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 24,
+   "kind": "tool_call",
+   "id": "call_24",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "handle",
+    "kind": "ellipse",
+    "x": 112,
+    "y": 106,
+    "w": 16,
+    "h": 16,
+    "v": 0
+   },
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "result": {
+    "ok": true,
+    "text": "handle: x 104-120, y 98-114, area 1.0% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "scene_after": {
+    "id": "T4",
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+    "pivot": [],
+    "canvas": {
+     "w": 140,
+     "h": 140
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "table",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 118.0L140.0 118.0L140.0 140.0L0.0 140.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "dish",
+      "kind": "flat",
+      "v": 0,
+      "d": "M34.0 110.0L106.0 110.0L100.0 118.0L40.0 118.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "handle",
+      "kind": "flat",
+      "v": 0,
+      "d": "M120.0 106.0L120.0 105.6L120.0 105.2L119.9 104.8L119.8 104.4L119.8 104.1L119.7 103.7L119.5 103.3L119.4 102.9L119.2 102.6L119.1 102.2L118.9 101.9L118.7 101.6L118.4 101.2L118.2 100.9L117.9 100.6L117.7 100.3L117.4 100.1L117.1 99.8L116.8 99.6L116.4 99.3L116.1 99.1L115.8 98.9L115.4 98.8L115.1 98.6L114.7 98.5L114.3 98.3L113.9 98.2L113.6 98.2L113.2 98.1L112.8 98.0L112.4 98.0L112.0 98.0L111.6 98.0L111.2 98.0L110.8 98.1L110.4 98.2L110.1 98.2L109.7 98.3L109.3 98.5L108.9 98.6L108.6 98.8L108.2 98.9L107.9 99.1L107.6 99.3L107.2 99.6L106.9 99.8L106.6 100.1L106.3 100.3L106.1 100.6L105.8 100.9L105.6 101.2L105.3 101.6L105.1 101.9L104.9 102.2L104.8 102.6L104.6 102.9L104.5 103.3L104.3 103.7L104.2 104.1L104.2 104.4L104.1 104.8L104.0 105.2L104.0 105.6L104.0 106.0L104.0 106.4L104.0 106.8L104.1 107.2L104.2 107.6L104.2 107.9L104.3 108.3L104.5 108.7L104.6 109.1L104.8 109.4L104.9 109.8L105.1 110.1L105.3 110.4L105.6 110.8L105.8 111.1L106.1 111.4L106.3 111.7L106.6 111.9L106.9 112.2L107.2 112.4L107.6 112.7L107.9 112.9L108.2 113.1L108.6 113.2L108.9 113.4L109.3 113.5L109.7 113.7L110.1 113.8L110.4 113.8L110.8 113.9L111.2 114.0L111.6 114.0L112.0 114.0L112.4 114.0L112.8 114.0L113.2 113.9L113.6 113.8L113.9 113.8L114.3 113.7L114.7 113.5L115.1 113.4L115.4 113.2L115.8 113.1L116.1 112.9L116.4 112.7L116.8 112.4L117.1 112.2L117.4 111.9L117.7 111.7L117.9 111.4L118.2 111.1L118.4 110.8L118.7 110.4L118.9 110.1L119.1 109.8L119.2 109.4L119.4 109.1L119.5 108.7L119.7 108.3L119.8 107.9L119.8 107.6L119.9 107.2L120.0 106.8L120.0 106.4Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 2->3, painted 2->3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 25,
+   "kind": "tool_call",
+   "id": "call_25",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "lighthouse",
+    "points": [
+     [
+      62,
+      110
+     ],
+     [
+      65,
+      40
+     ],
+     [
+      75,
+      40
+     ],
+     [
+      78,
+      110
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "result": {
+    "ok": true,
+    "text": "lighthouse: x 62-78, y 40-110, area 4.6% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scene_after": {
+    "id": "T4",
+    "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+    "pivot": [],
+    "canvas": {
+     "w": 140,
+     "h": 140
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "table",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 118.0L140.0 118.0L140.0 140.0L0.0 140.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "dish",
+      "kind": "flat",
+      "v": 0,
+      "d": "M34.0 110.0L106.0 110.0L100.0 118.0L40.0 118.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "handle",
+      "kind": "flat",
+      "v": 0,
+      "d": "M120.0 106.0L120.0 105.6L120.0 105.2L119.9 104.8L119.8 104.4L119.8 104.1L119.7 103.7L119.5 103.3L119.4 102.9L119.2 102.6L119.1 102.2L118.9 101.9L118.7 101.6L118.4 101.2L118.2 100.9L117.9 100.6L117.7 100.3L117.4 100.1L117.1 99.8L116.8 99.6L116.4 99.3L116.1 99.1L115.8 98.9L115.4 98.8L115.1 98.6L114.7 98.5L114.3 98.3L113.9 98.2L113.6 98.2L113.2 98.1L112.8 98.0L112.4 98.0L112.0 98.0L111.6 98.0L111.2 98.0L110.8 98.1L110.4 98.2L110.1 98.2L109.7 98.3L109.3 98.5L108.9 98.6L108.6 98.8L108.2 98.9L107.9 99.1L107.6 99.3L107.2 99.6L106.9 99.8L106.6 100.1L106.3 100.3L106.1 100.6L105.8 100.9L105.6 101.2L105.3 101.6L105.1 101.9L104.9 102.2L104.8 102.6L104.6 102.9L104.5 103.3L104.3 103.7L104.2 104.1L104.2 104.4L104.1 104.8L104.0 105.2L104.0 105.6L104.0 106.0L104.0 106.4L104.0 106.8L104.1 107.2L104.2 107.6L104.2 107.9L104.3 108.3L104.5 108.7L104.6 109.1L104.8 109.4L104.9 109.8L105.1 110.1L105.3 110.4L105.6 110.8L105.8 111.1L106.1 111.4L106.3 111.7L106.6 111.9L106.9 112.2L107.2 112.4L107.6 112.7L107.9 112.9L108.2 113.1L108.6 113.2L108.9 113.4L109.3 113.5L109.7 113.7L110.1 113.8L110.4 113.8L110.8 113.9L111.2 114.0L111.6 114.0L112.0 114.0L112.4 114.0L112.8 114.0L113.2 113.9L113.6 113.8L113.9 113.8L114.3 113.7L114.7 113.5L115.1 113.4L115.4 113.2L115.8 113.1L116.1 112.9L116.4 112.7L116.8 112.4L117.1 112.2L117.4 111.9L117.7 111.7L117.9 111.4L118.2 111.1L118.4 110.8L118.7 110.4L118.9 110.1L119.1 109.8L119.2 109.4L119.4 109.1L119.5 108.7L119.7 108.3L119.8 107.9L119.8 107.6L119.9 107.2L120.0 106.8L120.0 106.4Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "lighthouse",
+      "kind": "flat",
+      "v": 0,
+      "d": "M62.0 110.0L65.0 40.0L75.0 40.0L78.0 110.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 3->4, painted 3->4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 26,
+   "kind": "tool_call",
+   "id": "call_26",
+   "tool": "contact_sheet",
+   "class": "evaluate",
+   "args": {},
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "T1: aspect 0.5, 4 masses, hot spot [0.58, 0.58], idea: Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.\nT2: aspect 2.0, 2 masses, hot spot [0.08, 0.75], idea: Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).\nT3: aspect 0.75, 4 masses, hot spot [0.75, 0.25], idea: Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).\nT4: aspect 1.0, 2 masses, hot spot [0.42, 0.75], idea: Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).\nSimilar dark-mass layouts (index pairs, IoU): [(0, 2, 0.77), (1, 3, 0.64)]",
+    "image": "re-render scene_after"
+   },
+   "state_after": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scenes": [
+    {
+     "id": "T1",
+     "idea": "Shown: a candle stub. Absent: the lighthouse. Slot: alone on a sea rock, beams out of its flame. Similarity.",
+     "pivot": [],
+     "canvas": {
+      "w": 90,
+      "h": 180
+     },
+     "background": 0,
+     "layers": [
+      {
+       "id": "sea",
+       "kind": "flat",
+       "v": 2,
+       "d": "M0.0 150.0L90.0 150.0L90.0 158.0L0.0 158.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "rock",
+       "kind": "flat",
+       "v": 2,
+       "d": "M26.0 150.0L34.0 132.0L58.0 132.0L66.0 150.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "candle",
+       "kind": "flat",
+       "v": 2,
+       "d": "M38.0 104.0L54.0 104.0L54.0 132.0L38.0 132.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "flame",
+       "kind": "flat",
+       "v": 2,
+       "d": "M45.8 83.8L45.8 83.8L45.8 83.8L45.8 83.9L45.8 83.9L45.8 83.9L45.8 84.0L45.8 84.0L45.8 84.6L45.6 85.2L45.5 85.8L45.3 86.4L45.1 86.9L44.9 87.5L44.7 88.1L44.6 88.7L44.4 89.3L44.2 89.9L44.0 90.5L43.8 91.1L43.6 91.6L43.5 92.2L43.4 92.4L43.2 92.9L43.1 93.2L43.0 93.6L43.0 94.2L42.9 94.7L42.8 95.2L42.8 95.7L42.7 96.2L42.7 96.7L42.6 97.2L42.5 97.7L42.5 98.1L42.4 98.6L42.3 99.1L42.3 99.6L42.2 100.0L42.2 100.5L42.1 101.0L42.0 101.5L42.0 102.0L42.0 102.5L42.1 103.0L42.3 103.5L42.5 104.0L42.8 104.4L43.2 104.8L43.6 105.2L44.0 105.5L44.5 105.7L45.0 105.9L45.5 106.0L46.0 106.0L46.5 106.0L47.0 105.9L47.5 105.7L48.0 105.5L48.4 105.2L48.8 104.8L49.2 104.4L49.5 104.0L49.7 103.5L49.9 103.0L50.0 102.5L50.0 102.0L50.0 101.5L49.9 101.0L49.8 100.5L49.8 100.0L49.7 99.6L49.7 99.1L49.6 98.6L49.5 98.1L49.5 97.7L49.4 97.2L49.3 96.7L49.3 96.2L49.2 95.7L49.2 95.2L49.1 94.7L49.0 94.2L49.0 93.6L48.9 93.2L48.8 92.9L48.6 92.4L48.5 92.2L48.4 91.6L48.2 91.1L48.0 90.5L47.8 89.9L47.6 89.3L47.4 88.7L47.3 88.1L47.1 87.5L46.9 86.9L46.7 86.4L46.5 85.8L46.4 85.2L46.2 84.6L46.2 84.0L46.2 84.0L46.2 83.9L46.2 83.9L46.2 83.9L46.2 83.8L46.2 83.8L46.2 83.8L46.1 83.8L46.1 83.8L46.1 83.8L46.0 83.8L46.0 83.8L46.0 83.8L45.9 83.8L45.9 83.8L45.9 83.8Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "beams",
+       "kind": "flat",
+       "v": 2,
+       "d": "M50.0 92.0L90.0 76.0L90.0 100.0Z",
+       "rule": "evenodd"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "idea": "Shown: a lighthouse. Absent: a headstone. Slot: a row of graves on a hill. Similarity (the last night is a death).",
+     "pivot": [],
+     "canvas": {
+      "w": 200,
+      "h": 100
+     },
+     "background": 2,
+     "layers": [
+      {
+       "id": "hill",
+       "kind": "flat",
+       "v": 0,
+       "d": "M0.0 80.0L0.8 79.9L2.9 79.6L6.4 79.1L10.9 78.4L16.5 77.7L22.9 76.8L29.9 75.9L37.5 75.0L45.5 74.1L53.7 73.2L62.0 72.3L70.3 71.6L78.4 70.9L86.1 70.4L93.4 70.1L100.0 70.0L106.6 70.1L113.9 70.4L121.6 70.9L129.7 71.6L138.0 72.3L146.3 73.2L154.5 74.1L162.5 75.0L170.1 75.9L177.1 76.8L183.5 77.7L189.1 78.4L193.6 79.1L197.1 79.6L199.2 79.9L200.0 80.0L200.0 80.2L200.0 80.9L200.0 81.8L200.0 83.1L200.0 84.6L200.0 86.3L200.0 88.1L200.0 90.0L200.0 91.9L200.0 93.7L200.0 95.4L200.0 96.9L200.0 98.2L200.0 99.1L200.0 99.8L200.0 100.0L197.8 100.0L191.4 100.0L181.5 100.0L168.8 100.0L153.6 100.0L136.7 100.0L118.7 100.0L100.0 100.0L81.3 100.0L63.3 100.0L46.4 100.0L31.2 100.0L18.5 100.0L8.6 100.0L2.2 100.0L0.0 100.0L0.0 99.8L0.0 99.1L0.0 98.2L0.0 96.9L0.0 95.4L0.0 93.7L0.0 91.9L0.0 90.0L0.0 88.1L0.0 86.3L0.0 84.6L0.0 83.1L0.0 81.8L0.0 80.9L0.0 80.2Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "stone0",
+       "kind": "flat",
+       "v": 0,
+       "d": "M27.0 58.0L26.3 58.0L25.6 58.1L25.0 58.3L24.3 58.5L23.7 58.8L23.1 59.2L22.6 59.6L22.1 60.1L21.6 60.6L21.2 61.1L20.8 61.7L20.5 62.3L20.3 63.0L20.1 63.6L20.0 64.3L20.0 65.0L20.0 73.0L20.0 73.7L20.1 74.4L20.3 75.0L20.5 75.7L20.8 76.3L21.2 76.9L21.6 77.4L22.1 77.9L22.6 78.4L23.1 78.8L23.7 79.2L24.3 79.5L25.0 79.7L25.6 79.9L26.3 80.0L27.0 80.0L29.0 80.0L29.7 80.0L30.4 79.9L31.0 79.7L31.7 79.5L32.3 79.2L32.9 78.8L33.4 78.4L33.9 77.9L34.4 77.4L34.8 76.9L35.2 76.3L35.5 75.7L35.7 75.0L35.9 74.4L36.0 73.7L36.0 73.0L36.0 65.0L36.0 64.3L35.9 63.6L35.7 63.0L35.5 62.3L35.2 61.7L34.8 61.1L34.4 60.6L33.9 60.1L33.4 59.6L32.9 59.2L32.3 58.8L31.7 58.5L31.0 58.3L30.4 58.1L29.7 58.0L29.0 58.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "stone1",
+       "kind": "flat",
+       "v": 0,
+       "d": "M59.0 58.0L58.3 58.0L57.6 58.1L57.0 58.3L56.3 58.5L55.7 58.8L55.1 59.2L54.6 59.6L54.1 60.1L53.6 60.6L53.2 61.1L52.8 61.7L52.5 62.3L52.3 63.0L52.1 63.6L52.0 64.3L52.0 65.0L52.0 73.0L52.0 73.7L52.1 74.4L52.3 75.0L52.5 75.7L52.8 76.3L53.2 76.9L53.6 77.4L54.1 77.9L54.6 78.4L55.1 78.8L55.7 79.2L56.3 79.5L57.0 79.7L57.6 79.9L58.3 80.0L59.0 80.0L61.0 80.0L61.7 80.0L62.4 79.9L63.0 79.7L63.7 79.5L64.3 79.2L64.9 78.8L65.4 78.4L65.9 77.9L66.4 77.4L66.8 76.9L67.2 76.3L67.5 75.7L67.7 75.0L67.9 74.4L68.0 73.7L68.0 73.0L68.0 65.0L68.0 64.3L67.9 63.6L67.7 63.0L67.5 62.3L67.2 61.7L66.8 61.1L66.4 60.6L65.9 60.1L65.4 59.6L64.9 59.2L64.3 58.8L63.7 58.5L63.0 58.3L62.4 58.1L61.7 58.0L61.0 58.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "stone2",
+       "kind": "flat",
+       "v": 0,
+       "d": "M139.0 58.0L138.3 58.0L137.6 58.1L137.0 58.3L136.3 58.5L135.7 58.8L135.1 59.2L134.6 59.6L134.1 60.1L133.6 60.6L133.2 61.1L132.8 61.7L132.5 62.3L132.3 63.0L132.1 63.6L132.0 64.3L132.0 65.0L132.0 73.0L132.0 73.7L132.1 74.4L132.3 75.0L132.5 75.7L132.8 76.3L133.2 76.9L133.6 77.4L134.1 77.9L134.6 78.4L135.1 78.8L135.7 79.2L136.3 79.5L137.0 79.7L137.6 79.9L138.3 80.0L139.0 80.0L141.0 80.0L141.7 80.0L142.4 79.9L143.0 79.7L143.7 79.5L144.3 79.2L144.9 78.8L145.4 78.4L145.9 77.9L146.4 77.4L146.8 76.9L147.2 76.3L147.5 75.7L147.7 75.0L147.9 74.4L148.0 73.7L148.0 73.0L148.0 65.0L148.0 64.3L147.9 63.6L147.7 63.0L147.5 62.3L147.2 61.7L146.8 61.1L146.4 60.6L145.9 60.1L145.4 59.6L144.9 59.2L144.3 58.8L143.7 58.5L143.0 58.3L142.4 58.1L141.7 58.0L141.0 58.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "lighthouse",
+       "kind": "flat",
+       "v": 0,
+       "d": "M93.0 74.0L96.0 46.0L104.0 46.0L107.0 74.0Z",
+       "rule": "evenodd"
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "idea": "Shown: the keeper. Absent: the lamp. Slot: he stands in the lantern room, beams pour out of him. Similarity (he has been the light).",
+     "pivot": [],
+     "canvas": {
+      "w": 120,
+      "h": 160
+     },
+     "background": 0,
+     "layers": [
+      {
+       "id": "tower",
+       "kind": "flat",
+       "v": 2,
+       "d": "M44.0 160.0L50.0 70.0L70.0 70.0L76.0 160.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "room",
+       "kind": "flat",
+       "v": 2,
+       "d": "M46.0 34.0L74.0 34.0L74.0 64.0L46.0 64.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "head",
+       "kind": "flat",
+       "v": 0,
+       "d": "M64.0 41.0L64.0 40.8L64.0 40.6L64.0 40.4L63.9 40.2L63.9 40.0L63.8 39.8L63.8 39.7L63.7 39.5L63.6 39.3L63.5 39.1L63.4 38.9L63.3 38.8L63.2 38.6L63.1 38.5L63.0 38.3L62.8 38.2L62.7 38.0L62.5 37.9L62.4 37.8L62.2 37.7L62.1 37.6L61.9 37.5L61.7 37.4L61.5 37.3L61.3 37.2L61.2 37.2L61.0 37.1L60.8 37.1L60.6 37.0L60.4 37.0L60.2 37.0L60.0 37.0L59.8 37.0L59.6 37.0L59.4 37.0L59.2 37.1L59.0 37.1L58.8 37.2L58.7 37.2L58.5 37.3L58.3 37.4L58.1 37.5L57.9 37.6L57.8 37.7L57.6 37.8L57.5 37.9L57.3 38.0L57.2 38.2L57.0 38.3L56.9 38.5L56.8 38.6L56.7 38.8L56.6 38.9L56.5 39.1L56.4 39.3L56.3 39.5L56.2 39.7L56.2 39.8L56.1 40.0L56.1 40.2L56.0 40.4L56.0 40.6L56.0 40.8L56.0 41.0L56.0 41.2L56.0 41.4L56.0 41.6L56.1 41.8L56.1 42.0L56.2 42.2L56.2 42.3L56.3 42.5L56.4 42.7L56.5 42.9L56.6 43.1L56.7 43.2L56.8 43.4L56.9 43.5L57.0 43.7L57.2 43.8L57.3 44.0L57.5 44.1L57.6 44.2L57.8 44.3L57.9 44.4L58.1 44.5L58.3 44.6L58.5 44.7L58.7 44.8L58.8 44.8L59.0 44.9L59.2 44.9L59.4 45.0L59.6 45.0L59.8 45.0L60.0 45.0L60.2 45.0L60.4 45.0L60.6 45.0L60.8 44.9L61.0 44.9L61.2 44.8L61.3 44.8L61.5 44.7L61.7 44.6L61.9 44.5L62.1 44.4L62.2 44.3L62.4 44.2L62.5 44.1L62.7 44.0L62.8 43.8L63.0 43.7L63.1 43.5L63.2 43.4L63.3 43.2L63.4 43.1L63.5 42.9L63.6 42.7L63.7 42.5L63.8 42.3L63.8 42.2L63.9 42.0L63.9 41.8L64.0 41.6L64.0 41.4L64.0 41.2Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "body",
+       "kind": "flat",
+       "v": 0,
+       "d": "M54.0 47.0L66.0 47.0L64.0 64.0L56.0 64.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "beams",
+       "kind": "flat",
+       "v": 2,
+       "d": "M74.0 40.0L120.0 20.0L120.0 64.0Z",
+       "rule": "evenodd"
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "idea": "Shown: a lighthouse. Absent: the bedside candle. Slot: an enamel candlestick with ring handle on a night table. Similarity (going to bed for the last time).",
+     "pivot": [],
+     "canvas": {
+      "w": 140,
+      "h": 140
+     },
+     "background": 2,
+     "layers": [
+      {
+       "id": "table",
+       "kind": "flat",
+       "v": 0,
+       "d": "M0.0 118.0L140.0 118.0L140.0 140.0L0.0 140.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "dish",
+       "kind": "flat",
+       "v": 0,
+       "d": "M34.0 110.0L106.0 110.0L100.0 118.0L40.0 118.0Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "handle",
+       "kind": "flat",
+       "v": 0,
+       "d": "M120.0 106.0L120.0 105.6L120.0 105.2L119.9 104.8L119.8 104.4L119.8 104.1L119.7 103.7L119.5 103.3L119.4 102.9L119.2 102.6L119.1 102.2L118.9 101.9L118.7 101.6L118.4 101.2L118.2 100.9L117.9 100.6L117.7 100.3L117.4 100.1L117.1 99.8L116.8 99.6L116.4 99.3L116.1 99.1L115.8 98.9L115.4 98.8L115.1 98.6L114.7 98.5L114.3 98.3L113.9 98.2L113.6 98.2L113.2 98.1L112.8 98.0L112.4 98.0L112.0 98.0L111.6 98.0L111.2 98.0L110.8 98.1L110.4 98.2L110.1 98.2L109.7 98.3L109.3 98.5L108.9 98.6L108.6 98.8L108.2 98.9L107.9 99.1L107.6 99.3L107.2 99.6L106.9 99.8L106.6 100.1L106.3 100.3L106.1 100.6L105.8 100.9L105.6 101.2L105.3 101.6L105.1 101.9L104.9 102.2L104.8 102.6L104.6 102.9L104.5 103.3L104.3 103.7L104.2 104.1L104.2 104.4L104.1 104.8L104.0 105.2L104.0 105.6L104.0 106.0L104.0 106.4L104.0 106.8L104.1 107.2L104.2 107.6L104.2 107.9L104.3 108.3L104.5 108.7L104.6 109.1L104.8 109.4L104.9 109.8L105.1 110.1L105.3 110.4L105.6 110.8L105.8 111.1L106.1 111.4L106.3 111.7L106.6 111.9L106.9 112.2L107.2 112.4L107.6 112.7L107.9 112.9L108.2 113.1L108.6 113.2L108.9 113.4L109.3 113.5L109.7 113.7L110.1 113.8L110.4 113.8L110.8 113.9L111.2 114.0L111.6 114.0L112.0 114.0L112.4 114.0L112.8 114.0L113.2 113.9L113.6 113.8L113.9 113.8L114.3 113.7L114.7 113.5L115.1 113.4L115.4 113.2L115.8 113.1L116.1 112.9L116.4 112.7L116.8 112.4L117.1 112.2L117.4 111.9L117.7 111.7L117.9 111.4L118.2 111.1L118.4 110.8L118.7 110.4L118.9 110.1L119.1 109.8L119.2 109.4L119.4 109.1L119.5 108.7L119.7 108.3L119.8 107.9L119.8 107.6L119.9 107.2L120.0 106.8L120.0 106.4Z",
+       "rule": "evenodd"
+      },
+      {
+       "id": "lighthouse",
+       "kind": "flat",
+       "v": 0,
+       "d": "M62.0 110.0L65.0 40.0L75.0 40.0L78.0 110.0Z",
+       "rule": "evenodd"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'contact_sheet' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "picture + text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 27,
+   "kind": "message",
+   "role": "assistant",
+   "text": "T3 is the replacement with a self-explaining slot (lantern room + beam). T2 and T4 read as crosses. Block in T3 on a tall canvas, tower left of centre, mid sky so the dark silhouette holds."
+  },
+  {
+   "i": 28,
+   "kind": "tool_call",
+   "id": "call_28",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "M",
+    "stage": "masses",
+    "w": 128,
+    "h": 200,
+    "background": 1,
+    "idea": "from T3"
+   },
+   "state_before": {
+    "active": "T4",
+    "stage": "thumbnails",
+    "thumbnails": 4,
+    "masses": 0,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas M (masses, 128x200, background v1) is active.",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": []
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas T4 -> M"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 29,
+   "kind": "tool_call",
+   "id": "call_29",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "sea",
+    "points": [
+     [
+      0,
+      176
+     ],
+     [
+      32,
+      172,
+      "s"
+     ],
+     [
+      64,
+      176,
+      "s"
+     ],
+     [
+      96,
+      172,
+      "s"
+     ],
+     [
+      128,
+      176
+     ],
+     [
+      128,
+      200
+     ],
+     [
+      0,
+      200
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 0,
+    "painted": 0,
+    "history": 0
+   },
+   "result": {
+    "ok": true,
+    "text": "sea: x 0-128, y 172-200, area 13.1% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 0->1, painted 0->1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 30,
+   "kind": "tool_call",
+   "id": "call_30",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "beam",
+    "points": [
+     [
+      60,
+      56
+     ],
+     [
+      128,
+      26
+     ],
+     [
+      128,
+      108
+     ],
+     [
+      60,
+      76
+     ]
+    ],
+    "v": 2
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 1,
+    "painted": 1,
+    "history": 1
+   },
+   "result": {
+    "ok": true,
+    "text": "beam: x 60-128, y 26-108, area 13.5% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 1->2, painted 1->2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 31,
+   "kind": "tool_call",
+   "id": "call_31",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "tower",
+    "points": [
+     [
+      30,
+      184
+     ],
+     [
+      38,
+      96
+     ],
+     [
+      58,
+      96
+     ],
+     [
+      66,
+      184
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 2,
+    "painted": 2,
+    "history": 2
+   },
+   "result": {
+    "ok": true,
+    "text": "tower: x 30-66, y 96-184, area 9.6% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 2->3, painted 2->3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 32,
+   "kind": "tool_call",
+   "id": "call_32",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "gallery",
+    "kind": "rect",
+    "x": 22,
+    "y": 88,
+    "w": 52,
+    "h": 8,
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 3,
+    "painted": 3,
+    "history": 3
+   },
+   "result": {
+    "ok": true,
+    "text": "gallery: x 22-74, y 88-96, area 1.6% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 3->4, painted 3->4"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 33,
+   "kind": "tool_call",
+   "id": "call_33",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "roof",
+    "points": [
+     [
+      22,
+      42
+     ],
+     [
+      48,
+      22
+     ],
+     [
+      74,
+      42
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 4,
+    "painted": 4,
+    "history": 4
+   },
+   "result": {
+    "ok": true,
+    "text": "roof: x 22-74, y 22-42, area 2.0% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 4->5, painted 4->5"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 34,
+   "kind": "tool_call",
+   "id": "call_34",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "room",
+    "kind": "rect",
+    "x": 26,
+    "y": 42,
+    "w": 44,
+    "h": 46,
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 5,
+    "painted": 5,
+    "history": 5
+   },
+   "result": {
+    "ok": true,
+    "text": "room: x 26-70, y 42-88, area 7.9% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 6,
+    "painted": 6,
+    "history": 6
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 5->6, painted 5->6"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 35,
+   "kind": "tool_call",
+   "id": "call_35",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "glass",
+    "kind": "rect",
+    "x": 31,
+    "y": 42,
+    "w": 34,
+    "h": 46,
+    "v": 2
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 6,
+    "painted": 6,
+    "history": 6
+   },
+   "result": {
+    "ok": true,
+    "text": "glass: x 31-65, y 42-88, area 6.1% of frame, 1 part(s), 0 hole(s), painted v2",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 7,
+    "painted": 7,
+    "history": 7
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 6->7, painted 6->7"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 36,
+   "kind": "tool_call",
+   "id": "call_36",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "head",
+    "kind": "ellipse",
+    "x": 48,
+    "y": 53,
+    "w": 9,
+    "h": 9,
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 7,
+    "painted": 7,
+    "history": 7
+   },
+   "result": {
+    "ok": true,
+    "text": "head: x 44-52, y 48-58, area 0.2% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 8,
+    "painted": 8,
+    "history": 8
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 7->8, painted 7->8"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 37,
+   "kind": "tool_call",
+   "id": "call_37",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "body",
+    "points": [
+     [
+      42,
+      59
+     ],
+     [
+      54,
+      59
+     ],
+     [
+      53,
+      88
+     ],
+     [
+      43,
+      88
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 8,
+    "painted": 8,
+    "history": 8
+   },
+   "result": {
+    "ok": true,
+    "text": "body: x 42-54, y 59-88, area 1.2% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M42.0 59.0L54.0 59.0L53.0 88.0L43.0 88.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 8->9, painted 8->9"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 38,
+   "kind": "tool_call",
+   "id": "call_38",
+   "tool": "contrast",
+   "class": "evaluate",
+   "args": {},
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "sea (v0): 73% of its outline is visible; around it is v0 27%, v1 73%\nbeam (v2): 80% of its outline is visible; around it is v1 78%, v2 20%\ntower (v0): 67% of its outline is visible; around it is v0 33%, v1 67%\ngallery (v0): 67% of its outline is visible; around it is v0 33%, v1 47%, v2 20%\nroof (v0): 90% of its outline is visible; around it is v0 10%, v1 57%, v2 33%\nroom (v0): 75% of its outline is visible; around it is v0 25%, v1 51%, v2 25%\nglass (v2): 100% of its outline is visible; around it is v0 100%\nhead (v0): 100% of its outline is visible; around it is v2 100%\nbody (v0): 88% of its outline is visible; around it is v0 12%, v2 88%",
+    "image": null
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'contrast' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 39,
+   "kind": "tool_call",
+   "id": "call_39",
+   "tool": "pivot_test",
+   "class": "evaluate",
+   "args": {
+    "pivot": [
+     "head",
+     "body"
+    ]
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "Left: full with grid; middle: pivot ['head', 'body'] removed; right: 48 px stamp. Removing the pivot changes 1.5% of the frame.",
+    "image": "re-render scene_after"
+   },
+   "state_after": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "scene_after": {
+    "id": "M",
+    "idea": "from T3",
+    "pivot": [
+     "head",
+     "body"
+    ],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M42.0 59.0L54.0 59.0L53.0 88.0L43.0 88.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pivot_test' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "picture + text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    },
+    {
+     "name": "no_flags",
+     "group": "design",
+     "pass": true,
+     "detail": "none"
+    },
+    {
+     "name": "hot_spot_on_pivot",
+     "group": "design",
+     "pass": true,
+     "detail": "hot spot at [0.42, 0.25]"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 40,
+   "kind": "message",
+   "role": "assistant",
+   "text": "Every outline is visible and the hot spot sits on the keeper. At stamp size he is a stub: give him open arms and legs so he reads as a man."
+  },
+  {
+   "i": 41,
+   "kind": "tool_call",
+   "id": "call_41",
+   "tool": "canvas",
+   "class": "build",
+   "args": {
+    "id": "D",
+    "stage": "develop",
+    "from": "M"
+   },
+   "state_before": {
+    "active": "M",
+    "stage": "masses",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 0,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "Canvas D (develop, 128x200, background v1) is active. Copied 9 calls from M.",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M42.0 59.0L54.0 59.0L53.0 88.0L43.0 88.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'canvas' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "active canvas M -> D"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 42,
+   "kind": "tool_call",
+   "id": "call_42",
+   "tool": "delete",
+   "class": "build",
+   "args": {
+    "id": "body"
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "deleted body",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 8,
+    "painted": 8,
+    "history": 8
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'delete' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 9->8, painted 9->8"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 43,
+   "kind": "tool_call",
+   "id": "call_43",
+   "tool": "pen",
+   "class": "build",
+   "args": {
+    "id": "body",
+    "points": [
+     [
+      41,
+      61
+     ],
+     [
+      55,
+      61
+     ],
+     [
+      66,
+      72
+     ],
+     [
+      64,
+      75
+     ],
+     [
+      55,
+      68
+     ],
+     [
+      56,
+      88
+     ],
+     [
+      50,
+      88
+     ],
+     [
+      50,
+      78
+     ],
+     [
+      46,
+      78
+     ],
+     [
+      46,
+      88
+     ],
+     [
+      40,
+      88
+     ],
+     [
+      41,
+      68
+     ],
+     [
+      32,
+      75
+     ],
+     [
+      30,
+      72
+     ]
+    ],
+    "v": 0
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 8,
+    "painted": 8,
+    "history": 8
+   },
+   "result": {
+    "ok": true,
+    "text": "body: x 30-66, y 61-88, area 1.9% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M52.5 53.0L52.5 52.8L52.5 52.6L52.5 52.3L52.4 52.1L52.4 51.9L52.3 51.7L52.2 51.5L52.2 51.3L52.1 51.1L52.0 50.9L51.9 50.7L51.7 50.5L51.6 50.3L51.5 50.1L51.3 50.0L51.2 49.8L51.0 49.7L50.9 49.5L50.7 49.4L50.5 49.3L50.3 49.1L50.1 49.0L49.9 48.9L49.7 48.8L49.5 48.8L49.3 48.7L49.1 48.6L48.9 48.6L48.7 48.5L48.4 48.5L48.2 48.5L48.0 48.5L47.8 48.5L47.6 48.5L47.3 48.5L47.1 48.6L46.9 48.6L46.7 48.7L46.5 48.8L46.3 48.8L46.1 48.9L45.9 49.0L45.7 49.1L45.5 49.3L45.3 49.4L45.1 49.5L45.0 49.7L44.8 49.8L44.7 50.0L44.5 50.1L44.4 50.3L44.3 50.5L44.1 50.7L44.0 50.9L43.9 51.1L43.8 51.3L43.8 51.5L43.7 51.7L43.6 51.9L43.6 52.1L43.5 52.3L43.5 52.6L43.5 52.8L43.5 53.0L43.5 53.2L43.5 53.4L43.5 53.7L43.6 53.9L43.6 54.1L43.7 54.3L43.8 54.5L43.8 54.7L43.9 54.9L44.0 55.1L44.1 55.3L44.3 55.5L44.4 55.7L44.5 55.9L44.7 56.0L44.8 56.2L45.0 56.3L45.1 56.5L45.3 56.6L45.5 56.7L45.7 56.9L45.9 57.0L46.1 57.1L46.3 57.2L46.5 57.2L46.7 57.3L46.9 57.4L47.1 57.4L47.3 57.5L47.6 57.5L47.8 57.5L48.0 57.5L48.2 57.5L48.4 57.5L48.7 57.5L48.9 57.4L49.1 57.4L49.3 57.3L49.5 57.2L49.7 57.2L49.9 57.1L50.1 57.0L50.3 56.9L50.5 56.7L50.7 56.6L50.9 56.5L51.0 56.3L51.2 56.2L51.3 56.0L51.5 55.9L51.6 55.7L51.7 55.5L51.9 55.3L52.0 55.1L52.1 54.9L52.2 54.7L52.2 54.5L52.3 54.3L52.4 54.1L52.4 53.9L52.5 53.7L52.5 53.4L52.5 53.2Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pen' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 8->9, painted 8->9"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 44,
+   "kind": "tool_call",
+   "id": "call_44",
+   "tool": "edit",
+   "class": "build",
+   "args": {
+    "id": "head",
+    "set": {
+     "w": 13,
+     "h": 13,
+     "y": 52
+    }
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "head: x 42-54, y 46-58, area 0.5% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'edit' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 9->9, painted 9->9"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 45,
+   "kind": "tool_call",
+   "id": "call_45",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "spire",
+    "kind": "rect",
+    "x": 46,
+    "y": 10,
+    "w": 4,
+    "h": 12,
+    "v": 0
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 9,
+    "painted": 9,
+    "history": 9
+   },
+   "result": {
+    "ok": true,
+    "text": "spire: x 46-50, y 10-22, area 0.2% of frame, 1 part(s), 0 hole(s), painted v0",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 10,
+    "painted": 10,
+    "history": 10
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "spire",
+      "kind": "flat",
+      "v": 0,
+      "d": "M46.0 10.0L50.0 10.0L50.0 22.0L46.0 22.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 9->10, painted 9->10"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 46,
+   "kind": "tool_call",
+   "id": "call_46",
+   "tool": "prim",
+   "class": "build",
+   "args": {
+    "id": "door",
+    "kind": "rect",
+    "x": 44,
+    "y": 164,
+    "w": 8,
+    "h": 14,
+    "v": 1
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 10,
+    "painted": 10,
+    "history": 10
+   },
+   "result": {
+    "ok": true,
+    "text": "door: x 44-52, y 164-178, area 0.4% of frame, 1 part(s), 0 hole(s), painted v1",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "spire",
+      "kind": "flat",
+      "v": 0,
+      "d": "M46.0 10.0L50.0 10.0L50.0 22.0L46.0 22.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "door",
+      "kind": "flat",
+      "v": 1,
+      "d": "M44.0 164.0L52.0 164.0L52.0 178.0L44.0 178.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'prim' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "state_advanced",
+     "group": "state",
+     "pass": true,
+     "detail": "history 10->11, painted 10->11"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 47,
+   "kind": "tool_call",
+   "id": "call_47",
+   "tool": "contrast",
+   "class": "evaluate",
+   "args": {
+    "id": "body"
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "result": {
+    "ok": true,
+    "text": "body (v0): 86% of its outline is visible; around it is v0 14%, v2 86%",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'contrast' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 48,
+   "kind": "tool_call",
+   "id": "call_48",
+   "tool": "stamp",
+   "class": "evaluate",
+   "args": {},
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "result": {
+    "ok": true,
+    "text": "Whole poster at 48 px (shown 3x).",
+    "image": "re-render scene_after"
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "spire",
+      "kind": "flat",
+      "v": 0,
+      "d": "M46.0 10.0L50.0 10.0L50.0 22.0L46.0 22.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "door",
+      "kind": "flat",
+      "v": 1,
+      "d": "M44.0 164.0L52.0 164.0L52.0 178.0L44.0 178.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'stamp' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "picture + text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 49,
+   "kind": "tool_call",
+   "id": "call_49",
+   "tool": "pivot_test",
+   "class": "evaluate",
+   "args": {
+    "pivot": [
+     "head",
+     "body"
+    ]
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "result": {
+    "ok": true,
+    "text": "Left: full with grid; middle: pivot ['head', 'body'] removed; right: 48 px stamp. Removing the pivot changes 2.3% of the frame.",
+    "image": "re-render scene_after"
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "scene_after": {
+    "id": "D",
+    "idea": "",
+    "pivot": [
+     "head",
+     "body"
+    ],
+    "canvas": {
+     "w": 128,
+     "h": 200
+    },
+    "background": 1,
+    "layers": [
+     {
+      "id": "sea",
+      "kind": "flat",
+      "v": 0,
+      "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "beam",
+      "kind": "flat",
+      "v": 2,
+      "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "tower",
+      "kind": "flat",
+      "v": 0,
+      "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "gallery",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "roof",
+      "kind": "flat",
+      "v": 0,
+      "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "room",
+      "kind": "flat",
+      "v": 0,
+      "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "glass",
+      "kind": "flat",
+      "v": 2,
+      "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "head",
+      "kind": "flat",
+      "v": 0,
+      "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "body",
+      "kind": "flat",
+      "v": 0,
+      "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "spire",
+      "kind": "flat",
+      "v": 0,
+      "d": "M46.0 10.0L50.0 10.0L50.0 22.0L46.0 22.0Z",
+      "rule": "evenodd"
+     },
+     {
+      "id": "door",
+      "kind": "flat",
+      "v": 1,
+      "d": "M44.0 164.0L52.0 164.0L52.0 178.0L44.0 178.0Z",
+      "rule": "evenodd"
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'pivot_test' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "picture + text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    },
+    {
+     "name": "no_flags",
+     "group": "design",
+     "pass": true,
+     "detail": "none"
+    },
+    {
+     "name": "hot_spot_on_pivot",
+     "group": "design",
+     "pass": true,
+     "detail": "hot spot at [0.42, 0.25]"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 50,
+   "kind": "tool_call",
+   "id": "call_50",
+   "tool": "composition",
+   "class": "evaluate",
+   "args": {},
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "result": {
+    "ok": true,
+    "text": "{\"aspect\": 0.64, \"masses\": 5, \"largest_mass\": 0.339, \"mass_sizes\": [0.339, 0.292, 0.201, 0.122, 0.026], \"edge_density\": 0.127, \"hot_spot\": [0.42, 0.25], \"hot_spot_on_pivot\": true, \"weight_offset\": [-0.07, 0.19], \"value_share\": [0.289, 0.547, 0.164]}",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'composition' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "evaluate_is_read_only",
+     "group": "state",
+     "pass": true,
+     "detail": "canvas unchanged"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 51,
+   "kind": "tool_call",
+   "id": "call_51",
+   "tool": "submit",
+   "class": "terminal",
+   "args": {
+    "shown": "man",
+    "absent": "lighthouse lamp",
+    "slot": "the lantern room at the top of a lighthouse",
+    "pivot": [
+     "head",
+     "body"
+    ],
+    "context": [
+     "sea",
+     "tower",
+     "gallery",
+     "roof",
+     "room",
+     "glass",
+     "beam",
+     "spire"
+    ],
+    "intention": "On his last night the keeper stands where the lamp should be, arms open, the lantern room glowing around him and the beam pouring out of him. Remove him and the lamp room is empty.",
+    "why": "Hot spot on the keeper; pivot_test shows an empty lamp room without him."
+   },
+   "state_before": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "result": {
+    "ok": true,
+    "text": "Submitted.",
+    "image": null
+   },
+   "state_after": {
+    "active": "D",
+    "stage": "develop",
+    "thumbnails": 4,
+    "masses": 1,
+    "develop": 1,
+    "pieces": 11,
+    "painted": 11,
+    "history": 11
+   },
+   "checks": [
+    {
+     "name": "tool_known",
+     "group": "tool",
+     "pass": true,
+     "detail": "'submit' is in the toolset"
+    },
+    {
+     "name": "args_valid",
+     "group": "args",
+     "pass": true,
+     "detail": "matches schema"
+    },
+    {
+     "name": "stage_rules",
+     "group": "args",
+     "pass": true,
+     "detail": "allowed here"
+    },
+    {
+     "name": "result_ok",
+     "group": "result",
+     "pass": true,
+     "detail": "text"
+    },
+    {
+     "name": "pivot_ids_exist",
+     "group": "args",
+     "pass": true,
+     "detail": "head, body"
+    },
+    {
+     "name": "went_through_stages",
+     "group": "state",
+     "pass": true,
+     "detail": "last stage reached: develop"
+    },
+    {
+     "name": "replacement_declared",
+     "group": "args",
+     "pass": true,
+     "detail": "A='man' in the slot of B='lighthouse lamp' (the lantern room at the top of a lighthouse); setting pieces ['sea', 'tower', 'gallery', 'roof', 'room', 'glass', 'beam', 'spire']"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "i": 52,
+   "kind": "eval",
+   "name": "code_checks",
+   "pass": true,
+   "checks": [
+    {
+     "name": "no_flags",
+     "group": "e2e",
+     "pass": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "kind": "eval",
+   "name": "blind_decode",
+   "pass": null,
+   "result": {
+    "decode": null,
+    "ablate_decode": null
+   },
+   "checks": [
+    {
+     "name": "shown_read",
+     "group": "e2e",
+     "pass": null,
+     "detail": "pending: needs a decoder key"
+    },
+    {
+     "name": "absent_not_drawn",
+     "group": "e2e",
+     "pass": null,
+     "detail": "pending: needs a decoder key"
+    },
+    {
+     "name": "absent_inferred",
+     "group": "e2e",
+     "pass": null,
+     "detail": "pending: needs a decoder key"
+    },
+    {
+     "name": "shown_gone",
+     "group": "e2e",
+     "pass": null,
+     "detail": "pending: needs a decoder key"
+    },
+    {
+     "name": "slot_kept",
+     "group": "e2e",
+     "pass": null,
+     "detail": "pending: needs a decoder key"
+    }
+   ]
+  }
+ ],
+ "output": {
+  "spec": {
+   "canvas": {
+    "w": 128,
+    "h": 200
+   },
+   "background": 1,
+   "layers": [
+    {
+     "id": "sea",
+     "kind": "flat",
+     "v": 0,
+     "d": "M0.0 176.0L0.2 176.0L0.9 175.8L2.0 175.6L3.5 175.4L5.3 175.1L7.3 174.7L9.6 174.4L12.0 174.0L14.6 173.6L17.2 173.3L19.9 172.9L22.5 172.6L25.1 172.4L27.6 172.2L29.9 172.0L32.0 172.0L34.0 172.0L36.0 172.2L38.0 172.4L40.0 172.6L42.0 172.9L44.0 173.3L46.0 173.6L48.0 174.0L50.0 174.4L52.0 174.7L54.0 175.1L56.0 175.4L58.0 175.6L60.0 175.8L62.0 176.0L64.0 176.0L66.0 176.0L68.0 175.8L70.0 175.6L72.0 175.4L74.0 175.1L76.0 174.7L78.0 174.4L80.0 174.0L82.0 173.6L84.0 173.3L86.0 172.9L88.0 172.6L90.0 172.4L92.0 172.2L94.0 172.0L96.0 172.0L98.1 172.0L100.4 172.2L102.9 172.4L105.5 172.6L108.1 172.9L110.8 173.3L113.4 173.6L116.0 174.0L118.4 174.4L120.7 174.7L122.7 175.1L124.5 175.4L126.0 175.6L127.1 175.8L127.8 176.0L128.0 176.0L128.0 176.3L128.0 177.0L128.0 178.2L128.0 179.8L128.0 181.6L128.0 183.6L128.0 185.8L128.0 188.0L128.0 190.2L128.0 192.4L128.0 194.4L128.0 196.2L128.0 197.8L128.0 199.0L128.0 199.7L128.0 200.0L126.6 200.0L122.5 200.0L116.2 200.0L108.0 200.0L98.3 200.0L87.5 200.0L75.9 200.0L64.0 200.0L52.1 200.0L40.5 200.0L29.7 200.0L20.0 200.0L11.8 200.0L5.5 200.0L1.4 200.0L0.0 200.0L0.0 199.7L0.0 199.0L0.0 197.8L0.0 196.2L0.0 194.4L0.0 192.4L0.0 190.2L0.0 188.0L0.0 185.8L0.0 183.6L0.0 181.6L0.0 179.8L0.0 178.2L0.0 177.0L0.0 176.3Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "beam",
+     "kind": "flat",
+     "v": 2,
+     "d": "M60.0 56.0L128.0 26.0L128.0 108.0L60.0 76.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "tower",
+     "kind": "flat",
+     "v": 0,
+     "d": "M30.0 184.0L38.0 96.0L58.0 96.0L66.0 184.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "gallery",
+     "kind": "flat",
+     "v": 0,
+     "d": "M22.0 88.0L74.0 88.0L74.0 96.0L22.0 96.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "roof",
+     "kind": "flat",
+     "v": 0,
+     "d": "M22.0 42.0L48.0 22.0L74.0 42.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "room",
+     "kind": "flat",
+     "v": 0,
+     "d": "M26.0 42.0L70.0 42.0L70.0 88.0L26.0 88.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "glass",
+     "kind": "flat",
+     "v": 2,
+     "d": "M31.0 42.0L65.0 42.0L65.0 88.0L31.0 88.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "head",
+     "kind": "flat",
+     "v": 0,
+     "d": "M54.5 52.0L54.5 51.7L54.5 51.4L54.4 51.0L54.4 50.7L54.3 50.4L54.2 50.1L54.1 49.8L54.0 49.5L53.9 49.2L53.7 48.9L53.6 48.7L53.4 48.4L53.2 48.1L53.0 47.9L52.8 47.6L52.6 47.4L52.4 47.2L52.1 47.0L51.9 46.8L51.6 46.6L51.3 46.4L51.1 46.3L50.8 46.1L50.5 46.0L50.2 45.9L49.9 45.8L49.6 45.7L49.3 45.6L49.0 45.6L48.6 45.5L48.3 45.5L48.0 45.5L47.7 45.5L47.4 45.5L47.0 45.6L46.7 45.6L46.4 45.7L46.1 45.8L45.8 45.9L45.5 46.0L45.2 46.1L44.9 46.3L44.7 46.4L44.4 46.6L44.1 46.8L43.9 47.0L43.6 47.2L43.4 47.4L43.2 47.6L43.0 47.9L42.8 48.1L42.6 48.4L42.4 48.7L42.3 48.9L42.1 49.2L42.0 49.5L41.9 49.8L41.8 50.1L41.7 50.4L41.6 50.7L41.6 51.0L41.5 51.4L41.5 51.7L41.5 52.0L41.5 52.3L41.5 52.6L41.6 53.0L41.6 53.3L41.7 53.6L41.8 53.9L41.9 54.2L42.0 54.5L42.1 54.8L42.3 55.1L42.4 55.3L42.6 55.6L42.8 55.9L43.0 56.1L43.2 56.4L43.4 56.6L43.6 56.8L43.9 57.0L44.1 57.2L44.4 57.4L44.7 57.6L44.9 57.7L45.2 57.9L45.5 58.0L45.8 58.1L46.1 58.2L46.4 58.3L46.7 58.4L47.0 58.4L47.4 58.5L47.7 58.5L48.0 58.5L48.3 58.5L48.6 58.5L49.0 58.4L49.3 58.4L49.6 58.3L49.9 58.2L50.2 58.1L50.5 58.0L50.8 57.9L51.1 57.7L51.3 57.6L51.6 57.4L51.9 57.2L52.1 57.0L52.4 56.8L52.6 56.6L52.8 56.4L53.0 56.1L53.2 55.9L53.4 55.6L53.6 55.3L53.7 55.1L53.9 54.8L54.0 54.5L54.1 54.2L54.2 53.9L54.3 53.6L54.4 53.3L54.4 53.0L54.5 52.6L54.5 52.3Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "body",
+     "kind": "flat",
+     "v": 0,
+     "d": "M41.0 61.0L55.0 61.0L66.0 72.0L64.0 75.0L55.0 68.0L56.0 88.0L50.0 88.0L50.0 78.0L46.0 78.0L46.0 88.0L40.0 88.0L41.0 68.0L32.0 75.0L30.0 72.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "spire",
+     "kind": "flat",
+     "v": 0,
+     "d": "M46.0 10.0L50.0 10.0L50.0 22.0L46.0 22.0Z",
+     "rule": "evenodd"
+    },
+    {
+     "id": "door",
+     "kind": "flat",
+     "v": 1,
+     "d": "M44.0 164.0L52.0 164.0L52.0 178.0L44.0 178.0Z",
+     "rule": "evenodd"
+    }
+   ]
+  },
+  "pivot": [
+   "head",
+   "body"
+  ],
+  "intention": "On his last night the keeper stands where the lamp should be, arms open, the lantern room glowing around him and the beam pouring out of him. Remove him and the lamp room is empty.",
+  "concepts": [
+   "man",
+   "lighthouse lamp"
+  ],
+  "why": "Hot spot on the keeper; pivot_test shows an empty lamp room without him.",
+  "shown": "man",
+  "absent": "lighthouse lamp",
+  "slot": "the lantern room at the top of a lighthouse",
+  "context": [
+   "sea",
+   "tower",
+   "gallery",
+   "roof",
+   "room",
+   "glass",
+   "beam",
+   "spire"
+  ],
+  "decode": null,
+  "ablate_decode": null
+ },
+ "grader": {
+  "pass": null,
+  "score": {
+   "end_to_end": null,
+   "steps_passed": 47,
+   "steps_failed": 0,
+   "design_warnings": 0
+  },
+  "first_failure": null,
+  "detail": "end-to-end pending blind decode"
+ },
+ "meta": {
+  "n_steps": 54,
+  "n_tool_calls": 47,
+  "renders": 4,
+  "failed_calls": 0,
+  "submitted": true,
+  "build_calls": 39,
+  "evaluate_calls": 7,
+  "canvases": {
+   "thumbnails": 4,
+   "masses": 1,
+   "develop": 1
+  }
+ }
+}

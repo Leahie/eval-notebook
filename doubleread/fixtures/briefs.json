@@ -1,0 +1,256 @@
+{
+ "_doc": "Frozen fixture set for the prompt-to-design stage. Add briefs, never edit one in place (make a new id), so runs stay comparable. Spread: 10 formats/domains x 3 difficulty levels (easy = concrete subject named, medium = situation, hard = abstract idea).",
+ "briefs": [
+  {
+   "id": "B01",
+   "brief": "Poster for a play about a family secret.",
+   "domain": "theatre",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B02",
+   "brief": "Poster for a film about an ambitious junior employee.",
+   "domain": "film",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B03",
+   "brief": "Logo for a tool that turns 3D models into clickable prototypes.",
+   "domain": "logo",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B04",
+   "brief": "Poster for a documentary about a lighthouse keeper's last night.",
+   "domain": "film",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B05",
+   "brief": "Poster for a lecture series on how bees navigate by the sun.",
+   "domain": "science",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B06",
+   "brief": "Book cover for a memoir about leaving a small fishing town.",
+   "domain": "book",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B07",
+   "brief": "Poster for a campaign against overfishing.",
+   "domain": "advocacy",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B08",
+   "brief": "Album cover for a jazz record about insomnia.",
+   "domain": "music",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B09",
+   "brief": "Logo for a bakery that opens at 4 AM.",
+   "domain": "logo",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B10",
+   "brief": "Book cover for a thriller about a hacked pacemaker.",
+   "domain": "book",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B11",
+   "brief": "Poster for a public health campaign on hearing loss from loud music.",
+   "domain": "health",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B12",
+   "brief": "Editorial illustration for an article on remote work loneliness.",
+   "domain": "editorial",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B13",
+   "brief": "Poster for a chess tournament held in a prison.",
+   "domain": "event",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B14",
+   "brief": "Book cover for a novel about twins separated at birth.",
+   "domain": "book",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B15",
+   "brief": "Poster for a climate talk about melting glaciers.",
+   "domain": "science",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B16",
+   "brief": "Logo for a bike repair shop run by former surgeons.",
+   "domain": "logo",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B17",
+   "brief": "Poster for an opera about a jealous king.",
+   "domain": "theatre",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B18",
+   "brief": "Editorial illustration for an essay on inflation.",
+   "domain": "editorial",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B19",
+   "brief": "Poster for a film about a deep-sea diver who loses her memory.",
+   "domain": "film",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B20",
+   "brief": "Book cover for a cookbook of grandmother's recipes.",
+   "domain": "book",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B21",
+   "brief": "Poster for a festival of night photography.",
+   "domain": "event",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B22",
+   "brief": "Logo for a library that lends tools instead of books.",
+   "domain": "logo",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B23",
+   "brief": "Editorial illustration for an article about online privacy.",
+   "domain": "editorial",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B24",
+   "brief": "Poster for a marathon run through a desert.",
+   "domain": "sport",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B25",
+   "brief": "Book cover for a poetry collection about grief.",
+   "domain": "book",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B26",
+   "brief": "Poster for a museum show on ancient timekeeping.",
+   "domain": "culture",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B27",
+   "brief": "Poster for a film about a con artist posing as a priest.",
+   "domain": "film",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B28",
+   "brief": "Logo for an app that helps people sleep.",
+   "domain": "logo",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B29",
+   "brief": "Editorial illustration for an article on burnout in nursing.",
+   "domain": "editorial",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B30",
+   "brief": "Poster for a campaign to protect city trees.",
+   "domain": "advocacy",
+   "difficulty": "easy"
+  },
+  {
+   "id": "B31",
+   "brief": "Book cover for a spy novel set in a ballet company.",
+   "domain": "book",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B32",
+   "brief": "Poster for a talk on how the brain forms habits.",
+   "domain": "science",
+   "difficulty": "hard"
+  },
+  {
+   "id": "B33",
+   "brief": "Poster for a play about a soldier coming home.",
+   "domain": "theatre",
+   "difficulty": "medium"
+  },
+  {
+   "id": "B34",
+   "brief": "Album cover for an electronic record about tides.",
+   "domain": "music",
+   "difficulty": "medium"
+  }
+ ],
+ "controls": {
+  "_doc": "Positive controls must pass the grader, negative controls must fail it. A grader that misses either is not trusted.",
+  "positive": [
+   "K1"
+  ],
+  "negative": [
+   {
+    "id": "NEG1",
+    "why": "Single reading: only a keyhole, no person anywhere.",
+    "brief": "Poster for a play about a family secret.",
+    "concepts": [
+     "person in a doorway",
+     "keyhole"
+    ],
+    "distractors": [
+     "lamp",
+     "bottle",
+     "candle",
+     "chess piece",
+     "exclamation mark",
+     "tombstone"
+    ],
+    "pivot": [
+     "hole"
+    ],
+    "canvas": {
+     "w": 160,
+     "h": 160
+    },
+    "background": 2,
+    "layers": [
+     {
+      "id": "plate",
+      "kind": "flat",
+      "v": 1,
+      "d": "M40 20 H120 V140 H40 Z"
+     },
+     {
+      "id": "hole",
+      "kind": "flat",
+      "v": 0,
+      "d": "M80 44 A16 16 0 1 1 79.9 44 Z M72 68 H88 L96 116 H64 Z"
+     }
+    ]
+   }
+  ]
+ }
+}

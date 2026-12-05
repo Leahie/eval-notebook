@@ -1,0 +1,8 @@
+{"_doc": "v4_staged done by hand by Claude in the project thread, using the same render tool output (contact sheet / look sheet + analyze). Not an API run.",
+ "brief": "Poster for a documentary about a lighthouse keeper's last night.",
+ "steps": [
+  {"stage": "thumbnails", "file": "thumbs.json", "notes": "Six notan studies at 5 aspect ratios (2.35, 1.0, 0.45, 1.78, 0.56, 1.67). Analysis caught T2's flame vanishing (light flame on light window). Picked T2: the keeper's POV through a window, where a candle on the sill lines up with the far lighthouse. It's a compositional pun, not a shape swap, and a stronger idea than A/B's 'tower = candle'."},
+  {"stage": "masses", "file": "S2_masses.json", "notes": "Three values. Night sky mid, far tower dark, candle stub light, flame = lamp, beam = rays. Analysis: hot spot on pivot, but weight offset [0, 0.05]: dead centre, static, with empty bottom quarter."},
+  {"stage": "develop", "file": "S3_develop.json", "notes": "Canvas changed to 240x150. Window pushed right, keeper's dark profile added left (Framed Ink conceal and reveal). Analysis: hot spot moved to the top-left beam (not on pivot) because the rays ran edge to edge."},
+  {"stage": "develop", "file": "S4_develop.json", "notes": "Shortened the rays and gave the keeper a face profile. Hot spot back on the pivot, 3 masses, off-centre weight. The profile is still lumpy, so a real run would do another round."}
+ ]}

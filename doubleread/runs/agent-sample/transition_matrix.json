@@ -1,0 +1,45 @@
+{
+ "rows": [
+  "render:develop",
+  "render:masses",
+  "render:thumbnails",
+  "start"
+ ],
+ "cols": [
+  "grade [submitted]",
+  "render:develop [stage_rules, result_ok]",
+  "render:sketch [args_valid]",
+  "render:thumbnails [stage_rules, result_ok]",
+  "submit [pivot_ids_exist, submitted_what_it_saw]"
+ ],
+ "counts": [
+  [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   0
+  ]
+ ]
+}

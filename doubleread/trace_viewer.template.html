@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleRead agent traces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lab notebook for one agent run, plain and exact.
+   IDEA: a railway timetable: each step is a stop with a big hanging number, the run is the line.
+   PICTURE: the renders the agent actually saw, at each stop, beside the checks that judged the call.
+   COLOUR and TYPE: white, black, signal red for failures, one grey; amber only for design warnings. Archivo.
+   LAYOUT: trace list on top, one run as a timetable, then the failure matrix and check rates across runs. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#111,#ddd);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--ok:light-dark(#0b7a3b,#4cc27d);--warn:light-dark(#a86200,#f0a640);--pane:light-dark(#f5f5f5,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-stretch:112%;font-weight:800;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;font-stretch:112%;font-weight:800;margin:28px 0 10px;border-top:4px solid var(--rule);padding-top:10px}
+.lead{color:var(--mute);max-width:70ch;margin:0}
+.runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:18px}
+.run{all:unset;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--line);padding:10px 12px;min-height:44px;display:block}
+.run:focus-visible{outline:3px solid var(--red)}
+.run[aria-pressed=true]{border-top-color:var(--rule);background:var(--pane)}
+.run b{display:block;font-stretch:112%}.run small{color:var(--mute);font-size:13px}
+.st{font-weight:700}.st.t{color:var(--ok)}.st.f{color:var(--red)}.st.n{color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:4px solid var(--rule);margin-top:18px}
+.sum div{padding:10px 12px 10px 0}.sum span{display:block;font-size:13px;color:var(--mute)}.sum strong{font-size:20px;font-stretch:112%}
+.brief{font-size:19px;margin:14px 0 4px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.num{font-size:40px;font-weight:800;font-stretch:125%;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.step.fail .num{color:var(--red)}.step.msg .num{color:var(--mute);font-size:24px}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.tool{font-weight:800;font-stretch:112%;font-size:19px}.cls,.role{font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:15px}
+.msgtext{max-width:75ch;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.chip.t{color:var(--ok)}.chip.f{color:var(--red);font-weight:700}.chip.n{color:var(--mute)}.chip.w{color:var(--warn)}
+.state{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pics{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.pics figure{margin:0}.pics figcaption{font-size:13px;color:var(--mute);max-width:260px}
+canvas{image-rendering:pixelated;border:1px solid var(--line);display:block;max-width:100%}
+details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:28px}
+pre{background:var(--pane);padding:10px;font-size:13px;overflow-x:auto;max-height:360px;white-space:pre-wrap}
+.err{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700}td.n{text-align:right;font-variant-numeric:tabular-nums}td.hot{background:color-mix(in srgb,var(--red) 18%,transparent);font-weight:700}
+.scroll{overflow-x:auto}
+.drop{margin-top:16px;font-size:14px;color:var(--mute)}
+input[type=file]{font-size:16px}
+@media(max-width:600px){.step{grid-template-columns:40px minmax(0,1fr)}.num{font-size:24px}}
+</style></head><body>
+<div class="band">
+<h1>Every step one agent took, and which check it failed</h1>
+<p class="lead">One trace = one run, from the brief to the grade: every message, every tool call with its arguments, result, state before and after, the picture the agent saw, and code assertions on the call. Pick a run.</p>
+<div class="runs" id="runs"></div>
+<p class="drop">Open another run's <code>agent_traces.jsonl</code> (or a split's <code>traces.jsonl</code>): <input type="file" id="file" accept=".jsonl,.json"></p>
+<div id="trace"></div>
+<h2>Where runs first fail</h2>
+<p class="lead">Transition failure matrix: rows are the step just before a run's first failure, columns are the step that failed and the checks that fired. Counts are runs.</p>
+<div class="scroll" id="matrix"></div>
+<h2>Check results across runs</h2>
+<div class="scroll" id="rates"></div>
+<p class="drop" id="foot"></p>
+</div>
+<script>/*RENDERER*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let traces = JSON.parse(document.getElementById("data").textContent);
+let cur = 0;
+const stCls = v => v === true ? "t" : v === false ? "f" : "n";
+const stTxt = v => v === true ? "pass" : v === false ? "fail" : "pending";
+const label = s => s.kind === "tool_call" ? (s.tool === "render" && s.args && s.args.stage ? `render:${s.args.stage}` : s.tool) : s.kind === "eval" ? s.name : s.role;
+
+function dropPivot(spec, pivot) {
+  const s = JSON.parse(JSON.stringify(spec));
+  s.layers = (s.layers || []).filter(L => !pivot.includes(L.id));
+  for (const L of s.layers) if (L.kind === "solids") L.objects = (L.objects || []).filter(o => !pivot.includes(o.id));
+  return s;
+}
+function pic(spec, h, cap) {
+  const f = document.createElement("figure"), c = document.createElement("canvas");
+  try { const r = DR.render(spec, c); c.style.height = h + "px"; c.style.width = Math.round(h * r.W / r.H) + "px"; }
+  catch (e) { c.width = c.height = 1; }
+  f.appendChild(c);
+  if (cap) { const fc = document.createElement("figcaption"); fc.textContent = cap; f.appendChild(fc); }
+  return f;
+}
+function chips(checks) {
+  return `<div class="chips">${(checks || []).map(c => {
+    const k = c.pass === false && c.group === "design" ? "w" : stCls(c.pass);
+    return `<span class="chip ${k}" title="${esc(c.detail)}">${esc(c.name)}${c.pass === false ? ": " + esc(c.detail).slice(0, 90) : ""}</span>`;
+  }).join("")}</div>`;
+}
+function showRuns() {
+  document.getElementById("runs").innerHTML = traces.map((t, i) => {
+    const g = t.grader || {}, sc = g.score || {};
+    return `<button class="run" aria-pressed="${i === cur}" data-i="${i}"><b>${esc(t.id)}</b>
+      <small>${esc(t.experiment)} · ${esc(t.model)}</small><br>
+      <small><span class="st ${stCls(g.pass)}">end-to-end ${stTxt(g.pass)}</span> · calls ok ${sc.steps_passed ?? "?"}, failed ${sc.steps_failed ?? "?"}</small></button>`;
+  }).join("");
+}
+function showTrace() {
+  const t = traces[cur]; if (!t) return;
+  const g = t.grader || {}, sc = g.score || {}, ff = g.first_failure, m = t.meta || {};
+  const el = document.getElementById("trace");
+  el.innerHTML = `<p class="brief">${esc(t.input?.brief)}</p>
+    ${t.input?.reference ? `<p class="lead"><b>Hidden reference (never shown to the composer):</b> shown ${esc(t.input.reference.shown)} · absent ${esc(t.input.reference.absent)} · ${esc(t.input.reference.message)}</p>` : ""}
+    <p class="lead">${esc(t.input?.note || "")} · system prompt ${esc(t.input?.system_prompt)} · tools ${esc((t.input?.tools || []).join(", "))}</p>
+    <div class="sum">
+      <div><span>End to end</span><strong class="st ${stCls(g.pass)}">${stTxt(g.pass)}</strong></div>
+      <div><span>Tool calls ok / failed</span><strong>${sc.steps_passed} / ${sc.steps_failed}</strong></div>
+      <div><span>Design warnings</span><strong>${sc.design_warnings}</strong></div>
+      <div><span>${m.build_calls !== undefined ? "Build / evaluate calls" : "Renders used"}</span><strong>${m.build_calls !== undefined ? m.build_calls + " / " + m.evaluate_calls : m.renders + " / " + t.input?.budget?.max_renders}</strong></div>
+      <div><span>First failure</span><strong>${ff ? esc(ff.at) + " after " + esc(ff.after) : "none"}</strong></div>
+    </div><div id="steps"></div>`;
+  const box = document.getElementById("steps");
+  for (const s of t.steps) {
+    const d = document.createElement("div");
+    const failed = s.pass === false;
+    d.className = "step" + (s.kind === "message" ? " msg" : "") + (failed ? " fail" : "");
+    let body = "";
+    if (s.kind === "message") {
+      body = s.text.length > 600
+        ? `<div class="head"><span class="role">${esc(s.role)}</span></div><details><summary>${esc(s.text.slice(0, 140))}… (${s.text.length} characters, open for the exact text)</summary><pre>${esc(s.text)}</pre></details>`
+        : `<div class="head"><span class="role">${esc(s.role)}</span></div><p class="msgtext">${esc(s.text)}</p>`;
+    } else if (s.kind === "tool_call") {
+      const sb = s.state_before || {}, sa = s.state_after || {};
+      body = `<div class="head"><span class="tool">${esc(label(s))}</span><span class="cls">${esc(s.class || "unknown tool")}</span>
+        <span class="st ${stCls(s.pass)}">${failed ? "call failed" : "call ok"}</span>${s.args?.note ? `<span class="note">“${esc(s.args.note)}”</span>` : ""}</div>
+        <div class="state">state ${esc(sb.stage)} → ${esc(sa.stage)}${sa.active !== undefined ? ` · canvas ${esc(sb.active)}→${esc(sa.active)} · pieces ${sb.pieces}→${sa.pieces} · painted ${sb.painted}→${sa.painted}` : ` · renders ${sb.renders}→${sa.renders}`} · thumbnails ${sb.thumbnails}→${sa.thumbnails} · masses ${sb.masses}→${sa.masses} · develop ${sb.develop}→${sa.develop}</div>
+        ${chips(s.checks)}<div class="pics"></div>
+        ${s.result && !s.result.ok ? `<p class="err">${esc(s.result.text)}</p>` : ""}
+        ${s.result?.text && s.result.ok ? `<details><summary>Tool result the agent read</summary><pre>${esc(s.result.text)}</pre></details>` : ""}
+        <details><summary>Arguments (JSON)</summary><pre>${esc(JSON.stringify(s.args, null, 1))}</pre></details>`;
+    } else {
+      body = `<div class="head"><span class="tool">${esc(s.name)}</span><span class="cls">grader</span><span class="st ${stCls(s.pass)}">${stTxt(s.pass)}</span></div>${chips(s.checks)}`;
+    }
+    d.innerHTML = `<div class="num">${s.i}</div><div>${body}</div>`;
+    box.appendChild(d);
+    const pics = d.querySelector(".pics");
+    if (pics && s.result?.ok) {
+      if (s.tool === "render" && s.args.stage === "thumbnails")
+        s.args.scenes.forEach(sc => pics.appendChild(pic(sc, 96, (sc.id ? sc.id + ": " : "") + (sc.idea || "").slice(0, 120))));
+      else if (s.tool === "render") {
+        const sc = s.args.scenes[0];
+        pics.appendChild(pic(sc, 200, "what it rendered")); pics.appendChild(pic(dropPivot(sc, sc.pivot || []), 200, "pivot removed"));
+      } else if (s.tool === "submit" && s.args.scene) pics.appendChild(pic(s.args.scene, 200, "submitted: " + (s.args.scene.intention || "")));
+      else if (s.scenes) s.scenes.forEach(sc => pics.appendChild(pic(sc, 96, (sc.id || "") + (sc.idea ? ": " + sc.idea.slice(0, 110) : ""))));
+      else if (s.scene_after && s.tool === "pivot_test") {
+        const pv = s.args.pivot || s.scene_after.pivot || [];
+        pics.appendChild(pic(s.scene_after, 200, "canvas " + (s.scene_after.id || ""))); pics.appendChild(pic(dropPivot(s.scene_after, pv), 200, "pivot " + pv.join(", ") + " removed"));
+      } else if (s.scene_after) pics.appendChild(pic(s.scene_after, s.class === "build" ? 72 : 180, s.class === "build" ? "canvas " + (s.state_after?.active || "") + " after this call" : "what the tool showed"));
+    }
+  }
+}
+function showMatrix() {
+  const m = {}, cols = new Set();
+  for (const t of traces) { const f = t.grader?.first_failure; if (!f) continue;
+    const c = `${f.at} [${f.checks.join(", ")}]`; cols.add(c); (m[f.after] ??= {})[c] = (m[f.after][c] || 0) + 1; }
+  const C = [...cols].sort(), R = Object.keys(m).sort();
+  document.getElementById("matrix").innerHTML = R.length ? `<table><tr><th>before ↓ / failed →</th>${C.map(c => `<th>${esc(c)}</th>`).join("")}</tr>
+    ${R.map(r => `<tr><th>${esc(r)}</th>${C.map(c => { const n = m[r][c] || 0; return `<td class="n ${n ? "hot" : ""}">${n || ""}</td>`; }).join("")}</tr>`).join("")}</table>`
+    : `<p class="lead">No run failed a step.</p>`;
+  const k = {};
+  for (const t of traces) for (const s of t.steps) for (const c of s.checks || []) {
+    const r = (k[c.name] ??= {group: c.group, t: 0, f: 0, n: 0}); r[stCls(c.pass)]++; }
+  const rows = Object.entries(k).sort((a, b) => a[1].group.localeCompare(b[1].group) || b[1].f - a[1].f);
+  document.getElementById("rates").innerHTML = `<table><tr><th>check</th><th>kind</th><th>pass</th><th>fail</th><th>pending</th></tr>${rows.map(([n, r]) =>
+    `<tr><td>${esc(n)}</td><td>${esc(r.group)}</td><td class="n">${r.t}</td><td class="n ${r.f ? "hot" : ""}">${r.f || ""}</td><td class="n">${r.n || ""}</td></tr>`).join("")}</table>`;
+  document.getElementById("foot").textContent = `${traces.length} traces loaded. Kinds: tool = name known, args = schema and stage rules, result = tool returned a picture, state = state moved as expected, design = what was drawn (warning only), e2e = final grade.`;
+}
+function all() { showRuns(); showTrace(); showMatrix(); }
+document.getElementById("runs").addEventListener("click", e => { const b = e.target.closest(".run"); if (b) { cur = +b.dataset.i; showRuns(); showTrace(); } });
+document.getElementById("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const txt = await f.text(); traces = txt.trim().startsWith("[") ? JSON.parse(txt) : txt.split("\n").filter(l => l.trim()).map(l => JSON.parse(l)).filter(t => Array.isArray(t.steps)); cur = 0; all(); }
+  catch (err) { document.getElementById("foot").textContent = "Could not read that file: " + err.message; }
+});
+all();
+}
+</script></body></html>

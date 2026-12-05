@@ -1,0 +1,11 @@
+{"intention":"Keeper's POV on his last night. Through the window, the distant lighthouse stands dark; the burnt-down candle on the sill lines up beneath it so the far tower becomes the candle's body and the candle flame becomes the lighthouse's lamp, throwing its beam.",
+ "concepts":["lighthouse","candle"],"pivot":["flame","stub"],"from_thumbnail":"T2",
+ "canvas":{"w":150,"h":150},"background":0,"layers":[
+ {"id":"window","kind":"flat","v":1,"d":"M30 14 H120 V104 H30 Z"},
+ {"id":"rays","kind":"flat","v":2,"d":"M87 52 L120 38 V48 Z M87 52 L30 36 V46 Z"},
+ {"id":"sea","kind":"flat","v":0,"d":"M30 88 H120 V104 H30 Z"},
+ {"id":"tower","kind":"flat","v":0,"d":"M81 88 L84 62 H90 L93 88 Z M82 59 H92 V62 H82 Z"},
+ {"id":"flame","kind":"flat","v":2,"d":"M87 42 C93 51 93 57 87 59 C81 57 81 51 87 42 Z"},
+ {"id":"sill","kind":"flat","v":1,"d":"M20 104 H130 V112 H20 Z"},
+ {"id":"stub","kind":"flat","v":2,"d":"M81 88 H93 V104 H81 Z M76 104 C80 100 94 100 98 104 Z"}
+ ]}
