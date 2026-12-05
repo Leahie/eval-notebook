@@ -2,7 +2,7 @@
 // then every message / tool call / eval step with its checks and the canvas as it looked after the call.
 // Mirrors the reference trace_viewer.html; posters are drawn with the same v2 renderer as DoubleRead.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Badge, Button, Collapse, Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
+import { Accordion, Badge, Button, Collapse, Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useHotkeys } from "@mantine/hooks";
 import type { PreviewProps, RendererProps } from ".";
 import { Composition, Decode, dropPivot, renderCached } from "./DoubleReadRenderer";
@@ -172,6 +172,204 @@ function StepRow({ step, pivot, delay }: { step: Step; pivot: string[]; delay: n
   );
 }
 
+// ---- Pipeline stages -------------------------------------------------------------------------------------
+// Steps are grouped by the stage the harness recorded (state_after.stage on tool calls): Brief (system/user
+// prompt) → Plan (model text before its first tool call) → Thumbnails → Masses → Develop → Submit → Grader.
+// A message is filed with the next tool call's stage, since it explains what the model is about to do.
+type StageKey = "brief" | "plan" | "thumbnails" | "masses" | "develop" | "submit" | "grader";
+const STAGES: [StageKey, string][] = [
+  ["brief", "Brief"], ["plan", "Plan"], ["thumbnails", "1. Thumbnails"], ["masses", "2. Masses"],
+  ["develop", "3. Develop"], ["submit", "Submit"], ["grader", "Grader"],
+];
+
+const toolStage = (s: Step): StageKey | null => {
+  if (s.kind === "eval") return "grader";
+  if (s.kind !== "tool_call") return null;
+  if (s.tool === "submit") return "submit";
+  const st = (s.state_after?.stage ?? s.state_before?.stage) as string | undefined;
+  return st === "thumbnails" || st === "masses" || st === "develop" ? st : st === "start" ? "thumbnails" : "develop";
+};
+
+export function splitStages(list: Step[]): Record<StageKey, Step[]> {
+  const out = Object.fromEntries(STAGES.map(([k]) => [k, [] as Step[]])) as Record<StageKey, Step[]>;
+  const firstTool = list.findIndex((s) => s.kind === "tool_call");
+  let pending: Step[] = [];
+  let last: StageKey = "plan";
+  list.forEach((s, idx) => {
+    if (s.kind === "message") {
+      if (s.role === "system" || s.role === "user") { if (firstTool < 0 || idx < firstTool) { out.brief.push(s); return; } }
+      if (firstTool < 0 || idx < firstTool) { out.plan.push(s); return; }
+      pending.push(s);
+      return;
+    }
+    const k = toolStage(s) ?? last;
+    out[k].push(...pending, s);
+    pending = [];
+    last = k;
+  });
+  if (pending.length) out[last === "grader" ? "submit" : last].push(...pending);
+  return out;
+}
+
+const lastScene = (steps: Step[]) => {
+  for (let k = steps.length - 1; k >= 0; k--) {
+    const s = steps[k];
+    if (s.scene_after) return s.scene_after;
+    if (s.scenes?.length) return s.scenes[s.scenes.length - 1];
+  }
+  return null;
+};
+
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const canvasOf = (s: Step): string | null => {
+  if (s.kind !== "tool_call") return null;
+  if (s.tool === "contact_sheet") return "contact sheet";
+  return s.state_after?.active ?? s.state_before?.active ?? s.tool ?? "?";
+};
+
+function StageSummary({ k, steps, trace }: { k: StageKey; steps: Step[]; trace: RendererProps["trace"] }) {
+  const calls = steps.filter((s) => s.kind === "tool_call");
+  const failed = steps.filter((s) => s.kind !== "message" && s.pass === false).length;
+  const o = trace.output ?? {};
+  const g: any = trace.grader ?? {};
+  const bits: string[] = [];
+  if (k === "brief") bits.push(trace.input?.brief ? String(trace.input.brief).slice(0, 90) : `${steps.length} messages`);
+  else if (k === "plan") bits.push(plural(steps.length, "message"));
+  else if (k === "submit") {
+    const a = calls.find((s) => s.tool === "submit")?.args ?? {};
+    const shown = a.shown ?? o.shown, absent = a.absent ?? o.absent;
+    bits.push(shown || absent ? `A: ${String(shown ?? "?").slice(0, 40)} · B: ${String(absent ?? "?").slice(0, 40)}` : (a.concepts ?? o.concepts ?? []).join(" + ") || "submitted");
+  } else if (k === "grader") {
+    bits.push(steps.map((s) => `${s.name} ${s.pass == null ? "pending" : s.pass ? "ok" : "fail"}`).join(" · "));
+    bits.push(`verdict ${g.pass == null ? "pending" : g.pass ? "pass" : "fail"}`);
+  } else {
+    const canvases = [...new Set(calls.map((s) => s.state_after?.active).filter(Boolean))];
+    bits.push(plural(calls.length, "call"));
+    if (canvases.length) bits.push(`canvas ${canvases.join(", ")}`);
+    const evals = [...new Set(calls.filter((s) => s.class === "evaluate").map((s) => s.tool))];
+    if (evals.length) bits.push(`checks: ${evals.join(", ")}`);
+  }
+  const scene = k === "thumbnails" || k === "masses" || k === "develop" ? lastScene(steps) : null;
+  return (
+    <Group gap="xs" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
+      {scene && <SceneCanvas spec={scene} fit={32} delay={50} />}
+      <Text size="xs" c="dimmed" truncate style={{ flex: 1, minWidth: 0 }}>{bits.join(" · ")}</Text>
+      {failed > 0 && <Badge size="xs" color="red">{failed} failed</Badge>}
+      {k === "grader" && g.pass != null && <Badge size="xs" color={g.pass ? "green" : "red"}>{g.pass ? "pass" : "fail"}</Badge>}
+    </Group>
+  );
+}
+
+// Thumbnails: one sub-accordion per canvas, then the contact sheet, then which canvas Masses was built from.
+function ThumbnailsBody({ steps, masses, pivot }: { steps: Step[]; masses: Step[]; pivot: string[] }) {
+  const groups: { id: string; steps: Step[] }[] = [];
+  steps.forEach((s, idx) => {
+    // A message belongs to the canvas of the next tool call (or the previous one at the end).
+    let id = canvasOf(s);
+    for (let j = idx + 1; !id && j < steps.length; j++) id = canvasOf(steps[j]);
+    for (let j = idx - 1; !id && j >= 0; j--) id = canvasOf(steps[j]);
+    id = id ?? "?";
+    const g = groups[groups.length - 1];
+    if (g && g.id === id) g.steps.push(s); else groups.push({ id, steps: [s] });
+  });
+  const first = masses.find((s) => s.tool === "canvas")?.args ?? {};
+  const picked = first.from ?? (String(first.idea ?? "").match(/\b(?:from|for)\s+([A-Za-z]?\d+)/i)?.[1] ?? null);
+  const [open, setOpen] = useState<string[]>(() => groups.flatMap((g, i) => (g.steps.some((s) => s.pass === false) ? [String(i)] : [])));
+  return (
+    <Stack gap="xs">
+      {masses.length > 0 && (
+        <Text size="xs"><b>Picked for masses:</b> {picked ?? "not stated"}{first.idea ? <Text span size="xs" c="dimmed"> · {String(first.idea).slice(0, 160)}</Text> : null}</Text>
+      )}
+      <Accordion multiple value={open} onChange={setOpen} variant="contained" chevronPosition="left">
+        {groups.map((g, gi) => {
+          const scene = lastScene(g.steps);
+          const failed = g.steps.filter((s) => s.kind !== "message" && s.pass === false).length;
+          const isPicked = picked && g.id.toLowerCase() === String(picked).toLowerCase();
+          return (
+            <Accordion.Item key={gi} value={String(gi)}>
+              <Accordion.Control py={2}>
+                <Group gap="xs" wrap="nowrap">
+                  {scene && <SceneCanvas spec={scene} fit={28} delay={60 + gi * 10} />}
+                  <Text size="xs" fw={600}>{g.id}</Text>
+                  <Text size="xs" c="dimmed">{plural(g.steps.filter((s) => s.kind === "tool_call").length, "call")}</Text>
+                  {isPicked && <Badge size="xs" color="blue">picked</Badge>}
+                  {failed > 0 && <Badge size="xs" color="red">{failed} failed</Badge>}
+                </Group>
+              </Accordion.Control>
+              <Accordion.Panel>
+                {open.includes(String(gi)) && <StepList steps={g.steps} pivot={pivot} />}
+              </Accordion.Panel>
+            </Accordion.Item>
+          );
+        })}
+      </Accordion>
+    </Stack>
+  );
+}
+
+function StepList({ steps, pivot }: { steps: Step[]; pivot: string[] }) {
+  return <Stack gap="sm">{steps.map((s, k) => <StepRow key={s.i ?? k} step={s} pivot={pivot} delay={60 + k * 8} />)}</Stack>;
+}
+
+function GraderBody({ steps, trace, pivot }: { steps: Step[]; trace: RendererProps["trace"]; pivot: string[] }) {
+  const o = trace.output ?? {};
+  const bd: any = steps.find((s) => s.name === "blind_decode")?.result ?? {};
+  const g: any = trace.grader ?? {};
+  return (
+    <Stack gap="sm">
+      <StepList steps={steps} pivot={pivot} />
+      <Group gap="xl" align="flex-start">
+        <Stack gap={2}><Text size="xs" fw={600}>Decode, full image</Text><Decode d={bd.decode ?? o.decode} /></Stack>
+        <Stack gap={2}><Text size="xs" fw={600}>Decode, A (pivot) removed</Text><Decode d={bd.ablate_decode ?? o.ablate_decode} /></Stack>
+      </Group>
+      <Text size="xs"><b>Verdict:</b> {g.pass == null ? "pending" : g.pass ? "pass" : "fail"}{g.detail ? ` · ${g.detail}` : ""}</Text>
+    </Stack>
+  );
+}
+
+function StageAccordion({ trace, list, pivot, all }: { trace: RendererProps["trace"]; list: Step[]; pivot: string[]; all: number }) {
+  const by = useMemo(() => splitStages(list), [list]);
+  const defaults = useMemo(() => {
+    const bad = STAGES.filter(([k]) => by[k].some((s) => s.kind !== "message" && s.pass === false)).map(([k]) => k);
+    if (bad.length) return [bad[0]];
+    if (trace.grader?.pass === false && by.grader.length) return ["grader"];
+    return [] as string[];
+  }, [by, trace.grader?.pass]);
+  const [open, setOpen] = useState<string[]>(defaults);
+  useEffect(() => setOpen(defaults), [trace.id, defaults.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
+  // S toggles every reached stage open / closed (all counts presses).
+  useEffect(() => {
+    if (!all) return;
+    setOpen((cur) => (cur.length ? [] : STAGES.filter(([k]) => by[k].length).map(([k]) => k)));
+  }, [all]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Accordion multiple value={open} onChange={setOpen} variant="separated" chevronPosition="left">
+      {STAGES.map(([k, label]) => {
+        const steps = by[k];
+        const reached = steps.length > 0;
+        const failed = steps.some((s) => s.kind !== "message" && s.pass === false);
+        return (
+          <Accordion.Item key={k} value={k} style={failed ? { borderColor: "var(--mantine-color-red-4)" } : undefined}>
+            <Accordion.Control disabled={!reached} py={4}>
+              <Group gap="sm" wrap="nowrap">
+                <Text size="sm" fw={600} style={{ minWidth: 100 }}>{label}</Text>
+                {reached ? <StageSummary k={k} steps={steps} trace={trace} /> : <Badge size="xs" variant="outline" color="gray">{k === "plan" ? "no plan text" : "not reached"}</Badge>}
+              </Group>
+            </Accordion.Control>
+            <Accordion.Panel>
+              {open.includes(k) && reached && (
+                k === "thumbnails" ? <ThumbnailsBody steps={steps} masses={by.masses} pivot={pivot} />
+                : k === "grader" ? <GraderBody steps={steps} trace={trace} pivot={pivot} />
+                : <StepList steps={steps} pivot={pivot} />
+              )}
+            </Accordion.Panel>
+          </Accordion.Item>
+        );
+      })}
+    </Accordion>
+  );
+}
+
 function GraderStrip({ trace }: { trace: RendererProps["trace"] }) {
   const g: any = trace.grader ?? {};
   const sc: any = g.score ?? {};
@@ -214,9 +412,9 @@ export function DoubleReadAgentPreview({ trace }: PreviewProps) {
 
 export function DoubleReadAgentRenderer({ trace, spatialNotes, onSpatialNotesChange }: RendererProps) {
   const [thumb, setThumb] = useState(false);
-  const [steps, setSteps] = useState(true);
+  const [steps, setSteps] = useState(0);
   const [reveal, setReveal] = useState(false);
-  useHotkeys([["m", () => setThumb((t) => !t)], ["s", () => setSteps((s) => !s)]]);
+  useHotkeys([["m", () => setThumb((t) => !t)], ["s", () => setSteps((n) => n + 1)]]);
   useEffect(() => setReveal(false), [trace.id]);
   const inp = trace.input ?? {};
   const o = trace.output ?? {};
@@ -273,17 +471,12 @@ export function DoubleReadAgentRenderer({ trace, spatialNotes, onSpatialNotesCha
       )}
 
       <Group gap="xs">
-        <Button size="compact-xs" variant="subtle" onClick={() => setSteps((s) => !s)}>
-          {steps ? "▾" : "▸"} {list.length} steps · {trace.meta?.n_tool_calls ?? list.filter((s) => s.kind === "tool_call").length} tool calls
-        </Button>
+        <Text size="sm" fw={600}>Pipeline</Text>
+        <Text size="xs" c="dimmed">{list.length} steps · {trace.meta?.n_tool_calls ?? list.filter((s) => s.kind === "tool_call").length} tool calls · S opens / closes all</Text>
         {failedAt >= 0 && <Text size="xs" c="red">first failed step: {list[failedAt].i}</Text>}
       </Group>
-      <Collapse in={steps}>
-        <Stack gap="sm">
-          {list.map((s, k) => <StepRow key={s.i ?? k} step={s} pivot={pivot} delay={100 + k * 8} />)}
-        </Stack>
-      </Collapse>
+      {list.length ? <StageAccordion trace={trace} list={list} pivot={pivot} all={steps} /> : <Text size="xs" c="dimmed">no steps in this trace</Text>}
     </Stack>
   );
 }
-DoubleReadAgentRenderer.keys = [["M", "toggle thumbnail size"], ["S", "collapse / expand the step timeline"]] as [string, string][];
+DoubleReadAgentRenderer.keys = [["M", "toggle thumbnail size"], ["S", "open / close all pipeline stages"]] as [string, string][];

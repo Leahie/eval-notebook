@@ -137,7 +137,7 @@ page shows all outputs side by side with their per-trace labels, and grades the 
 | N | focus notes (Esc leaves) · Ctrl+Enter = next |
 | Voice: A / B / F / Space | play clip A / clip B / flat take / pause |
 | DoubleRead: M | thumbnail size |
-| DoubleRead agent: M / S | thumbnail size / collapse the step timeline |
+| DoubleRead agent: M / S | thumbnail size / open or close all pipeline stages |
 
 On DoubleRead traces, click either image to add a numbered note pin. Pins store normalized image
 coordinates (0–1) and remain attached to the same location when the image is resized. The composition
